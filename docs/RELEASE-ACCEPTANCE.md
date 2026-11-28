@@ -1,4 +1,6 @@
-# Release acceptance — 2026-11-26
+# Historical release acceptance checkpoints — 2026-11-26 onward
+
+**Current status:** these entries are historical, not a list of open development defects. See [RELEASE.md](RELEASE.md) for the latest measured baseline, [COMPETITOR-ACCEPTANCE-STANDARD.md](COMPETITOR-ACCEPTANCE-STANDARD.md) for the owner-revised scope, and [PRODUCTION-CUTOVER-RUNBOOK.md](PRODUCTION-CUTOVER-RUNBOOK.md) for actual release gates. Earlier statements about missing deployed workspace, lockfile, or implemented functionality are superseded by later verified evidence. No commercial approval is implied.
 ## Scope and rights
 Eight independently authored schematic landscape templates; none are exact official game maps. Existing map IDs and terrain algorithms retained. No original game art or tilesets added. Official website terms: https://www.stardewvalley.net/terms/ ; FAQ https://www.stardewvalley.net/faq/ permits monetized YouTube content, not blanket commercial website asset redistribution. Wiki assets https://stardewvalleywiki.com/Template:License_CA and Wiki non-commercial license https://stardewvalleywiki.com/Stardew_Valley_Wiki:Copyrights do not establish advertising-site permission. Rights approval remains false. No blanket license claimed. Written approval required before using official assets; original graphics can be evaluated separately for a rights-cleared scope.
 ## Version

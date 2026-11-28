@@ -67,6 +67,52 @@ def geo_contract(pages, guides, evidence, references, release):
     }
 
 
+# Keep the pinned upstream scanner unchanged. Explain only findings that are
+# independently verified against our intentional indexation or static-file policy.
+def review_production_warnings(report, root, origin, paths):
+    from urllib.parse import urljoin, urlsplit, unquote
+    from xml.etree import ElementTree as ET
+    support = {"/404.html", "/about/", "/contact/", "/privacy/", "/terms/", "/art/credits.html"}
+    root = root.resolve()
+    pages = {p["route"]: p for p in report["pages"]}
+    locs = {element.text for element in ET.parse(root / "sitemap.xml").iter()
+            if element.tag.rsplit("}", 1)[-1] == "loc"}
+    if locs != {origin + path for path in paths}:
+        raise ValueError("Production sitemap must contain exactly the approved 16 tool URLs")
+    for route in support:
+        page = pages.get(route)
+        if not page or not any("noindex" in value.lower().split(",") for value in
+                               [value.replace(" ", "") for value in page["robots_meta"]]):
+            raise ValueError(f"{route} must explicitly request noindex")
+        if origin + route in locs or page["canonical"]:
+            raise ValueError(f"{route} must stay outside the indexable tool set")
+    reviewed, unresolved = [], []
+    for finding in report["findings"]:
+        if finding["severity"] != "warning":
+            continue
+        route, code = finding["page"], finding["code"]
+        reason = None
+        if route in support and code in {"CANONICAL_COUNT", "NOINDEX"}:
+            reason = "Intentional non-indexable support page; absent from sitemap and explicitly noindex."
+        elif route == "/404.html" and code == "ORPHAN_PAGE":
+            reason = "Intentional error document, not a navigation destination."
+        elif code == "BROKEN_INTERNAL_LINK":
+            target = urlsplit(urljoin(origin + route, finding["message"]))
+            file = (root / unquote(target.path).lstrip("/")).resolve()
+            if (target.scheme == "https" and target.netloc == urlsplit(origin).netloc
+                    and file.is_relative_to(root) and file.is_file()
+                    and file.suffix in {".json", ".txt"} and file.stat().st_size > 0):
+                if file.suffix == ".json":
+                    json.loads(file.read_text(encoding="utf-8"))
+                reason = "Non-HTML local resource exists in the actual build; raw scanner resolves HTML routes only."
+        if reason:
+            reviewed.append({**finding, "disposition": reason})
+        else:
+            unresolved.append(finding)
+    return {"reviewed": reviewed, "unresolved": unresolved,
+            "raw_warning_count": report["summary"]["warning"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, required=True)
@@ -97,6 +143,12 @@ def main():
     if args.mode == "preview":
         return bool(errors)
 
+    dispositions = review_production_warnings(seo, args.site_dir, args.origin, paths)
+    write_report(args.output, "seo-disposition.json", dispositions)
+    print(f"production: {len(dispositions['reviewed'])} verified warning dispositions; {len(dispositions['unresolved'])} unresolved warnings")
+    for finding in dispositions["unresolved"]:
+        print(finding)
+
     contract = geo_contract(
         pages, read_config("tool-guides.json"), read_config("tool-evidence.json"),
         read_config("reference-manifest.json"), read_config("release.json"),
@@ -108,7 +160,7 @@ def main():
     for check in geo["checks"]:
         if check["status"] != "PASS":
             print(check)
-    return bool(errors) or geo["status"] != "PASS"
+    return bool(errors) or bool(dispositions["unresolved"]) or geo["status"] != "PASS"
 
 
 if __name__ == "__main__":

@@ -12,18 +12,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: '.nvmrc'
       - run: npm ci --no-audit --no-fund
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: dependency-lock
           path: package-lock.json
       - run: npm run audit:assets
       - run: npm run audit:reference
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: reference-version-evidence
           path: reference-evidence/
@@ -34,7 +34,7 @@ jobs:
           mkdir -p coverage-evidence
           set -o pipefail
           npm run test:coverage 2>&1 | tee coverage-evidence/node-test-coverage.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: core-coverage-evidence
@@ -81,7 +81,7 @@ jobs:
             PUBLIC_SITE_ORIGIN=https://example.org PUBLIC_WORKSPACE_ORIGIN=https://app.example.org npm run build:production
           )
           python3 scripts/audit-search-build.py --site-dir "$rehearsal/dist-production" --origin https://example.org --mode production --output search-evidence/production-rehearsal
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: seo-geo-offline-evidence
@@ -94,17 +94,17 @@ jobs:
       - name: Dependency security audit
         if: always() && hashFiles('package-lock.json') != ''
         run: npm run audit:dependencies
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: public-preview-build
           path: dist/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: private-workspace-preview-build
           path: dist-workspace/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: ui-preview-screenshots
