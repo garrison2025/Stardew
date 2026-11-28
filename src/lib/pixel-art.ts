@@ -32,8 +32,16 @@ function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:bo
  }
  if(season==='winter'){for(let j=0;j<4;j++)rect(c,x+w*(.24+j*.12),y+h*(.17+(j%2)*.18),w*.18,2,p[4])}
 }
+function groundTone(x:number,y:number){
+ const left=Math.floor(x/9), top=Math.floor(y/9);
+ const u=(x%9)/9, v=(y%9)/9;
+ const near=hash(left,top,22)*(1-u)+hash(left+1,top,22)*u;
+ const far=hash(left,top+1,22)*(1-u)+hash(left+1,top+1,22)*u;
+ return (near*(1-v)+far*v-.5)*18;
+}
+
 export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season]){
- const T=TILE;
+ const T=TILE, illustrated=p!==palettes[season];
  // Subtle terrain variation is patch-based, never a checkerboard.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
   const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y),patch=hash(Math.floor(x/5),Math.floor(y/5));
@@ -44,7 +52,7 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
   }
   if(t==='soil'){
    const fleckX=px+2+Math.floor(hash(x,y,23)*11),fleckY=py+2+Math.floor(hash(x,y,24)*11);
-   rect(c,px,py,T,T,shade(p.soil,Math.round((patch-.5)*11)));
+   rect(c,px,py,T,T,shade(p.soil,Math.round(illustrated?groundTone(x,y):(patch-.5)*11)));
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
   }
@@ -74,7 +82,16 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    if(t==='cliff'&&south){rect(c,px,py+10,T,4,shade(p.cliff,-25));rect(c,px+3,py+10,2,4,shade(p.cliff,8));rect(c,px+10,py+12,4,1,shade(p.cliff,8))}
   }
  }
- for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++)if(terrainAt(map,x,y)==='forest'&&(p===palettes[season]?(x+y)%2===0:x%2===0&&y%2===0)){const n=hash(x,y,5);foliage(c,x*T-3+Math.round(n*3),y*T-8,22+Math.round(n*5),26+Math.round(n*6),season,n<.35,Math.floor(n*1000),p.leaf)}
+ for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
+  if(terrainAt(map,x,y)!=='forest')continue;
+  const cluster=Math.floor(x/2), row=Math.floor(y/2);
+  const tree=illustrated
+   ? x%2===Math.floor(hash(cluster,row,18)*2)&&y%2===Math.floor(hash(cluster,row,19)*2)
+   : (x+y)%2===0;
+  if(!tree)continue;
+  const n=hash(x,y,5), offset=illustrated?Math.round(hash(x,y,21)*7)-3:Math.round(n*3);
+  foliage(c,x*T-3+offset,y*T-8,22+Math.round(n*5),26+Math.round(n*6),season,n<.35,Math.floor(n*1000),p.leaf);
+ }
 }
 type CropShape='root'|'round'|'berry'|'leaf'|'stalk'|'flower'|'vine';
 const cropShapes:Record<string,CropShape>={

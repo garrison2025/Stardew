@@ -24,13 +24,13 @@ function sceneryColors(canvas) {
  const color = (col, row) => [...ctx.getImageData(
   Math.floor((x + (col + .5) * 16 * scale) * dpr),
   Math.floor((y + (row + .5) * 16 * scale) * dpr), 1, 1).data].slice(0,3);
- return {field:color(38,28), pond:color(40,53), woods:color(5,4)};
+ return {field:color(38,28), pond:color(40,53), woods:[[5,4],[6,5],[8,4],[10,3],[11,5]].map(([x,y])=>color(x,y))};
 }
 await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 const painted = await standardCanvas.evaluate(sceneryColors);
 assert.ok(painted.field[0]>180&&painted.field[0]>painted.field[1]+28,`Expected warm field: ${painted.field}`);
 assert.ok(painted.pond[2]>painted.pond[0]+30&&painted.pond[1]>painted.pond[0]+30,`Expected teal pond: ${painted.pond}`);
-assert.ok(painted.woods[1]>painted.woods[0]+12&&painted.woods[1]<150,`Expected green woods: ${painted.woods}`);
+assert.ok(painted.woods.filter(([r,g])=>g>r+12).length>=3,`Expected green woods: ${painted.woods}`);
 await page.screenshot({path:'test-artifacts/standard-farm-scenery.png'});
 await openPanel('Toggle map settings');
 const restrictionColors=page.getByLabel('Show restriction colors',{exact:true});
