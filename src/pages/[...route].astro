@@ -68,12 +68,12 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   </div>
  </div>
 </header>
-<main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page']}>
+<main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
  <header class:list={['journal-intro', 'journal-'+page.group.toLowerCase()]}>
   <div class="journal-intro-copy">
    {page.slug!==''&&<p class="journal-crumb"><a href="/">Tools</a><span aria-hidden="true">/</span>{short(page)}</p>}
    <h1>{page.h1}</h1>
-   <p>{page.description}</p>
+   {(page.slug!==''||workspace)&&<p>{page.description}</p>}
   </div>
   <div class="journal-emblem" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={selectedIcon}/></svg></div>
  </header>
@@ -83,6 +83,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  </div>
 {page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the separate private workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}</section>}
 {page.slug===''&&<FarmPlannerPage workspace={workspace} client:load/>}
+{page.slug===''&&!workspace&&<p class="map-first-description">{page.description}</p>}
 {page.slug==='crop-calculator'&&<CropRoute workspace={workspace} client:load/>}
 {page.slug==='tracker'&&<TrackerRoute workspace={workspace} client:load/>}
 {page.slug==='cooking'&&<CollectionRoute kind="cooking" workspace={workspace} client:load/>}
