@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUILTIN_FARMS,builtinFarmMap} from '../src/lib/builtin-farm-preview.ts';
+import {BUILTIN_FARMS,builtinFarmMap,builtinFarmPlan} from '../src/lib/builtin-farm-preview.ts';
+import {paintTerrain,paintTerrainRect} from '../src/lib/map-model.ts';
 import {referenceScenery} from '../src/lib/reference-scenery.ts';
 
 test('illustrated terrain preserves every farm rule and only decorates blocked tiles',()=>{
@@ -19,4 +20,15 @@ test('illustrated terrain preserves every farm rule and only decorates blocked t
   const water=applied.tiles.filter(tile=>tile==='water').length;
   assert.equal(water,farm.id==='local-starplan-0'?142:0);
  }
+});
+
+test('private edits on a reference map take precedence over illustration',()=>{
+ const base=builtinFarmPlan('local-starplan-0','spring');
+ const addedWater=paintTerrain(base,{x:38,y:28},'water');
+ const addedPath=paintTerrainRect(addedWater,{x:38,y:29,w:2,h:1},'road');
+ const illustrated=referenceScenery(addedPath.map);
+ assert.equal(illustrated.tiles[28*80+38],'water');
+ assert.equal(illustrated.tiles[29*80+38],'road');
+ assert.equal(illustrated.tiles[29*80+39],'road');
+ assert.equal(illustrated.restrictions,base.map.restrictions);
 });

@@ -45,6 +45,11 @@ export function referenceScenery(map: FarmMap): FarmMap {
     }
   }
 
+  for (let i = 0; i < tiles.length; i++) {
+    const referenceTile = rules.till[i] === 'T' ? 'soil' : 'grass';
+    if (map.tiles[i] !== referenceTile) tiles[i] = map.tiles[i];
+  }
+
   const painted = {...map, tiles};
   scenery.set(map, painted);
   return painted;
