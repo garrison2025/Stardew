@@ -78,11 +78,13 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  const bitmapRef=useRef<ImageBitmap|null>(null);useEffect(()=>()=>bitmapRef.current?.close(),[]);
  const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null),search=useRef<HTMLInputElement>(null),terrain=useRef<HTMLCanvasElement|null>(null),viewRef=useRef<View>({x:0,y:0,scale:1}),[view,setView]=useState<View>({x:0,y:0,scale:1}),[size,setSize]=useState({w:800,h:500});
  const pointer=useRef<{id:number;x:number;y:number;start:View;before:Plan;latest:Plan;last:string;pan:boolean;changed:boolean}|null>(null);
- const catalogOpen=catalogPreference??(wideEditor&&!focus);
+ const catalogOpen=catalogPreference??(workspace&&wideEditor&&!focus);
  const [keyboardTile,setKeyboardTile]=useState<Point|null>(null);
  const projectMenu=useRef<HTMLDetailsElement>(null);
  const screenshotInput=useRef<HTMLInputElement>(null);
  const catalogToggle=useRef<HTMLButtonElement>(null);
+ const mobileCatalogToggle=useRef<HTMLButtonElement>(null);
+ const catalogOpener=useRef<HTMLElement|null>(null);
  useEffect(()=>{
   const media=window.matchMedia('(min-width: 1050px)');
   const sync=()=>setWideEditor(media.matches);
@@ -153,18 +155,23 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  function undo(){if(busyRef.current||!past.length)return;setFuture(v=>[...v,plan]);setPlan(past[past.length-1]);setPast(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Unsaved changes':'Plan updated');setError('')}
  function redo(){if(busyRef.current||!future.length)return;setPast(v=>[...v,plan]);setPlan(future[future.length-1]);setFuture(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Unsaved changes':'Plan updated');setError('')}
  function switchLandscape(withExample:boolean){if(!pendingMap||!ready||saving)return;const isReference=BUILTIN_FARMS.some(f=>f.id===pendingMap);const next=isReference?builtinFarmPlan(pendingMap,plan.season,withExample):{...(withExample?demoPlan(pendingMap):newPlan(pendingMap)),season:plan.season};commit(next);if(isReference){setLocalW(next.map.w);setLocalH(next.map.h);setMaskVisible(false);setRestrictionLayer('access');setSaveImport(null);}setPendingMap(null);setSelection(new Set());setMode('place');setHover(null);setShowImage(false);setMessage(isReference?(withExample?'Starter farm opened':'Empty terrain reference opened')+' · original schematic art, version unverified · Undo restores previous plan':withExample?'Example layout opened · Undo restores previous plan':'Empty landscape opened · Undo restores previous plan')}
- function toggleCatalog(){
-  setCatalogPreference(!catalogOpen);
-  if(!catalogOpen)requestAnimationFrame(()=>search.current?.focus());
+ function toggleCatalog(event:React.MouseEvent<HTMLButtonElement>){
+  if(catalogOpen){closeCatalog();return;}
+  openCatalog(event.currentTarget);
  }
- function openCatalog(){
-  setCategory('All');
+ function openCatalog(opener:HTMLElement|null=null,nextCategory='All'){
+  catalogOpener.current=opener;
+  setCategory(nextCategory);
+  setQuery('');
   setCatalogPreference(true);
-  requestAnimationFrame(()=>search.current?.focus());
+  requestAnimationFrame(()=>search.current?.focus({preventScroll:true}));
  }
  function closeCatalog(){
   setCatalogPreference(false);
-  catalogToggle.current?.focus();
+  const opener=catalogOpener.current;
+  const fallback=[catalogToggle.current,mobileCatalogToggle.current].find(button=>button?.getClientRects().length);
+  (opener?.getClientRects().length?opener:fallback)?.focus({preventScroll:true});
+  catalogOpener.current=null;
  }
  function openInspector(section:string){
   setInspectorOpen(true);
@@ -177,6 +184,13 @@ export default function MapStudio({workspace}:{workspace:boolean}){
   if(restoreFocus)menu.querySelector('summary')?.focus();
  }
  function choose(id:string){setItem(id);setMode('place');setRotation(0);setRecent(v=>[id,...v.filter(i=>i!==id)].slice(0,6))}
+ function chooseFromCatalog(id:string){
+  choose(id);
+  if(!workspace&&window.matchMedia('(max-width: 700px)').matches){
+   closeCatalog();
+   canvas.current?.focus({preventScroll:true});
+  }
+ }
  function locate(e:React.PointerEvent<HTMLCanvasElement>):Point{const r=e.currentTarget.getBoundingClientRect(),v=viewRef.current;return {x:Math.floor((e.clientX-r.left-v.x)/(TILE*v.scale)),y:Math.floor((e.clientY-r.top-v.y)/(TILE*v.scale))}}
  function apply(p:Plan,point:Point):Plan{if(mode==='terrain'){try{const next=paintTerrain(p,point,terrainBrush);setError('');return next}catch(e){setError(String(e));return p}}if(mode==='erase'){const found=occupancy(p.objects).get(posKey(point.x,point.y));return found?applyGreenhouseGroundTransition(p,{...p,objects:p.objects.filter(o=>o.id!==found.id)}):p}if(p.objects.length>=4096){setError('Project limit: 4,096 placed objects');return p}const o:Placed={id:crypto.randomUUID(),itemId:item,...point,rotation};const err=placementError(p.map,p.objects,o);if(err){setError(err);return p}setError('');return {...p,objects:[...p.objects,o]}}
  function touchPoint(e:React.PointerEvent<HTMLCanvasElement>):ScreenPoint{const r=e.currentTarget.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -304,13 +318,17 @@ export default function MapStudio({workspace}:{workspace:boolean}){
   <button onClick={applyShare}>Open shared layout</button>
   <button onClick={()=>{setSharePreview(null);dismissIncomingShare()}}>Cancel preview</button>
  </div>;
+ const browseCategories=categories.filter(name=>name!=='All');
  const totals=Object.entries(plan.objects.reduce<Record<string,number>>((a,o)=>{a[o.itemId]=(a[o.itemId]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);
- return <><section hidden={!!linkedBuilding} className={'map-studio immersive-studio '+(focus?'map-focus':'')} aria-label="Scene farm planner">
+ return <><section hidden={!!linkedBuilding} className={'map-studio immersive-studio '+(!workspace?'map-first ':'')+(focus?'map-focus':'')} aria-label="Scene farm planner">
  <div className="map-header">
   <div className="map-title"><div><h2>Farm designer</h2><small>{plan.map.name} · {plan.map.w} × {plan.map.h} tiles · {plan.map.source==='original'?'Practice map':BUILTIN_FARMS.some(f=>f.id===plan.map.id)?'Farm reference':'Local map'}</small></div></div>
   <div className="map-actions">
+   {!workspace&&<div className="map-category-nav" role="group" aria-label="Object categories">
+    {browseCategories.map(name=><button key={name} aria-label={'Browse '+name} aria-controls="map-object-library" aria-pressed={catalogOpen&&category===name} onClick={event=>openCatalog(event.currentTarget,name)}>{name}</button>)}
+   </div>}
    <div className="map-action-group" role="group" aria-label="Panels">
-    <button ref={catalogToggle} aria-label="Toggle object library" aria-controls="map-object-library" aria-expanded={catalogOpen} onClick={toggleCatalog}>Object library</button>
+    <button className="map-desktop-library" ref={catalogToggle} aria-label="Toggle object library" aria-controls="map-object-library" aria-expanded={catalogOpen} onClick={toggleCatalog}>Object library</button>
     <button aria-label="Toggle map settings" aria-controls="map-settings" aria-expanded={inspectorOpen} onClick={()=>setInspectorOpen(v=>!v)}>Settings</button>
    </div>
    <div className="map-action-group map-history" role="group" aria-label="Edit history">
@@ -338,7 +356,7 @@ export default function MapStudio({workspace}:{workspace:boolean}){
   {shareError&&<><p role="alert" className="error">{shareError}</p><button onClick={()=>{dismissIncomingShare();setShareError('')}}>Dismiss</button></>}
  </section>}
  <div className="map-quickbar" aria-label="Quick planning controls">
- <button className="quick-brush" disabled={!ready||saving} onClick={openCatalog}><ItemIcon id={item} season={plan.season} atlas={atlas}/><span><small>Current brush · /</small><strong>{current.name}</strong></span><span aria-hidden="true">⌕</span></button>
+ <button className="quick-brush" disabled={!ready||saving} onClick={event=>openCatalog(event.currentTarget)}><ItemIcon id={item} season={plan.season} atlas={atlas}/><span><small>Current brush · /</small><strong>{current.name}</strong></span><span aria-hidden="true">⌕</span></button>
  {workspace&&<button disabled={!ready||saving||imagePending} onClick={()=>screenshotInput.current?.click()}>Use farm screenshot</button>}
  <label>Landscape<select aria-label="Quick landscape" value={plan.map.source==='original'||BUILTIN_FARMS.some(f=>f.id===plan.map.id)?plan.map.id:''} disabled={!ready||saving} onChange={e=>{if(e.target.value&&e.target.value!==plan.map.id){setPendingMap(e.target.value)}}}><option value="" disabled>Local terrain</option><optgroup label="Vanilla terrain references (preview)">{BUILTIN_FARMS.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</optgroup><optgroup label="Original practice landscapes">{MAPS.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</optgroup></select></label>
  <label>Season<select aria-label="Quick season" disabled={!ready||saving} value={plan.season} onChange={e=>commit({...plan,season:e.target.value as Season})}>{SEASONS.map(s=><option key={s} value={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></label>
@@ -347,8 +365,8 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  </div>
  {pendingMap&&<div className="map-confirm map-landscape-confirm" role="region" aria-label="Confirm landscape change"><p>Start a new layout on {[...BUILTIN_FARMS,...MAPS].find(m=>m.id===pendingMap)?.name}. Your current layout can be restored with Undo.</p>{BUILTIN_FARMS.some(f=>f.id===pendingMap)?<><button className="primary" onClick={()=>switchLandscape(true)}>Start farm</button><button onClick={()=>switchLandscape(false)}>Start empty</button></>:<><button className="primary" onClick={()=>switchLandscape(false)}>Start empty</button><button onClick={()=>switchLandscape(true)}>Load example</button></>}<button onClick={()=>setPendingMap(null)}>Cancel</button></div>}
  <div aria-busy={saving} inert={saving} className={"map-workspace "+(catalogOpen?"catalog-open ":"")+(inspectorOpen?"inspector-open":"")}>
- <aside id="map-object-library" className="map-catalog" hidden={!catalogOpen} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();closeCatalog()}}}><div className="catalog-top"><div className="catalog-heading"><h3>Objects <small>{catalog.length}</small></h3><button aria-label="Close object library" onClick={closeCatalog}>×</button></div><input ref={search} aria-label="Search objects" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find an object…"/>{plan.map.source!=='original'&&<label><input type="checkbox" checked={showPracticeObjects} onChange={e=>setShowPracticeObjects(e.target.checked)}/> Show practice objects</label>}</div><div className="catalog-tabs">{categories.map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>{catalogOpen&&recent.length>0&&!query&&category==='All'&&<div className="catalog-recent"><small>RECENT</small><div>{recent.filter(id=>practiceCatalog||!PRACTICE_OBJECTS.has(id)).map(id=><button key={id} title={itemById.get(id)?.name} aria-label={'Recent '+itemById.get(id)?.name} onClick={()=>choose(id)}><ItemIcon id={id} season={plan.season} atlas={atlas}/></button>)}</div></div>}<div className="catalog-items">{catalogOpen&&results.map(i=><button key={i.id} aria-pressed={item===i.id&&mode==='place'} onClick={()=>choose(i.id)} aria-label={'Place '+i.name}><ItemIcon id={i.id} season={plan.season} atlas={atlas}/><span>{i.name}</span><small>{i.w}×{i.h}{i.documented?' · rule':''}</small></button>)}{catalogOpen&&!results.length&&<div className="catalog-empty"><p>No matching objects.</p><button onClick={()=>{setQuery('');setCategory('All');search.current?.focus()}}>Clear filters</button></div>}</div></aside>
- <div className="map-center"><div className="map-toolbar"><div className="map-modes">{((workspace?['place','select','erase','pan','terrain']:['place','select','erase','pan']) as Mode[]).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==='place'?'✎ Place':m==='select'?'◇ Select':m==='erase'?'⌫ Erase':m==='terrain'?'Terrain':'↔ Pan'}</button>)}</div><div className="map-batch"><button aria-pressed={mode==='box'} onClick={()=>setMode('box')}>Box select</button><button aria-pressed={mode==='fill'} disabled={current.w!==1||current.h!==1} onClick={()=>setMode('fill')}>Fill area</button><button disabled={!clipboard.length} aria-pressed={mode==='paste'} onClick={()=>setMode('paste')}>Paste</button></div><div className="map-zoom"><button aria-label="Zoom out map" onClick={()=>zoom(1/1.2)}>−</button><span>{Math.round(view.scale*100)}%</span><button aria-label="Zoom in map" onClick={()=>zoom(1.2)}>+</button><button onClick={()=>fit()}>Fit</button></div></div>
+ <aside id="map-object-library" className="map-catalog" aria-label="Object library" hidden={!catalogOpen} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();closeCatalog()}}}><div className="catalog-top"><div className="catalog-heading"><h3>Objects <small>{catalog.length}</small></h3><button aria-label="Close object library" onClick={closeCatalog}>×</button></div><input ref={search} aria-label="Search objects" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find an object…"/>{plan.map.source!=='original'&&<label><input type="checkbox" checked={showPracticeObjects} onChange={e=>setShowPracticeObjects(e.target.checked)}/> Show practice objects</label>}</div><div className="catalog-tabs">{categories.map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>{catalogOpen&&recent.length>0&&!query&&category==='All'&&<div className="catalog-recent"><small>RECENT</small><div>{recent.filter(id=>practiceCatalog||!PRACTICE_OBJECTS.has(id)).map(id=><button key={id} title={itemById.get(id)?.name} aria-label={'Recent '+itemById.get(id)?.name} onClick={()=>chooseFromCatalog(id)}><ItemIcon id={id} season={plan.season} atlas={atlas}/></button>)}</div></div>}<div className="catalog-items">{catalogOpen&&results.map(i=><button key={i.id} aria-pressed={item===i.id&&mode==='place'} onClick={()=>chooseFromCatalog(i.id)} aria-label={'Place '+i.name}><ItemIcon id={i.id} season={plan.season} atlas={atlas}/><span>{i.name}</span><small>{i.w}×{i.h}{i.documented?' · rule':''}</small></button>)}{catalogOpen&&!results.length&&<div className="catalog-empty"><p>No matching objects.</p><button onClick={()=>{setQuery('');setCategory('All');search.current?.focus()}}>Clear filters</button></div>}</div></aside>
+ <div className="map-center"><div className="map-toolbar">{!workspace&&<button className="map-mobile-library" ref={mobileCatalogToggle} aria-label="Toggle object library" aria-controls="map-object-library" aria-expanded={catalogOpen} onClick={toggleCatalog}>Objects</button>}<div className="map-modes">{((workspace?['place','select','erase','pan','terrain']:['place','select','erase','pan']) as Mode[]).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==='place'?'✎ Place':m==='select'?'◇ Select':m==='erase'?'⌫ Erase':m==='terrain'?'Terrain':'↔ Pan'}</button>)}</div><div className="map-batch"><button aria-pressed={mode==='box'} onClick={()=>setMode('box')}>Box select</button><button aria-pressed={mode==='fill'} disabled={current.w!==1||current.h!==1} onClick={()=>setMode('fill')}>Fill area</button><button disabled={!clipboard.length} aria-pressed={mode==='paste'} onClick={()=>setMode('paste')}>Paste</button></div><div className="map-zoom"><button aria-label="Zoom out map" onClick={()=>zoom(1/1.2)}>−</button><span>{Math.round(view.scale*100)}%</span><button aria-label="Zoom in map" onClick={()=>zoom(1.2)}>+</button><button onClick={()=>fit()}>Fit</button></div></div>
  <div ref={host} className="map-viewport" style={{"--map-ratio":plan.map.w+" / "+plan.map.h} as React.CSSProperties} data-camera-x={view.x} data-camera-y={view.y} data-camera-scale={view.scale}><canvas ref={canvas} tabIndex={0} aria-label="Interactive original farm map" aria-describedby="scene-keyboard-help" onBlur={()=>setKeyboardTile(null)} onPointerDown={e=>{setKeyboardTile(null);down(e)}} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onPointerLeave={()=>setHover(null)} onKeyDown={keyboard} onContextMenu={e=>{e.preventDefault();openCatalog()}} style={{cursor:mode==='pan'?'grab':mode==='select'?'default':'crosshair'}}/><div className="environment-layer" aria-hidden="true"><canvas ref={effectCanvas} data-weather={weather} data-motion={animate&&!reducedMotion&&visible?"active":"static"}/></div><div className="map-overlay-label"><span className="live-dot"/> {plan.season} · {light} · {grid?'Grid on':'Grid off'}</div>{miniOpen&&<div className="map-minimap"><div><span>Map overview</span><button aria-label="Hide minimap" onClick={()=>setMiniOpen(false)}>−</button></div><canvas ref={miniRef} width={160} height={104} tabIndex={0} aria-label="Map overview; click to center or use arrow keys to pan" onClick={jumpMini} onKeyDown={e=>{const k=e.key;if(!k.startsWith('Arrow')&&k!=='Home')return;e.preventDefault();if(k==='Home'){fit();return}const v=viewRef.current;setCamera({...v,x:v.x+(k==='ArrowLeft'?80:k==='ArrowRight'?-80:0),y:v.y+(k==='ArrowUp'?80:k==='ArrowDown'?-80:0)})}}/></div>}{!miniOpen&&<button className="mini-show" onClick={()=>setMiniOpen(true)}>Show minimap</button>}</div>
  {water&&<div className="map-water-status"><span>{cropCount?covered+' of '+cropCount+' crops watered':'Place crops to measure watering coverage'}</span><button onClick={()=>openInspector('.irrigation-optimizer')}>Optimize watering</button></div>}
   <p id="scene-keyboard-help" className="map-sr-only">Use Shift and the arrow keys to choose a tile and Enter to place, select or erase. Use the arrow keys on their own to pan.</p>

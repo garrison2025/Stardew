@@ -42,10 +42,22 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season){
   if(t==='grass'||t==='forest'){for(let j=0;j<4;j++){const xx=px+Math.floor(hash(x,y,j+1)*14),yy=py+Math.floor(hash(x,y,j+9)*14);rect(c,xx,yy,1+(j%2),1,t==='forest'?p.leaf[1]:shade(base,j%2?8:-8))}
     if(t==='grass'&&n<.24){const xx=px+3+Math.floor(n*30),yy=py+8;rect(c,xx,yy,1,3,p.detail);rect(c,xx-2,yy+1,2,1,p.detail);rect(c,xx+1,yy-1,2,1,shade(base,23));if(n<.035){rect(c,xx,yy-3,3,2,season==='winter'?'#fff5e8':'#f4dc94');rect(c,xx+1,yy-3,1,1,'#d79664')}}
   }
-  if(t==='soil'){for(let j=0;j<3;j++){const yy=py+3+j*5;rect(c,px+1,yy,14,1,shade(p.soil,-24));rect(c,px+2,yy+1,11,1,shade(p.soil,14))}}
+  if(t==='soil'){
+   const fleckX=px+2+Math.floor(hash(x,y,23)*11),fleckY=py+2+Math.floor(hash(x,y,24)*11);
+   rect(c,px,py,T,T,shade(p.soil,Math.round((patch-.5)*11)));
+   rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
+   if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
+  }
   if(t==='road'){for(let j=0;j<6;j++)rect(c,px+Math.floor(hash(x,y,j+10)*14),py+Math.floor(hash(x,y,j+20)*14),1+(j%3===0?1:0),1,shade(p.road,j%2?15:-20))}
   if(t==='water'){if(n<.56){rect(c,px+2,py+4+Math.floor(n*9),5+Math.floor(n*7),1,shade(p.water,32));rect(c,px+8,py+12,5,1,shade(p.water,-10))}}
-  if(t==='cliff'){rect(c,px+2,py+6,12,1,shade(p.cliff,-23));rect(c,px+Math.floor(n*10),py+7,1,7,shade(p.cliff,-28));rect(c,px+3,py+11,6,1,shade(p.cliff,17))}
+  if(t==='cliff'){
+   for(let row=0;row<3;row++){
+    const yy=py+2+row*5,seam=px+2+Math.floor(hash(x,y,30+row)*10);
+    rect(c,px,yy+3,T,1,shade(p.cliff,-23));
+    rect(c,seam,yy,1,3,shade(p.cliff,-29));
+    rect(c,seam+1,yy,3,1,shade(p.cliff,17));
+   }
+  }
  }
  // All four shore edges, corner joins, cliff faces and soft path margins.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){

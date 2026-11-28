@@ -164,8 +164,8 @@ async function verifyMobile(browser, device, testAndroidPinch){
     await page.getByRole('button',{name:'Toggle object library'}).tap();
     await page.getByLabel('Search objects').fill('Seedling');
     await page.getByRole('button',{name:'Place Seedling',exact:true}).tap();
-    const closeCatalog=page.getByRole('button',{name:'Toggle object library'});
-    if(await closeCatalog.getAttribute('aria-expanded')==='true')await closeCatalog.tap();
+    assert.equal(await page.getByRole('button',{name:'Toggle object library'}).getAttribute('aria-expanded'),'false');
+    assert.equal(await page.getByRole('complementary',{name:'Object library'}).isVisible(),false);
     await page.getByRole('button',{name:'Fit',exact:true}).tap();
     const viewport=page.locator('.map-viewport');
     const counter=page.locator('[data-scene-count]');
