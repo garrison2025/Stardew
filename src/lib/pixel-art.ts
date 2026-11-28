@@ -3,7 +3,8 @@ import {dimensions,itemById,type Placed,type Season,type FarmMap,terrainAt} from
 export const TILE=16;
 export type Light='day'|'dusk'|'night';
 type Ctx=CanvasRenderingContext2D;
-export const palettes:Record<Season,{grass:string[];leaf:string[];soil:string;water:string;bank:string;road:string;cliff:string;detail:string}> = {
+export type TerrainPalette={grass:string[];leaf:string[];soil:string;water:string;bank:string;road:string;cliff:string;detail:string};
+export const palettes:Record<Season,TerrainPalette> = {
  spring:{grass:['#9fbc70','#a4c075','#a8c37a'],leaf:['#304f32','#456a38','#63883e','#88ad54','#b1c86b'],soil:'#a87a4e',water:'#478ca5',bank:'#c8b68a',road:'#d0ba8a',cliff:'#887f6e',detail:'#74974e'},
  summer:{grass:['#8fae60','#94b365','#98b76a'],leaf:['#2e5135','#426b36','#658d3c','#89ab4b','#abc45e'],soil:'#b18957',water:'#3c88a0',bank:'#c5b184',road:'#cfb684',cliff:'#8c8271',detail:'#6c9148'},
  autumn:{grass:['#bda76a','#c2ad70','#c7b375'],leaf:['#6b4836','#925a37','#b9743e','#d79b4b','#efc477'],soil:'#a77b52',water:'#5d8d9f',bank:'#cbbb8d',road:'#ccb688',cliff:'#887b70',detail:'#a3874e'},
@@ -18,8 +19,7 @@ function oval(c:Ctx,x:number,y:number,w:number,h:number,color:string){
 function pixel(c:Ctx,x:number,y:number,rows:string[],colors:Record<string,string>,scale=1){
  for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const col=colors[rows[j][i]];if(col)rect(c,x+i*scale,y+j*scale,scale,scale,col)}
 }
-function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:boolean,seed:number){
- const p=palettes[season].leaf;
+function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:boolean,seed:number,p=palettes[season].leaf){
  oval(c,x+w*.07,y+h*.79,w*.91,h*.18,'#223c2d55');rect(c,x+w*.43,y+h*.54,w*.17,h*.38,'#60442e');rect(c,x+w*.44,y+h*.55,w*.07,h*.34,'#95704a');
  if(pine){
   for(let j=0;j<4;j++){const top=y+h*(.02+j*.14),ww=w*(.36+j*.19),cx=x+w*.5;for(let k=0;k<Math.round(h*.34);k++){const half=Math.max(1,ww*(k+3)/(h*.34+3)/2);rect(c,cx-half,top+k,half*2,1,p[1]);rect(c,cx-half+1,top+k,half*.85,1,p[2]);if(k%4===0)rect(c,cx-half+2,top+k,half*.55,1,p[3])}rect(c,cx-ww*.42,top+h*.34-2,ww*.84,2,p[0]);}
@@ -32,8 +32,16 @@ function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:bo
  }
  if(season==='winter'){for(let j=0;j<4;j++)rect(c,x+w*(.24+j*.12),y+h*(.17+(j%2)*.18),w*.18,2,p[4])}
 }
-export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season){
- const p=palettes[season],T=TILE;
+function groundTone(x:number,y:number){
+ const left=Math.floor(x/9), top=Math.floor(y/9);
+ const u=(x%9)/9, v=(y%9)/9;
+ const near=hash(left,top,22)*(1-u)+hash(left+1,top,22)*u;
+ const far=hash(left,top+1,22)*(1-u)+hash(left+1,top+1,22)*u;
+ return (near*(1-v)+far*v-.5)*18;
+}
+
+export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season]){
+ const T=TILE, illustrated=p!==palettes[season];
  // Subtle terrain variation is patch-based, never a checkerboard.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
   const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y),patch=hash(Math.floor(x/5),Math.floor(y/5));
@@ -44,7 +52,7 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season){
   }
   if(t==='soil'){
    const fleckX=px+2+Math.floor(hash(x,y,23)*11),fleckY=py+2+Math.floor(hash(x,y,24)*11);
-   rect(c,px,py,T,T,shade(p.soil,Math.round((patch-.5)*11)));
+   rect(c,px,py,T,T,shade(p.soil,Math.round(illustrated?groundTone(x,y):(patch-.5)*11)));
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
   }
@@ -74,7 +82,16 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season){
    if(t==='cliff'&&south){rect(c,px,py+10,T,4,shade(p.cliff,-25));rect(c,px+3,py+10,2,4,shade(p.cliff,8));rect(c,px+10,py+12,4,1,shade(p.cliff,8))}
   }
  }
- for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++)if(terrainAt(map,x,y)==='forest'&&(x+y)%2===0){const n=hash(x,y,5);foliage(c,x*T-3+Math.round(n*3),y*T-8,22+Math.round(n*5),26+Math.round(n*6),season,n<.35,Math.floor(n*1000))}
+ for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
+  if(terrainAt(map,x,y)!=='forest')continue;
+  const cluster=Math.floor(x/2), row=Math.floor(y/2);
+  const tree=illustrated
+   ? x%2===Math.floor(hash(cluster,row,18)*2)&&y%2===Math.floor(hash(cluster,row,19)*2)
+   : (x+y)%2===0;
+  if(!tree)continue;
+  const n=hash(x,y,5), offset=illustrated?Math.round(hash(x,y,21)*7)-3:Math.round(n*3);
+  foliage(c,x*T-3+offset,y*T-8,22+Math.round(n*5),26+Math.round(n*6),season,n<.35,Math.floor(n*1000),p.leaf);
+ }
 }
 type CropShape='root'|'round'|'berry'|'leaf'|'stalk'|'flower'|'vine';
 const cropShapes:Record<string,CropShape>={

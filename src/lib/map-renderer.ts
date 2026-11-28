@@ -1,30 +1,20 @@
 import type {RestrictionLayer} from './data-layers';
 import {dimensions,itemById,irrigation,type FarmMap,type Season,type Plan,type Placed} from './map-model';
-import {TILE,rect,sprite,drawTerrainArt} from './pixel-art';
+import {TILE,rect,sprite,drawTerrainArt,type TerrainPalette} from './pixel-art';
 import {OUTDOOR,OUTDOOR_TILES,drawPackTile} from './art-packs';
+import {referenceScenery} from './reference-scenery';
 export {TILE,drawLighting} from './pixel-art';
 export type {Light} from './pixel-art';
-export function drawTerrain(c:CanvasRenderingContext2D,map:FarmMap,season:Season){
- drawTerrainArt(c,map,season);
- const r=map.restrictions;if(r?.source!=='local-restriction-mask'||!/^local-starplan-[0-7]$/.test(map.id))return;
- // Restriction classes, not inferred lakes, rocks or game artwork. Draw readable boundaries at all zooms.
- const blocked=(x:number,y:number)=>x>=0&&y>=0&&x<map.w&&y<map.h&&r.access[y*map.w+x]==='N';
- const dark=season==='winter'?'#71888b':season==='autumn'?'#655848':'#39594c',edge=season==='winter'?'#b5c9ca':season==='autumn'?'#b09a72':'#8ea77a';
- c.save();
- for(let i=0;i<r.access.length;i++){
-  const x=i%map.w,y=Math.floor(i/map.w),px=x*TILE,py=y*TILE;
-  if(r.access[i]==='N'){
-   rect(c,px,py,TILE,TILE,dark);
-   const grain=(Math.imul(x+13,73856093)^Math.imul(y+7,19349663))>>>0;rect(c,px+2+(grain%9),py+3,3,2,'#ffffff12');rect(c,px+3,py+8+(grain%5),5,1,'#00000024');if((grain%4)===0)rect(c,px+10,py+9,2,2,'#ffffff1c');
-   if(!blocked(x-1,y))rect(c,px,py,2,TILE,edge);if(!blocked(x+1,y))rect(c,px+14,py,2,TILE,edge);
-   if(!blocked(x,y-1))rect(c,px,py,TILE,2,edge);if(!blocked(x,y+1))rect(c,px,py+14,TILE,2,edge);
-  }else if(r.build[i]!=='B'&&r.till[i]!=='T'){
-   rect(c,px,py,TILE,TILE,'#cbd3ad38');rect(c,px+3,py+11,4,1,'#50685250');
-  }else if(r.till[i]==='T'||r.till[i]==='D'){
-   rect(c,px,py,TILE,TILE,'#b7814820');if((x+y)%2===0)rect(c,px+3,py+12,4,1,'#76552d32');
-  }
- }
- c.restore();
+const sceneryPalettes: Record<Season, TerrainPalette> = {
+ spring: {grass:['#648c4f','#709753','#789d57'],leaf:['#173e35','#255749','#3d7652','#63925e','#a1bd6c'],soil:'#dba264',water:'#347f8c',bank:'#9d704c',road:'#dac295',cliff:'#766453',detail:'#426d45'},
+ summer: {grass:['#728849','#7e924b','#8c9850'],leaf:['#183f3c','#255745','#406e49','#688d53','#a5b761'],soil:'#e0ad6b',water:'#31768a',bank:'#a47a54',road:'#d6ba86',cliff:'#806953',detail:'#4b6e3b'},
+ autumn: {grass:['#9c873e','#aa9244','#b29a49'],leaf:['#55372f','#794635','#aa593c','#d18a46','#e5b060'],soil:'#cb925d',water:'#467e83',bank:'#9b6b47',road:'#d4b07e',cliff:'#795f4e',detail:'#856333'},
+ winter: {grass:['#bfd1d0','#c8dbd9','#d1dfd9'],leaf:['#284c50','#3d6868','#688487','#9ab4b1','#dfe9df'],soil:'#adb9ba',water:'#6496a4',bank:'#a9b8b3',road:'#c3cacc',cliff:'#697a7e',detail:'#829f9c'},
+};
+
+export function drawTerrain(c: CanvasRenderingContext2D, map: FarmMap, season: Season) {
+ const painted = referenceScenery(map);
+ drawTerrainArt(c, painted, season, painted === map ? undefined : sceneryPalettes[season]);
 }
 export function drawItem(c:CanvasRenderingContext2D,o:Placed,season:Season,selected=false,atlas:HTMLImageElement|null=null){
  const image=sprite(o,season);if(!image)return;const d=dimensions(o),x=o.x*TILE,y=o.y*TILE,w=d.w*TILE,h=d.h*TILE;c.save();c.imageSmoothingEnabled=false;const item=itemById.get(o.itemId);

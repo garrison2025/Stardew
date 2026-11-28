@@ -14,6 +14,32 @@ async function openPanels(){await openPanel('Toggle object library');await openP
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){await page.setViewportSize(viewport);for(const entry of pages){await visit(entry.path);assert.equal(await page.locator('h1').textContent(),entry.h1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+viewport.width+': '+entry.path);}}
 await page.setViewportSize({width:1440,height:1000});await visit('/');
 assert.equal(await page.getByLabel('Quick landscape').inputValue(),'local-starplan-0');
+const standardCanvas = page.locator('.map-viewport > canvas[aria-label="Interactive original farm map"]');
+function sceneryColors(canvas) {
+ const holder = canvas.parentElement;
+ const scale = Number(holder.dataset.cameraScale);
+ const x = Number(holder.dataset.cameraX), y = Number(holder.dataset.cameraY);
+ const dpr = canvas.width / holder.clientWidth;
+ const ctx = canvas.getContext('2d');
+ const color = (col, row) => [...ctx.getImageData(
+  Math.floor((x + (col + .5) * 16 * scale) * dpr),
+  Math.floor((y + (row + .5) * 16 * scale) * dpr), 1, 1).data].slice(0,3);
+ return {field:color(38,28), pond:color(40,53), woods:[[5,4],[6,5],[8,4],[10,3],[11,5]].map(([x,y])=>color(x,y))};
+}
+await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+const painted = await standardCanvas.evaluate(sceneryColors);
+assert.ok(painted.field[0]>180&&painted.field[0]>painted.field[1]+28,`Expected warm field: ${painted.field}`);
+assert.ok(painted.pond[2]>painted.pond[0]+30&&painted.pond[1]>painted.pond[0]+30,`Expected teal pond: ${painted.pond}`);
+assert.ok(painted.woods.filter(([r,g])=>g>r+12).length>=3,`Expected green woods: ${painted.woods}`);
+await page.screenshot({path:'test-artifacts/standard-farm-scenery.png'});
+await openPanel('Toggle map settings');
+const restrictionColors=page.getByLabel('Show restriction colors',{exact:true});
+assert.equal(await restrictionColors.isChecked(),false);
+await restrictionColors.check();
+await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+assert.notDeepEqual(await standardCanvas.evaluate(sceneryColors),painted);
+await restrictionColors.uncheck();
+await page.getByRole('button',{name:'Toggle map settings',exact:true}).click();
 await openPanel('Toggle object library');
 await page.getByRole('button',{name:'Place Barn (game footprint)',exact:true}).waitFor();
 assert.equal(await page.getByRole('button',{name:'Place Barn',exact:true}).count(),0);
