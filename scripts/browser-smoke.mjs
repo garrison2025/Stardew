@@ -14,6 +14,7 @@ async function openPanels(){await openPanel('Toggle object library');await openP
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){await page.setViewportSize(viewport);for(const entry of pages){await visit(entry.path);assert.equal(await page.locator('h1').textContent(),entry.h1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+viewport.width+': '+entry.path);}}
 await page.setViewportSize({width:1440,height:1000});await visit('/');
 assert.equal(await page.getByLabel('Quick landscape').inputValue(),'local-starplan-0');
+await openPanel('Toggle object library');
 await page.getByRole('button',{name:'Place Barn (game footprint)',exact:true}).waitFor();
 assert.equal(await page.getByRole('button',{name:'Place Barn',exact:true}).count(),0);
 await page.getByLabel('Show practice objects').check();
@@ -80,6 +81,7 @@ assert.equal(await mobileCatalog.getAttribute('aria-expanded'),'false');
 const mobileCanvasBox=await page.locator('.map-viewport').boundingBox();
 const mobileToolbarBox=await page.locator('.map-first .map-toolbar').boundingBox();
 assert.ok(mobileCanvasBox&&mobileToolbarBox&&mobileToolbarBox.y>=mobileCanvasBox.y+mobileCanvasBox.height-1);
+await page.screenshot({path:'test-artifacts/scene-mobile-default.png'});
 assert.equal(await page.locator('#map-object-library .catalog-items canvas').count(),0);
 assert.equal(await page.locator('#map-settings .landscape-thumb').count(),0);
 await mobileCatalog.click();
