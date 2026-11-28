@@ -17,6 +17,12 @@ for(const base of [publicOrigin,...(privateOrigin?[privateOrigin]:[])]){
  if(commonRevision)assert.equal(revision,commonRevision,'Public and private preview revisions differ');else commonRevision=revision;
  const robots=await (await get(base,'/robots.txt')).text();assert.ok(/Disallow:\s*\//i.test(robots));
  for(const asset of ['/art/kenney-outdoor.png','/art/kenney-indoor.png']){const r=await get(base,asset);assert.ok((r.headers.get('content-type')||'').startsWith('image/png'));const b=Buffer.from(await r.arrayBuffer());assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}
+ for(const resource of ['/art/manifest.json','/licenses/stardew-checkup.txt','/licenses/stardew-valley-data.txt','/licenses/mouseypounds.txt']){
+  const response=await get(base,resource),body=await response.text();
+  assert.ok(body.trim().length>0,base+resource+' empty resource');
+  assert.doesNotMatch(response.headers.get('content-type')||'',/text\/html/i,base+resource+' unexpected HTML');
+  if(resource.endsWith('.json'))JSON.parse(body);
+ }
  const credit=await fetch(base+'/art/credits.html',{redirect:'manual',signal:AbortSignal.timeout(15000)});if(credit.status===308||credit.status===301){assert.equal(new URL(credit.headers.get('location')||'',base).href,base+'/art/credits','Unexpected artwork-credit redirect');await get(base,'/art/credits')}else assert.equal(credit.status,200,'Artwork credits');await get(base,'/nonexistent-preview-acceptance-check-404',404);
  const html=await(await get(base,'/tracker/',200,true)).text();assert.equal(html.includes('Choose main save file'),base===privateOrigin,'Save input separation');
  if(base===publicOrigin&&privateOrigin)assert.ok(html.includes(privateOrigin+'/tracker/'),'Public tracker does not link to configured private origin');

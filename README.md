@@ -1,11 +1,19 @@
-# Field & Farm — Stardew fan-tool development preview
+# Field & Farm — Stardew Valley fan-tool preview
 
-Independent fan-tool platform based on the V2.0 plan. Astro, React, TypeScript; no backend, no paid API, no original game assets. **Not a production-ready game tool.** The 16 routes are noindex development previews, and no ads are loaded. Manual data and synthetic examples are labeled. See [release acceptance](docs/RELEASE.md).
+Independent, free browser-based toolkit for the existing sixteen tool routes. Astro, React, TypeScript; no backend, paid API, official game artwork or advertising. Eight schematic terrain references, sixteen editable layout examples, crop and processing planning, local save observations, collection trackers and supported event predictions. The current scope is practical competitor-reference functionality, not complete official-game compatibility. See [release evidence](docs/RELEASE.md) and [competitor acceptance policy](docs/COMPETITOR-ACCEPTANCE-STANDARD.md).
 
-## Run
-Node 22.23.4 (see .nvmrc); npm ci; npm run dev. npm run check, npm test, npm run build. To build the workspace separately: npm run build:workspace. The public build outputs to dist and the workspace build to dist-workspace; deploy each to its own distinct origin, never the same origin. Set PUBLIC_WORKSPACE_ORIGIN to the real HTTPS private origin when available. Preview Cloudflare Pages build command: npm run build; output dist. For private workspace: npm run build:workspace; output dist-workspace. No indexing or commercial deployment until rights, real game data, independent fixtures and release acceptance pass.
+- [Public preview](https://stardew-67b.pages.dev/): no personal save inputs, no persistent private workspace storage.
+- [Private workspace](https://stardew-local-workspace.pages.dev/): separate origin, local save parsing, explicit project and progress storage in IndexedDB, backup export/restore, no third-party requests or ads.
+- Both hosts remain noindex. Commercial data/asset review, actual custom domains, localized search evidence and formal release approvals are not complete. Original game imagery is not bundled; derived terrain flags have unresolved commercial scope.
 
-The initial public preview does not accept save files. The workspace accepts local XML inspection only and optionally stores manually saved entries in IndexedDB. The source is not a license to use game data or assets.
+## Run and verify
 
-## Verification and release evidence
-`npm run audit:performance` records Chromium lab performance for the 16 public routes at desktop and throttled mobile profiles after `npm run build` and `npx playwright install chromium`. The CI screenshot artifact also includes the JSON report; it does not certify field CWV or physical devices. Run the **Live preview verification** workflow against the expected full Git commit and both deployed preview origins, or run `npm run audit:live -- https://PUBLIC_ORIGIN https://PRIVATE_ORIGIN --revision FULL_SHA`. Leave private origin blank only for explicitly public-only evidence. No automatic deployment or rollback occurs.
+Node version from `.nvmrc`; `npm ci`; `npm run dev`. Run `npm run check`, `npm test`, `npm run build`, `npm run build:workspace`, and `npm run test:coverage`. Public and private outputs are `dist` and `dist-workspace`, respectively. Deploy to different origins; configure `PUBLIC_SITE_ORIGIN` and `PUBLIC_WORKSPACE_ORIGIN`. Preview is the default.
+
+CI verifies both builds, reference provenance, unit tests, browser workflows, SEO/GEO, local performance and dependencies. The production rehearsal uses disposable example origins, never actual approval changes. After merge, Live preview verification requires the same exact revision on both Pages hosts:
+
+```sh
+npm run audit:live -- https://stardew-67b.pages.dev https://stardew-local-workspace.pages.dev --revision FULL_SHA
+```
+
+For release and recovery see [cutover and rollback runbook](docs/PRODUCTION-CUTOVER-RUNBOOK.md). No CI rehearsal authorizes commercial deployment. Do not enable indexing or ads merely because tests pass.

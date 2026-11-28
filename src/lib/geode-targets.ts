@@ -10,7 +10,8 @@ export function geodeTargetRows(input:GeodeInput,count:number,undonated?:readonl
 // Each row is an alternative for the same opening index, not a simultaneous reward.
 export function planGeodeTargets(input:GeodeInput,count:number,stock:Record<GeodeType,number>,missing:readonly string[]){
  for(const t of GEODE_TYPES)if(!Number.isSafeInteger(stock[t])||stock[t]<0||stock[t]>100)throw Error('Container stock must be 0–100');
- const remain={...stock},want=new Set(missing),matrix=GEODE_TYPES.map(t=>predictGeodes(input,t,count));
+ if(missing.some(id=>!ITEM_MAP.has(id)))throw Error('Unknown museum target');
+ const remain={...stock},want=new Set(missing),targetCount=want.size,matrix=GEODE_TYPES.map(t=>predictGeodes(input,t,count));
  const steps:{opening:number;type:GeodeType;name:string;quantity:number;museumId:string|null;newTarget:boolean}[]=[];
  for(let i=0;i<count;i++){
   const available=GEODE_TYPES.flatMap((type,j)=>remain[type]>0?[{type,r:matrix[j][i]}]:[]);
@@ -20,5 +21,5 @@ export function planGeodeTargets(input:GeodeInput,count:number,stock:Record<Geod
   const newTarget=!!selected.museumId&&want.delete(selected.museumId);remain[selected.type]--;
   steps.push({...selected,newTarget});
  }
- return {steps,remaining:remain,matched:missing.length-want.size,unmatched:[...want]};
+ return {steps,remaining:remain,matched:targetCount-want.size,unmatched:[...want]};
 }
