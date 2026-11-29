@@ -388,3 +388,122 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   .journal-home .map-first-heading .journal-tool-meta { width: 100%; }
   .journal-content .map-first .map-center .map-toolbar { justify-content: flex-start; }
 }
+
+/* Harvest workbench: light application chrome, focused original-art canvas.
+   Shared by the existing sixteen tools and private workspace. */
+:root {
+ --bg:#f5f3ec;--ink:#26362c;--muted:#58675b;--green:#365e48;--green-deep:#254735;
+ --green-soft:#e7eee2;--border:#dedfd2;--panel:#fffdf7;--radius:12px;
+ --shadow:0 4px 16px #26362c0b;--workbench-surface:#fdfbf5;--workbench-line:#deded1;
+ --workbench-action:#345b46;--workbench-wheat:#f0dfbb;--workbench-stage:#1d2d25;
+}
+.journal-header {background:var(--workbench-surface);color:var(--ink);border-bottom:1px solid var(--workbench-line)}
+.journal-nav {min-height:60px;gap:clamp(12px,2.4vw,34px)}
+.journal-brand {color:#263e2e;font-weight:600}
+.journal-brand i {color:#86632d}
+.journal-brandmark {background:var(--workbench-wheat);color:#37513d;width:34px;height:34px}
+.journal-nav>nav a,.journal-directory summary,.journal-header .tool-finder-trigger {color:#425348;border-radius:7px}
+.journal-nav>nav a:hover,.journal-directory summary:hover,.journal-directory[open] summary {background:#edf0e7;color:#263e2e}
+.journal-nav>nav a[aria-current=page] {background:#e1eadb;color:#254735}
+.journal-header .tool-finder-trigger {background:#fffdf8;border-color:var(--workbench-line)}
+.journal-header .tool-finder-trigger:hover:not(:disabled) {background:#e8eee3;color:#254735;border-color:#a8b9a7}
+.journal-header .tool-finder-trigger kbd {color:#56685a;background:#f1f2ea;border-color:#d8ded1}
+.journal-directory-grid {background:#fffdf8;box-shadow:0 10px 30px #1d322b24}
+.journal-content {padding-top:22px}
+.journal-content:not(.map-first-page) .journal-intro {border:0;border-radius:0;padding:0;background:none;min-height:0;gap:18px}
+.journal-content:not(.map-first-page) .journal-intro h1 {font-size:clamp(28px,3.3vw,40px);letter-spacing:-.04em}
+.journal-content:not(.map-first-page) .journal-intro-copy {max-width:76ch}
+.journal-content:not(.map-first-page) .journal-intro p {line-height:1.55}
+.journal-content:not(.map-first-page) .journal-emblem {width:48px;border-radius:12px;background:#e2ebdc;color:#3b654b;outline:none;box-shadow:none}
+.journal-content .panel {background:var(--panel);border-color:var(--workbench-line);border-radius:12px;box-shadow:var(--shadow)}
+.journal-content .panel h2,.journal-reading h2 {font:660 clamp(20px,2.1vw,27px)/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.journal-content .panel h3 {letter-spacing:-.015em}
+.journal-content input:not([type=checkbox]):not([type=range]),.journal-content select,.journal-content textarea {border-color:#d6dace;background-color:#fffefa}
+.journal-content input:focus-visible,.journal-content select:focus-visible,.journal-content textarea:focus-visible,.journal-content button:focus-visible,.journal-header a:focus-visible,.journal-header button:focus-visible {outline:2px solid #557d60;outline-offset:2px}
+.journal-content .metric {background:#f1f3eb;border-color:#e1e5da;border-radius:9px}
+.journal-crop-results .metric:first-child {background:#284a3a;color:#fff9ed;border-color:#284a3a}
+.journal-content .rule-card,.journal-content .farm-economy,.journal-content .workspace-entry {background:#f3f5ed;border-color:#dfe5d9}
+.journal-content .planner-switch {background:#e9ece2;border-color:#dce1d4}
+.journal-content .planner-switch button[aria-pressed=true] {background:#fffdf8;color:#294b37;box-shadow:0 1px 3px #24392b14}
+.journal-reading .guide-steps>div,.journal-reading .related-grid>a {background:#fffdf8;border-color:var(--workbench-line)}
+.journal-home .map-first-page {padding-top:10px}
+.journal-home .map-first-heading {margin-bottom:9px}
+.journal-home .map-first-heading .journal-intro h1 {font-size:clamp(23px,2.3vw,32px);letter-spacing:-.045em}
+.journal-content .immersive-studio {--editor-divider:#d9ded2;--editor-paper:var(--workbench-surface);border:1px solid #d3dacf;border-radius:12px;background:var(--workbench-surface);box-shadow:0 5px 20px #26362c12}
+.journal-home .map-first-page .map-first .map-header {background:var(--workbench-surface);color:var(--ink);border-bottom:1px solid var(--workbench-line);padding:8px 10px;gap:10px}
+.journal-content .map-first .map-title h2 {color:#263e2e;font:680 16px/1.25 system-ui,sans-serif;letter-spacing:-.02em}
+.journal-content .map-first .map-title small {color:#586b5c;font-size:11px}
+.journal-content .map-first .map-header button,.journal-content .map-first .map-project-menu summary {background:#f4f5ed;border-color:#dce1d5;color:#344b3b;border-radius:7px;box-shadow:none}
+.journal-content .map-first .map-header button:hover:not(:disabled),.journal-content .map-first .map-project-menu summary:hover,.journal-content .map-first .map-project-menu[open] summary {background:#e6eddf;border-color:#9db49f;color:#254735}
+.journal-content .map-first .map-header button[aria-expanded=true],.journal-content .map-first .map-header button[aria-pressed=true],.journal-content .map-first .map-actions .map-action-group button[aria-expanded=true] {background:#dce9d8;color:#244b33;border-color:#9ab59a}
+.journal-content .map-first .map-header .map-layouts-button {background:var(--workbench-action);border-color:var(--workbench-action);color:#fffdf7;font-weight:700}
+.journal-content .map-first .map-header .map-layouts-button:hover:not(:disabled) {background:#254735;color:#fffdf7;border-color:#254735}
+.journal-content .map-first .map-category-nav {gap:3px}
+.journal-content .map-first .map-category-nav button {background:transparent;border-color:transparent;font-weight:600}
+.journal-home .map-first-page .map-first .map-category-nav button[aria-pressed=true] {background:#e1eadb;border-color:#afc1aa;color:#254735}
+.journal-content .map-first .map-quickbar {background:#f6f4eb;border:0;border-bottom:1px solid #dce0d2;padding:6px 10px;gap:7px}
+.journal-content .map-first .map-quickbar label {font-weight:600;color:#536557}
+.journal-content .map-first .map-quickbar button {border-color:#d8ded0;background:#fffdf8;border-radius:7px}
+.journal-content .map-first .map-quickbar button[aria-pressed=true] {background:#dfeada;color:#244b33;border-color:#9fb99d}
+.journal-content .map-first .map-viewport {background:var(--workbench-stage)}
+.journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(350px,calc(100dvh - 310px),850px)}
+.journal-content .map-first .map-overlay-label,.journal-content .map-first .map-minimap,.journal-content .map-first .mini-show {background:#23382ee8;border-color:#60776a;color:#f5f6ef}
+.journal-content .map-first .map-center .map-toolbar {background:#fdfbf5;border-top:1px solid #d9ded2;padding:7px 10px;gap:10px}
+.journal-content .map-first .map-toolbar button {color:#354b3b;background:#f2f4eb;border-color:#dce1d4;border-radius:7px}
+.journal-content .map-first .map-toolbar button:hover:not(:disabled) {color:#254735;background:#e7eee1;border-color:#9cb39a}
+.journal-content .map-first .map-toolbar button[aria-pressed=true] {color:#fffdf7;background:var(--workbench-action);border-color:var(--workbench-action)}
+.journal-content .map-first .map-zoom span {color:#526456}
+.journal-content .map-first .map-bottom,.journal-content .map-first .map-feedback,.journal-content .map-first .map-footer,.journal-content .map-first .touch-hint {background:#f6f5ee;color:#526456;border-color:#dce0d5}
+.journal-content .map-first .map-footer .quick-help summary {background:#edf1e7;color:#354e3c;border-color:#d2ddce}
+.journal-content .map-first .map-catalog,.journal-content .map-first .map-inspector {background:#fffdf7;border-color:#dce0d4}
+.journal-content .map-first .catalog-items button {background:#f8f7ef;border-color:#e1e3d7;border-radius:8px}
+.journal-content .map-first .catalog-items button[aria-pressed=true] {background:#e0eadc;border-color:#8dab91}
+.journal-content .map-first .catalog-items button:hover:not(:disabled) {background:#eaf0e5;border-color:#a1b4a0}
+.journal-content .map-first .map-section {border-color:#e0e3d8}
+.journal-content .map-first .map-section h3 {color:#354d3a}
+.journal-content .layout-gallery {background:#fffdf7;border-color:#d5dfd0;border-radius:12px}
+.journal-content .layout-gallery .layout-card {border-radius:9px}
+.journal-content .layout-gallery .layout-card[aria-pressed=true] {border-color:#759a79;background:#e8efe3}
+.journal-content .layout-card-picture {background:#24382d}
+@media(max-width:900px) {
+ .journal-nav {gap:4px 10px;padding-block:6px}
+ .journal-nav>nav {gap:3px}
+ .journal-nav>nav a {min-height:36px;padding-inline:9px}
+}
+@media(max-width:700px) {
+ .journal-content:not(.map-first-page) {padding-top:14px}
+ .journal-content:not(.map-first-page) .journal-intro h1 {font-size:clamp(25px,6.5vw,31px)}
+ .journal-content:not(.map-first-page) .journal-intro {gap:8px}
+ .journal-content:not(.map-first-page) .journal-intro p {font-size:13px}
+ .journal-content:not(.map-first-page) .journal-emblem {width:38px}
+ .journal-content .panel {padding:14px}
+ .journal-content .panel h2 {font-size:21px}
+ .journal-home .map-first-page {padding-top:6px}
+ .journal-home .map-first-heading {gap:0;margin-bottom:6px}
+ .journal-home .map-first-heading .journal-intro h1 {font-size:clamp(21px,5.7vw,26px)}
+ .journal-home .map-first-heading .journal-tool-meta {min-height:24px}
+ .journal-home .map-first-page .map-first .map-header {padding:5px 7px;gap:4px}
+ .journal-home .map-first-page .map-first .map-actions {gap:3px}
+ .journal-content .map-first .map-quickbar {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px 7px}
+ .journal-content .map-first .map-quickbar label {grid-column:span 3}
+ .journal-content .map-first .map-quickbar>button:not(.quick-brush) {grid-column:span 2;min-height:44px}
+ .journal-content .map-first .map-quickbar select {min-height:44px;max-width:none;font-size:12px}
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(250px,calc(100dvh - 415px),480px);min-height:250px;max-height:none;aspect-ratio:auto}
+ .journal-content .map-first .map-center .map-toolbar {display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:6px;overflow:visible}
+ .journal-content .map-first .map-toolbar .map-modes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0}
+ .journal-content .map-first .map-toolbar .map-modes button {min-width:0;padding-inline:3px;font-size:11px}
+ .journal-content .map-first .map-toolbar .map-batch,.journal-content .map-first .map-toolbar .map-zoom {min-width:0;justify-content:space-between;gap:3px}
+ .journal-content .map-first .map-toolbar .map-batch {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .journal-content .map-first .map-toolbar .map-zoom {grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(60px,1fr);text-align:center}
+ .journal-content .map-first .map-toolbar button {min-height:44px}
+ .journal-content .map-first .map-toolbar .map-mobile-library {background:#e4ebdf;font-weight:700;padding-inline:7px}
+ .journal-content .map-first .map-toolbar .map-mobile-library[aria-expanded=true] {background:#cfe0ca;border-color:#8dab91}
+ .journal-content .map-first .map-minimap {width:78px}
+ .journal-content .map-first .map-minimap canvas {width:68px}
+ .journal-content .map-first .map-footer {font-size:11px;line-height:1.45}
+}
+@media(max-width:360px) {
+ .journal-content .map-first .map-toolbar .map-modes button {font-size:10px}
+ .journal-content .map-first .map-toolbar .map-mobile-library {padding-inline:4px;font-size:11px}
+ .journal-content .map-first .map-header .map-actions button {padding-inline:4px}
+}
