@@ -296,6 +296,10 @@ try{
             assert.equal(response.status(),200,name+' '+entry.path);
             assert.match(response.headers()['x-robots-tag'],/noindex/i);
             await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+            if(isPrivate){
+              await page.getByRole('heading',{name:'Local data controls',exact:true}).waitFor();
+              await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Loading local save tools…'].includes(el.textContent)));
+            }
             if(isPrivate&&entry.slug==='tracker')await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>el.textContent==='Loading local progress…'));
             if(isPrivate&&entry.slug==='perfection')await page.getByText(/Local collection counts update this estimate automatically|Some collection records could not be loaded/).waitFor();
             assert.equal(await page.locator('h1').count(),1);
@@ -361,6 +365,7 @@ try{
         });
         assert.ok(contrast>=4.5,name+' metric contrast '+contrast);
         const input=page.getByLabel('Choose main save file',{exact:true});
+        if(isPrivate)await input.waitFor();
         assert.equal(await input.count(),isPrivate?1:0,name+' save input separation');
         if(isPrivate){
           await input.setInputFiles({name:'synthetic.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>synthetic</gameVersion><privateMarker>LOCAL_ONLY_RELEASE_MARKER</privateMarker></SaveGame>')});
