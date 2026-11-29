@@ -15,7 +15,15 @@ export function referenceScenery(map: FarmMap): FarmMap {
   const blocked = (x: number, y: number) => !inside(x, y) || rules.access[y * w + x] === 'N';
   const tiles: Terrain[] = map.tiles.map((_, i) => {
     const x = i % w, y = Math.floor(i / w);
-    if (!blocked(x, y)) return rules.till[i] === 'T' || rules.till[i] === 'D' ? 'soil' : 'grass';
+    if (!blocked(x, y)) {
+      if (rules.till[i] === 'T' || rules.till[i] === 'D') return 'soil';
+      // The road paint here is a sandy color, with no road or placement rule.
+      return map.id === 'local-starplan-6' ? 'road' : 'grass';
+    }
+    const river = map.id === 'local-starplan-1' && y >= 17;
+    const coast = map.id === 'local-starplan-6' && y >= 20
+      && (x < w * .14 || x >= w * .69 || y >= h * .67);
+    if (river || coast) return 'water';
     if (neighbors.some(([dx, dy]) => !blocked(x + dx, y + dy))) return 'cliff';
     return 'forest';
   });

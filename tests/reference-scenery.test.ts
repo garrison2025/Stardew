@@ -18,7 +18,9 @@ test('illustrated terrain preserves every farm rule and only decorates blocked t
    assert.equal(original.tiles[i],rules.till[i]==='T'?'soil':'grass');
   });
   const water=applied.tiles.filter(tile=>tile==='water').length;
-  assert.equal(water,farm.id==='local-starplan-0'?142:0);
+  if(farm.id==='local-starplan-0')assert.equal(water,142);
+  else if(['local-starplan-1','local-starplan-6'].includes(farm.id))assert.ok(water>1000);
+  else assert.equal(water,0);
  }
 });
 
@@ -31,4 +33,18 @@ test('private edits on a reference map take precedence over illustration',()=>{
  assert.equal(illustrated.tiles[29*80+38],'road');
  assert.equal(illustrated.tiles[29*80+39],'road');
  assert.equal(illustrated.restrictions,base.map.restrictions);
+});
+
+test('beach illustration distinguishes sandy ground while leaving tillable soil intact',()=>{
+ const beach=builtinFarmMap('local-starplan-6');
+ const tiles=referenceScenery(beach).tiles;
+ const rules=beach.restrictions!;
+ assert.ok(tiles.filter(tile=>tile==='road').length>100);
+ tiles.forEach((tile,index)=>{
+  if(tile==='road'){
+   assert.equal(rules.access[index],'C');
+   assert.notEqual(rules.till[index],'T');
+  }
+  if(rules.access[index]==='C'&&rules.till[index]==='T')assert.equal(tile,'soil');
+ });
 });

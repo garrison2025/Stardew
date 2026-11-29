@@ -14,7 +14,12 @@ const sceneryPalettes: Record<Season, TerrainPalette> = {
 
 export function drawTerrain(c: CanvasRenderingContext2D, map: FarmMap, season: Season) {
  const painted = referenceScenery(map);
- drawTerrainArt(c, painted, season, painted === map ? undefined : sceneryPalettes[season]);
+ if(painted===map){drawTerrainArt(c,map,season);return;}
+ const palette=sceneryPalettes[season];
+ const coastal=map.id==='local-starplan-6'&&season!=='winter';
+ drawTerrainArt(c,painted,season,coastal?{
+  ...palette,road:'#e5c78f',soil:'#a56e48',water:'#378f97',bank:'#efdba2',
+ }:palette);
 }
 export function drawItem(c:CanvasRenderingContext2D,o:Placed,season:Season,selected=false,atlas:HTMLImageElement|null=null){
  const image=sprite(o,season);if(!image)return;const d=dimensions(o),x=o.x*TILE,y=o.y*TILE,w=d.w*TILE,h=d.h*TILE;c.save();c.imageSmoothingEnabled=false;const item=itemById.get(o.itemId);

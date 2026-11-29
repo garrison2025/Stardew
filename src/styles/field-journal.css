@@ -293,3 +293,64 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   }
   .map-first .catalog-top input:not([type=checkbox]) { font-size: 16px; }
 }
+
+
+.layout-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+.layout-gallery {
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(84dvh, 760px);
+  padding: clamp(12px, 3vw, 24px);
+  overflow: auto;
+  border: 1px solid #cbb8cd;
+  border-radius: 16px;
+  background: #fffaf2;
+  color: #332a3b;
+}
+.layout-gallery::backdrop { background: #1d1b2bcc; }
+.layout-gallery > header,
+.layout-gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.layout-gallery > header { justify-content: space-between; }
+.layout-gallery > header h2 { margin: 0; font-size: clamp(18px, 3vw, 25px); }
+.layout-gallery button { min-height: 44px; }
+.layout-gallery-filters button[aria-pressed=true] { background: #e8dbef; border-color: #9777a5; }
+.layout-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px),1fr)); gap: 10px; }
+.layout-gallery .layout-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #dccce0;
+  background: #fffdf9;
+  color: inherit;
+  text-align: left;
+}
+.layout-gallery .layout-card[aria-pressed=true] { border-color: #765588; background: #f4ebf6; }
+.layout-card-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: #28362d;
+  border-radius: 6px;
+}
+.layout-card .layout-thumbnail { width: 100%; height: 100%; object-fit: contain; }
+.layout-card > span:not(.layout-card-picture) { font-size: 13px; }
+.layout-gallery-preview { margin-top: 16px; padding: 12px; border-radius: 9px; background: #f1e9f2; }
+.layout-gallery-preview h3 { margin: 0 0 6px; }
+.layout-gallery-preview > .primary { margin-top: 10px; }

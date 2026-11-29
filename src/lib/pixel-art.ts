@@ -45,14 +45,17 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
  // Subtle terrain variation is patch-based, never a checkerboard.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
   const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y),patch=hash(Math.floor(x/5),Math.floor(y/5));
-  const base=p.grass[Math.floor(patch*3)];
+  const quadrant=(x>=map.w/2?1:0)+(y>=map.h/2?2:0);
+  const zone=illustrated&&map.id==='local-starplan-5'?[-9,10,-14,3][quadrant]:0;
+  const grass=p.grass[Math.floor(patch*3)];
+  const base=zone?shade(grass,zone):grass;
   rect(c,px,py,T,T,t==='water'?p.water:t==='cliff'?p.cliff:t==='soil'?p.soil:t==='road'?p.road:t==='forest'?p.leaf[0]:base);
   if(t==='grass'||t==='forest'){for(let j=0;j<4;j++){const xx=px+Math.floor(hash(x,y,j+1)*14),yy=py+Math.floor(hash(x,y,j+9)*14);rect(c,xx,yy,1+(j%2),1,t==='forest'?p.leaf[1]:shade(base,j%2?8:-8))}
     if(t==='grass'&&n<.24){const xx=px+3+Math.floor(n*30),yy=py+8;rect(c,xx,yy,1,3,p.detail);rect(c,xx-2,yy+1,2,1,p.detail);rect(c,xx+1,yy-1,2,1,shade(base,23));if(n<.035){rect(c,xx,yy-3,3,2,season==='winter'?'#fff5e8':'#f4dc94');rect(c,xx+1,yy-3,1,1,'#d79664')}}
   }
   if(t==='soil'){
    const fleckX=px+2+Math.floor(hash(x,y,23)*11),fleckY=py+2+Math.floor(hash(x,y,24)*11);
-   rect(c,px,py,T,T,shade(p.soil,Math.round(illustrated?groundTone(x,y):(patch-.5)*11)));
+   rect(c,px,py,T,T,shade(p.soil,Math.round(illustrated?groundTone(x,y)+zone:(patch-.5)*11)));
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
   }
