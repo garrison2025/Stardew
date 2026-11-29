@@ -4,8 +4,9 @@
   "pagesOrigin": "https://stardew-67b.pages.dev",
   "pagesProject": "stardew",
   "legacyWorkspaceOrigin": "https://stardew-local-workspace.pages.dev",
-  "customDomainStatus": "verified DNS, HTTPS and revision in run 46217927051; contact check pending",
+  "customDomainStatus": "verified DNS, HTTPS, contact and exact deployment revision in run 46220440689",
   "thirdPartyScriptsAllowed": false,
-  "workspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
-  "workspaceIsolationStatus": "staged; domain binding and migration not verified"
+  "workspaceOrigin": "https://stardewvalleyfarmplanner.com",
+  "workspaceIsolationStatus": "browser rehearsal passed; optional hostname deferred until commercial stage; current same-origin workspace remains ad-free",
+  "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com"
 }
