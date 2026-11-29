@@ -29,7 +29,7 @@ const checks={
  '/predictor/':async page=>{
   await page.getByRole('button',{name:'Calculate next 20 openings'}).click();
   assert.equal(await page.getByRole('table',{name:'Alternate outcomes for opening the selected container at each index'}).locator('tbody tr').count(),20);
-  for(const [section,button,table,count] of [['Golden Coconut openings','Predict Golden Coconuts','Golden Coconut predictions',20],['Mystery Box rewards','Predict Mystery Boxes','Mystery Box predictions',20],['Special mine floors','Predict special mine floors','Special mine floor predictions',28]]){
+  for(const [section,button,table,count] of [['Golden Coconut openings','Predict Golden Coconuts','Golden Coconut predictions',20],['Mystery Box rewards','Predict Mystery Boxes','Mystery Box predictions',20],['Special mine floors','Predict special mine floors','Special mine floor predictions',28],['Forge enchantment predictions','Predict enchantments','Forge enchantment predictions',20],['Prize Ticket rewards','Predict Prize Tickets','Prize Ticket predictions',40],['Bookseller dates and seeded offers','Predict Bookseller visits','Bookseller predictions',2]]){
    await page.getByText(section,{exact:true}).click();await page.getByRole('button',{name:button,exact:true}).click();
    assert.equal(await page.getByRole('table',{name:table,exact:true}).locator('tbody tr').count(),count);
   }

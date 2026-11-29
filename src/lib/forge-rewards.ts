@@ -28,7 +28,7 @@ export function predictPrizes(input:GeodeInput,opened:number,count:number){
 }
 const days=[[11,12,21,22,25],[9,12,18,25,27],[4,7,8,9,12,19,22,25],[5,11,12,19,22,24]];
 const rareBooks=["The Alleyway Buffet","The Art O' Crabbing","Dwarvish Safety Manual","Jewels Of The Sea","Raccoon Journal","Woody's Secret","Jack Be Nimble, Jack Be Thick","Friendship 101","Monster Compendium","Mapping Cave Systems","Treasure Appraisal Guide"];
-// Unsigned upstream XXH32 string hashes for the four stable shop keys, captured independently.
+// Signed upstream XXH32 string hashes for the four stable shop keys, captured independently.
 const shopHashes=[1625623026,-1544030538,1818799037,-294150685];
 export function predictBookseller(gameId:string,legacy:boolean,year:number,season:number){
  if(!Number.isSafeInteger(year)||year<1||year>100||!Number.isInteger(season)||season<0||season>3)throw Error('Choose a year from 1 to 100 and a season.');

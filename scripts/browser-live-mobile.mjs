@@ -44,7 +44,12 @@ try{
      await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Choose main save file — loading local save tools…'].includes(el.textContent)));
      if(entry.slug==='tracker')await page.getByLabel('Choose main save file',{exact:true}).waitFor();
     }
-    await settle();assertClean(path);verified.push(path);
+    await settle();
+    if(isPrivate){
+     const leaks=await page.evaluate(paths=>[...document.querySelectorAll('main a[href],header a[href]')].filter(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&paths.includes(u.pathname)&&!a.textContent.includes('Back to public tool')}).map(a=>({text:a.textContent.trim(),href:a.getAttribute('href')})),pages.map(p=>p.path));
+     assert.deepEqual(leaks,[],device+' '+path+' private tool links escape workspace');
+    }
+    assertClean(path);verified.push(path);
     if(!isPrivate){
      const metrics=await page.evaluate(()=>{
       const nav=performance.getEntriesByType('navigation')[0];

@@ -321,3 +321,5 @@ body{background:var(--studio-cream)}
  .journal-content .workspace-map.map-focus .map-viewport{height:clamp(350px,72dvh,720px);min-height:clamp(350px,72dvh,720px);max-height:none;aspect-ratio:auto;flex:0 0 auto}
  .immersive-studio .map-selection-actions button{min-height:44px}
 }
+
+.prediction-scenarios{border:0;padding:0;margin:0;min-width:0;width:100%;display:grid;gap:12px}
