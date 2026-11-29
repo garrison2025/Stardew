@@ -5,8 +5,8 @@ assert.equal(pub.enabled,true);assert.equal(release.status,'development-preview'
 const allowed=freeIndexPages(pub,pages,release),origin=id.canonicalOrigin;
 const root=process.argv[2]||'dist';for(const p of allowed){const file=path.join(root,p.slug,'index.html');const html=activateSeo(fs.readFileSync(file,'utf8'),p,origin);assertProductionPage(html,p,origin);fs.writeFileSync(file,html)}
 const file=path.join(root,'_headers');let headers=fs.readFileSync(file,'utf8').replace(/^\s*X-Robots-Tag:\s*noindex,\s*nofollow\s*$/im,'');assert.ok(!/X-Robots-Tag:\s*noindex/i.test(headers));
-for(const p of ['/', '/farm-comparison','/farm-comparison/','/workspace','/workspace/*','/about','/about/','/contact','/contact/','/privacy','/privacy/','/terms','/terms/','/licenses','/licenses/','/licenses/*','/art/*','/404.html'])headers+='\n'+p+'\n  X-Robots-Tag: noindex, nofollow\n';
+for(const p of [...pub.excludedPaths.flatMap(p=>p==='/'?['/']:[p.slice(0,-1),p]),'/workspace','/workspace/*','/about','/about/','/contact','/contact/','/privacy','/privacy/','/terms','/terms/','/licenses','/licenses/','/licenses/*','/art/*','/404.html'])headers+='\n'+p+'\n  X-Robots-Tag: noindex, nofollow\n';
 fs.writeFileSync(file,headers+pagesAliasNoindexHeaders());fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');fs.writeFileSync(path.join(root,'sitemap.xml'),sitemapFor(allowed,origin));
 for(const p of pages.filter(p=>!pub.indexPaths.includes(p.path)))assert.match(fs.readFileSync(path.join(root,p.slug,'index.html'),'utf8'),/noindex,nofollow/);
 for(const p of pages)assert.match(fs.readFileSync(path.join(root,'workspace',p.slug,'index.html'),'utf8'),/noindex,nofollow/);
-console.log('Free reference index build: 14 reviewed search destinations, 2 map routes held, 16 workspace routes noindex; no advertising. Not a rights clearance.');
+console.log('Free reference index build: '+allowed.length+' reviewed search destinations, '+pub.excludedPaths.length+' held, 16 workspace routes noindex; no advertising. Not a rights clearance.');
