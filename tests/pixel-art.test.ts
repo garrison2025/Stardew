@@ -8,7 +8,8 @@ test('terrain detail is deterministic across passes and distinct across seasons'
  const before=JSON.stringify(map);
  function paint(season:'spring'|'summer'|'autumn'|'winter'){
   const calls:unknown[][]=[];
-  const c={fillStyle:'',fillRect(...args:number[]){calls.push([this.fillStyle,...args])},save(){},restore(){}} as unknown as CanvasRenderingContext2D;
+  const recorder={fillStyle:'',fillRect(...args:number[]){calls.push([recorder.fillStyle,...args])},save(){},restore(){}};
+  const c=recorder as unknown as CanvasRenderingContext2D;
   drawTerrainArt(c,map,season);
   return calls;
  }

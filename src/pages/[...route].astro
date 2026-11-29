@@ -53,7 +53,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to tool</a>
-<div class:list={['journal-shell',page.slug===''?'journal-home':'']}>
+<div class:list={['journal-shell',page.slug===''?'journal-home':'',workspace?'journal-workspace':'']}>
 <header class="journal-header">
  <div class="journal-nav">
   <a class="journal-brand" href="/"><span class="journal-brandmark" aria-hidden="true">✿</span><span>Field <i>&amp;</i> Farm</span></a>

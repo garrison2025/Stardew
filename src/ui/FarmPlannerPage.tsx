@@ -16,7 +16,7 @@ export default function FarmPlannerPage({workspace}: {workspace: boolean}) {
    <button aria-pressed={tab==='classic'} onClick={()=>setTab('classic')}>Classic grid editor</button>
   </div>;
  return <>
-  {workspace && <><FarmProfileControls/>{editorSwitch}</>}
+  {workspace && <div className="workspace-commandbar"><div className="workspace-editor-choice"><span className="workspace-command-label">DESIGN STUDIO</span>{editorSwitch}</div><FarmProfileControls/></div>}
   {tab==='classic' && <Suspense fallback={<p role="status">Loading editor…</p>}><ClassicPlanner workspace={workspace}/></Suspense>}
   <div hidden={tab!=='scene'}><MapStudio workspace={workspace}/></div>
   {indoorMounted && <div hidden={tab!=='indoor'}><Suspense fallback={<p role="status">Loading editor…</p>}><IndoorStudio workspace={workspace}/></Suspense></div>}
