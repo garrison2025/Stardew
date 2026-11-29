@@ -7,6 +7,7 @@
   "customDomainStatus": "verified DNS, HTTPS, contact and exact deployment revision in run 46220440689",
   "thirdPartyScriptsAllowed": false,
   "workspaceOrigin": "https://stardewvalleyfarmplanner.com",
-  "workspaceIsolationStatus": "browser rehearsal passed; optional hostname deferred until commercial stage; current same-origin workspace remains ad-free",
-  "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com"
+  "workspaceIsolationStatus": "Owner requires future ads on the canonical apex only; private-origin migration remains ad-free and pending actual verification.",
+  "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
+  "advertisingOrigin": "https://stardewvalleyfarmplanner.com"
 }

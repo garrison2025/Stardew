@@ -17,13 +17,8 @@ jobs:
       - run: node scripts/build-commercial-candidate.mjs
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-commercial-candidate.mjs
-      - run: npm run build
-      - run: node scripts/stage-ad-origin-rehearsal.mjs
-      - run: node scripts/browser-ad-origin-rehearsal.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: independent-terrain-candidate
-          path: |
-            dist-commercial-candidate/
-            dist-ad-origin-rehearsal/ad-origin-audit.json
+          path: dist-commercial-candidate/
