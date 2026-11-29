@@ -3,7 +3,7 @@ import {dimensions,itemById,irrigation,type FarmMap,type Season,type Plan,type P
 import {TILE,rect,sprite,drawTerrainArt,type TerrainPalette} from './pixel-art';
 import {OUTDOOR,OUTDOOR_TILES,drawPackTile} from './art-packs';
 import {referenceScenery} from './reference-scenery';
-import {objectVisualBounds,useSceneOriginalArt} from './scene-object-scale';
+import {objectVisualBounds,useSceneOriginalArt,pixelAlignedSpriteRect} from './scene-object-scale';
 import {drawIllustratedReference} from './illustrated-reference.ts';
 export {TILE,drawLighting} from './pixel-art';
 export type {Light} from './pixel-art';
@@ -29,7 +29,11 @@ export function drawItem(c:CanvasRenderingContext2D,o:Placed,season:Season,selec
   rect(c,x+3,y+h-5,w-3,5,'#20242235');
   rect(c,x+w-3,y+7,3,h-10,'#20242222');
  }
- const tile=OUTDOOR_TILES[o.itemId];if(useSceneOriginalArt(o.itemId)||!atlas||!tile||(o.itemId==='flowerbed'&&(season==='autumn'||season==='winter'))||!drawPackTile(c,atlas,OUTDOOR,tile,x,y,w,h))c.drawImage(image,x+v.offsetX*TILE,y+v.offsetY*TILE,v.w*TILE,v.h*TILE);
+ const tile=OUTDOOR_TILES[o.itemId];if(useSceneOriginalArt(o.itemId)||!atlas||!tile||(o.itemId==='flowerbed'&&(season==='autumn'||season==='winter'))||!drawPackTile(c,atlas,OUTDOOR,tile,x,y,w,h)){
+  const raw={x:x+v.offsetX*TILE,y:y+v.offsetY*TILE,w:v.w*TILE,h:v.h*TILE};
+  const dst=useSceneOriginalArt(o.itemId)?pixelAlignedSpriteRect(raw.x,raw.y,raw.w,raw.h,c.getTransform()):raw;
+  c.drawImage(image,dst.x,dst.y,dst.w,dst.h);
+ }
  if(selected){c.strokeStyle='#fff2a1';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}c.restore();
 }
 export function drawObjects(c:CanvasRenderingContext2D,plan:Plan,selected:Set<string>,showWater:boolean,showGrid:boolean,ghost:Placed|null,valid:boolean,atlas:HTMLImageElement|null=null,protectedTiles:ReadonlySet<string>|null=null,junimoTiles?:ReadonlySet<string>,garden?:{beeTiles:ReadonlySet<string>;treeTiles:ReadonlySet<string>;conflictTiles:ReadonlySet<string>}|null){

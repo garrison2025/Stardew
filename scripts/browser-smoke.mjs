@@ -99,10 +99,11 @@ await page.mouse.click(houseBox.x+houseX+20.5*16*houseScale,houseBox.y+houseY+32
 await page.locator('[data-scene-count="5"]').waitFor();
 await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const housePixels=await houseCanvas.evaluate(c=>{
- const h=c.parentElement,s=Number(h.dataset.cameraScale),x=Number(h.dataset.cameraX),y=Number(h.dataset.cameraY),dpr=c.width/h.clientWidth,ctx=c.getContext('2d');
- const color=(tx,ty)=>Array.from(ctx.getImageData(Math.floor((x+tx*16*s)*dpr),Math.floor((y+ty*16*s)*dpr),1,1).data).slice(0,3);
- // Compare corresponding roof points well above the ground footprint and the center wall.
- return {starterRoof:color(63.5,11),addedRoof:color(24.5,31),starterWall:color(63.5,14.4),addedWall:color(24.5,34.4)};
+ const h=c.parentElement,s=Number(h.dataset.cameraScale),x=Number(h.dataset.cameraX),y=Number(h.dataset.cameraY),ctx=c.getContext('2d');
+ const d=Math.min(window.devicePixelRatio||1,2),w=Math.round(9*16*s*d),height=Math.round(7*16*s*d);
+ const color=(ax,ay,tx,ty)=>Array.from(ctx.getImageData(Math.round((x+ax*16*s)*d)+Math.floor((tx-ax)/9*w),Math.round((y+ay*16*s)*d)+Math.floor((ty-ay)/7*height),1,1).data).slice(0,3);
+ // Corresponding pixels of the same device-aligned raster, not neighboring texels.
+ return {starterRoof:color(59,10,63.5,11),addedRoof:color(20,30,24.5,31),starterWall:color(59,10,63.5,14.4),addedWall:color(20,30,24.5,34.4)};
 });
 for(const part of ['Roof','Wall'])assert.ok(housePixels['starter'+part].every((v,i)=>Math.abs(v-housePixels['added'+part][i])<=8),'Identical full-size building artwork: '+JSON.stringify(housePixels));
 await page.screenshot({path:'test-artifacts/full-size-farmhouse-placement.png'});

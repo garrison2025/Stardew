@@ -86,7 +86,7 @@ try{
     }
     return {width:native.width,height:native.height,buildings:result};
    },'data:image/png;base64,'+bytes.toString('base64'));
-   assert.ok(comparison.width>=68*16&&comparison.height>=38*16);assert.equal(comparison.width%16,0);assert.equal(comparison.height%16,0);
+   assert.equal(comparison.width,80*16);assert.equal(comparison.height,65*16);
    for(const [name,row] of Object.entries(comparison.buildings)){
      assert.ok(row.nativeCompared>2000,name+' insufficient native coverage');
      assert.equal(row.nativeMismatch,0,name+' native sprite mismatch: '+JSON.stringify(comparison));
