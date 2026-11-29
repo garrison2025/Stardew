@@ -130,7 +130,7 @@ def main():
         publication = read_config("free-publication.json")
         held_paths = publication["excludedPaths"]
         indexed = publication["indexPaths"]
-        if len(paths) != 16 or len(indexed) != 14 or len(set(indexed)) != 14 or set(held_paths) != {"/", "/farm-comparison/"} or set(paths) != set(indexed) | set(held_paths) or set(indexed) & set(held_paths):
+        if len(paths) != 16 or held_paths not in ([], ["/", "/farm-comparison/"]) or len(indexed) != 16 - len(held_paths) or len(set(indexed)) != len(indexed) or set(paths) != set(indexed) | set(held_paths) or set(indexed) & set(held_paths):
             raise ValueError("Invalid free-index scope")
         paths = [path for path in paths if path in indexed]
     if args.mode == "preview":

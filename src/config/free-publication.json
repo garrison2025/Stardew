@@ -2,8 +2,9 @@
   "schema": 1,
   "enabled": true,
   "mode": "free-reference-indexing",
-  "decision": "Owner approved phased free publication and separate commercial review on 2026-11-29. Operational search discovery only; not legal clearance.",
+  "decision": "Owner requested completion of all remaining core search entry points on 2026-11-29. Expand already-public ad-free reference discovery to all 16 routes, independently of commercial approval; no legal clearance inferred.",
   "indexPaths": [
+    "/",
     "/bundles/",
     "/museum/",
     "/predictor/",
@@ -16,21 +17,19 @@
     "/shipping/",
     "/cooking/",
     "/golden-walnuts/",
+    "/farm-comparison/",
     "/grandpa-calculator/",
     "/skills/"
   ],
-  "excludedPaths": [
-    "/",
-    "/farm-comparison/"
-  ],
+  "excludedPaths": [],
   "commercialApproval": false,
   "adsEnabled": false,
-  "distributionNote": "All existing preview tools and bundles remain publicly accessible; exclusion from indexing does not remove data or establish distribution rights. Terrain pack commercial use remains unconfirmed.",
+  "distributionNote": "All existing reference tools and data remain publicly accessible. Indexing is search discovery, not a distribution license. Game-derived terrain and other game-dependent material have unconfirmed rights; advertising and commercial approval remain disabled.",
   "scopeReview": [
     {
       "path": "/",
-      "basis": "Pinned derived terrain, original schematic art; hold search promotion pending terrain review",
-      "searchDisposition": "hold",
+      "basis": "Existing pinned terrain restriction reference and independently drawn schematic art; public ad-free search discovery only; underlying rights unconfirmed",
+      "searchDisposition": "free-reference",
       "commercialStatus": "unconfirmed",
       "rightsClearance": false
     },
@@ -120,8 +119,8 @@
     },
     {
       "path": "/farm-comparison/",
-      "basis": "Pinned derived terrain, original schematic art; hold search promotion pending terrain review",
-      "searchDisposition": "hold",
+      "basis": "Existing pinned terrain restriction reference and independently drawn schematic art; public ad-free search discovery only; underlying rights unconfirmed",
+      "searchDisposition": "free-reference",
       "commercialStatus": "unconfirmed",
       "rightsClearance": false
     },
