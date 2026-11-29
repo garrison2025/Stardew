@@ -5,22 +5,29 @@ import {MUSEUM_ITEMS} from '../lib/museum-data';
 import {decodeMuseum} from '../lib/museum-progress';
 import {readLocal} from '../lib/local';
 import CartForecast from './CartForecast';
+import type {CartStart} from '../lib/cart-forecast';
 import EventCalendar from './EventCalendar';
 import {GEODE_TYPES,predictGeodes,type GeodeInput,type GeodeType} from '../lib/geode-prediction';
 const demo:GeodeInput={gameId:'123456789',playerId:'987654321',opened:0,mineLevel:120,legacy:false,qiBeans:false};
 const empty:GeodeInput={...demo,gameId:'',playerId:''};
 export default function PredictorTool({workspace}:{workspace:boolean}){
  const [route,setRoute]=useState<GeodeType>('Geode'),[input,setInput]=useState(workspace?empty:demo),[result,setResult]=useState<ReturnType<typeof predictGeodes>>([]),[error,setError]=useState('');
+ const [savedStart,setSavedStart]=useState<CartStart>();
  const [ready,setReady]=useState(false), [importing,setImporting]=useState(false), [importStatus,setImportStatus]=useState('');
  async function prefill(file: File) {
   setImporting(true);
   setImportStatus('');
   setResult([]);
   setError('');
-  setInput(empty);
   try {
-   setInput(await (await import('../lib/save-parser')).readGeodeSave(file));
-   setImportStatus('Main-player fields loaded for this session. Confirm an unmodded PC 1.6.15 save and review the switches before calculating.');
+   const parser=await import('../lib/save-parser');
+   const [geodes,dates]=await Promise.allSettled([parser.readGeodeSave(file),parser.readCartSave(file)]);
+   if(geodes.status==='fulfilled')setInput(geodes.value);
+   else {setInput(empty);setError(String(geodes.reason))}
+   setSavedStart(dates.status==='fulfilled'?dates.value:undefined);
+   const loaded=[geodes.status==='fulfilled'?'geode fields':'',dates.status==='fulfilled'?'cart and event dates':''].filter(Boolean);
+   if(loaded.length)setImportStatus('Loaded '+loaded.join(' and ')+' for this session. Confirm an unmodded PC 1.6.15 save and review the switches.');
+   if(dates.status==='rejected'&&geodes.status==='fulfilled')setError('Cart and event dates could not be read: '+String(dates.reason));
   } catch (e) {
    setError((e as Error).message);
   } finally {
@@ -59,4 +66,4 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
  {error&&<p role="alert" className="error">{error}</p>}
  {result.length>0&&<div className="tablewrap" tabIndex={0} role="region" aria-label="Container opening outcomes scrollable table"><table><caption>Alternate outcomes for opening the selected container at each index</caption><thead><tr><th>Opening</th><th>Item</th><th>Quantity</th></tr></thead><tbody>{result.map(r=><tr key={r.opening}><td>{r.opening}</td><td>{r.name}</td><td>{r.quantity}</td></tr>)}</tbody></table></div>}
  <details className="rule-card"><summary>Does luck affect geode contents?</summary><p>Daily luck and temporary luck bonuses do not change the contents of ordinary, Frozen, Magma or Omni Geodes. Luck can influence how often geodes are found; finding and opening are different mechanics. This is why the opening model has no luck slider.</p><p>Read the reference rules for <a href="https://stardewvalleywiki.com/Geode">geodes</a> and <a href="https://stardewvalleywiki.com/Luck">luck</a>. This does not establish the correctness of every predicted opening.</p></details>
- <h3>Geode collection planning</h3><p>Find which undonated museum entries have a recorded source in a selected geode or trove. These are possible sources, not probabilities, opening order or guaranteed outcomes.</p>{workspace&&<button onClick={()=>void load()}>Load saved museum donations</button>}<p role="status">{status}</p><div className="metrics"><div className="metric"><small>Undonated matching entries</small><b>{items.length}</b></div></div><div className="rules-grid">{items.map(i=><article className="rule-card" key={i.id}><strong>{i.name}</strong><small>{i.hint}</small></article>)}</div><a href="/museum/">Open museum collection tracker</a></section><GeodeTargetPlanner key={JSON.stringify([input,donated])} input={input} donated={donated}/><ExtraPredictions key={JSON.stringify(input)} input={input}/><CartForecast workspace={workspace}/><EventCalendar workspace={workspace}/></>}
+ <h3>Geode collection planning</h3><p>Find which undonated museum entries have a recorded source in a selected geode or trove. These are possible sources, not probabilities, opening order or guaranteed outcomes.</p>{workspace&&<button onClick={()=>void load()}>Load saved museum donations</button>}<p role="status">{status}</p><div className="metrics"><div className="metric"><small>Undonated matching entries</small><b>{items.length}</b></div></div><div className="rules-grid">{items.map(i=><article className="rule-card" key={i.id}><strong>{i.name}</strong><small>{i.hint}</small></article>)}</div><a href="/museum/">Open museum collection tracker</a></section><GeodeTargetPlanner key={JSON.stringify([input,donated])} input={input} donated={donated}/><ExtraPredictions key={JSON.stringify(input)} input={input}/><CartForecast workspace={workspace} savedStart={savedStart}/><EventCalendar workspace={workspace} savedStart={savedStart}/></>}
