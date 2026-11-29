@@ -1,11 +1,11 @@
-import {readSave,readGeodeSave,readCartSave} from './save-parser-core';
-type Request={operation:'save'|'geode'|'cart';file:File};
+import {readSave,readGeodeSave,readCartSave,readPredictionSave} from './save-parser-core';
+type Request={operation:'save'|'geode'|'cart'|'predictions';file:File};
 const worker=self as unknown as {onmessage:((event:MessageEvent<Request>)=>void)|null;postMessage:(data:unknown)=>void};
 worker.onmessage=async({data})=>{
  try{
   const {operation,file}=data;
   if(!(file instanceof File))throw Error('Choose a local save file.');
-  const fn=operation==='save'?readSave:operation==='geode'?readGeodeSave:operation==='cart'?readCartSave:null;
+  const fn=operation==='save'?readSave:operation==='geode'?readGeodeSave:operation==='cart'?readCartSave:operation==='predictions'?readPredictionSave:null;
   if(!fn)throw Error('Unsupported save operation.');
   worker.postMessage({ok:true,value:await fn(file)});
  }catch(error){
