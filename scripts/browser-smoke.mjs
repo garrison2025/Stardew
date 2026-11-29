@@ -61,7 +61,28 @@ await page.getByRole('button',{name:'Place Barn (game footprint)',exact:true}).w
 assert.equal(await page.getByRole('button',{name:'Place Barn',exact:true}).count(),0);
 await page.getByLabel('Show practice objects').check();
 await page.getByRole('button',{name:'Place Barn',exact:true}).waitFor();
+await page.getByRole('button',{name:'Place Barn',exact:true}).click();
 await page.getByLabel('Show practice objects').uncheck();
+await page.locator('.quick-brush').getByText('Barn (game footprint)',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Place Farmhouse (saved footprint)',exact:true}).waitFor();
+await page.getByRole('button',{name:'Place Farmhouse (saved footprint)',exact:true}).click();
+await page.getByRole('button',{name:'Toggle object library',exact:true}).click();
+await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+const houseViewport=page.locator('.map-viewport'),houseCanvas=houseViewport.locator('canvas[aria-label="Interactive original farm map"]');
+const houseBox=await houseCanvas.boundingBox(),houseScale=Number(await houseViewport.getAttribute('data-camera-scale')),houseX=Number(await houseViewport.getAttribute('data-camera-x')),houseY=Number(await houseViewport.getAttribute('data-camera-y'));
+assert.ok(houseBox&&houseScale>0);
+await page.mouse.click(houseBox.x+houseX+20.5*16*houseScale,houseBox.y+houseY+32.5*16*houseScale);
+await page.mouse.move(houseBox.x-2,houseBox.y-2);
+await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+const housePixels=await houseCanvas.evaluate(c=>{
+ const h=c.parentElement,s=Number(h.dataset.cameraScale),x=Number(h.dataset.cameraX),y=Number(h.dataset.cameraY),dpr=c.width/h.clientWidth,ctx=c.getContext('2d');
+ const color=(tx,ty)=>Array.from(ctx.getImageData(Math.floor((x+tx*16*s)*dpr),Math.floor((y+ty*16*s)*dpr),1,1).data).slice(0,3);
+ // Compare corresponding roof points well above the ground footprint and the center wall.
+ return {starterRoof:color(63.5,11),addedRoof:color(24.5,31),starterWall:color(63.5,14.4),addedWall:color(24.5,34.4)};
+});
+for(const part of ['Roof','Wall'])assert.ok(housePixels['starter'+part].every((v,i)=>Math.abs(v-housePixels['added'+part][i])<=8),'Identical full-size building artwork: '+JSON.stringify(housePixels));
+await page.screenshot({path:'test-artifacts/full-size-farmhouse-placement.png'});
+await page.getByRole('button',{name:'Undo',exact:true}).click();
 await page.keyboard.press('Control+k');
 const finder=page.getByRole('dialog',{name:'Find a tool'});
 const searchTools=finder.getByRole('searchbox');
