@@ -18,3 +18,12 @@ test('terrain detail is deterministic across passes and distinct across seasons'
  assert.equal(JSON.stringify(map),before);
  assert.ok(spring.length<map.w*map.h*90,'decorative paint budget');
 });
+
+
+test('forest edge texture adds deterministic in-tile shading without altering legal terrain',()=>{
+ const map=blankLocalMap(8,8);map.tiles[3*8+2]='forest';const before=JSON.stringify(map);
+ const calls:{color:string;box:number[]}[]=[];const recorder={fillStyle:'',fillRect(...box:number[]){calls.push({color:recorder.fillStyle,box})},save(){},restore(){}};
+ drawTerrainArt(recorder as unknown as CanvasRenderingContext2D,map,'spring');
+ assert.ok(calls.some(({color,box})=>color==='#244a3226'&&box[0]===48&&box[1]===48&&box[2]===2&&box[3]===16));
+ assert.equal(JSON.stringify(map),before);
+});

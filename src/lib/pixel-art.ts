@@ -5,7 +5,7 @@ export type Light='day'|'dusk'|'night';
 type Ctx=CanvasRenderingContext2D;
 export type TerrainPalette={grass:string[];leaf:string[];soil:string;water:string;bank:string;road:string;cliff:string;detail:string};
 export const palettes:Record<Season,TerrainPalette> = {
- spring:{grass:['#9fbc70','#a4c075','#a8c37a'],leaf:['#304f32','#456a38','#63883e','#88ad54','#b1c86b'],soil:'#a87a4e',water:'#478ca5',bank:'#c8b68a',road:'#d0ba8a',cliff:'#887f6e',detail:'#74974e'},
+ spring:{grass:['#87ac62','#94b76a','#a6c37a'],leaf:['#254a35','#3b693b','#608e45','#86ae54','#bdd17c'],soil:'#af8052',water:'#3b899f',bank:'#cdb785',road:'#d9be86',cliff:'#817e6d',detail:'#648f48'},
  summer:{grass:['#8fae60','#94b365','#98b76a'],leaf:['#2e5135','#426b36','#658d3c','#89ab4b','#abc45e'],soil:'#b18957',water:'#3c88a0',bank:'#c5b184',road:'#cfb684',cliff:'#8c8271',detail:'#6c9148'},
  autumn:{grass:['#bda76a','#c2ad70','#c7b375'],leaf:['#6b4836','#925a37','#b9743e','#d79b4b','#efc477'],soil:'#a77b52',water:'#5d8d9f',bank:'#cbbb8d',road:'#ccb688',cliff:'#887b70',detail:'#a3874e'},
  winter:{grass:['#d9e5df','#dfe9e5','#e4eeeb'],leaf:['#456761','#62877c','#8caaa1','#c0d8cf','#f0f5ed'],soil:'#a4aaa2',water:'#709daa',bank:'#bbc9c1',road:'#bfcac3',cliff:'#899b9a',detail:'#a4bfb8'}
@@ -51,19 +51,24 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
  const T=TILE, illustrated=p!==palettes[season];
  // Subtle terrain variation is patch-based, never a checkerboard.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
-  const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y),patch=hash(Math.floor(x/5),Math.floor(y/5));
+  const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y);
   const quadrant=(x>=map.w/2?1:0)+(y>=map.h/2?2:0);
   const zone=illustrated&&map.id==='local-starplan-5'?[-9,10,-14,3][quadrant]:0;
   const grass=p.grass[1];
-  // Interpolated noise prevents visibly square five-tile color blocks.
-  const base=shade(grass,Math.round(groundTone(x,y)*.8+zone));
+  // Two continuous scales keep broad fields from reading as a single flat fill.
+  const fine=groundTone(x*3+31,y*3+17);
+  const base=shade(grass,Math.round(groundTone(x,y)*1.45+fine*.48+zone));
   rect(c,px,py,T,T,t==='water'?p.water:t==='cliff'?p.cliff:t==='soil'?p.soil:t==='road'?p.road:t==='forest'?p.leaf[0]:base);
   if(t==='grass'||t==='forest'){for(let j=0;j<4;j++){const xx=px+Math.floor(hash(x,y,j+1)*14),yy=py+Math.floor(hash(x,y,j+9)*14);rect(c,xx,yy,1+(j%2),1,t==='forest'?p.leaf[1]:shade(base,j%2?8:-8))}
     if(t==='grass'&&n<.24){const xx=px+3+Math.floor(n*30),yy=py+8;rect(c,xx,yy,1,3,p.detail);rect(c,xx-2,yy+1,2,1,p.detail);rect(c,xx+1,yy-1,2,1,shade(base,23));if(n<.035){rect(c,xx,yy-3,3,2,season==='winter'?'#fff5e8':'#f4dc94');rect(c,xx+1,yy-3,1,1,'#d79664')}}
   }
+  if(t==='grass'&&n<.13){
+   const gx=px+3+Math.floor(hash(x,y,70)*10),gy=py+4+Math.floor(hash(x,y,71)*9);
+   rect(c,gx-1,gy+2,5,1,shade(base,-12));rect(c,gx,gy,1,3,p.detail);rect(c,gx+2,gy-1,1,4,shade(p.detail,12));rect(c,gx+3,gy+1,2,1,p.detail);
+  }
   if(t==='soil'){
    const fleckX=px+2+Math.floor(hash(x,y,23)*11),fleckY=py+2+Math.floor(hash(x,y,24)*11);
-   rect(c,px,py,T,T,shade(p.soil,Math.round(illustrated?groundTone(x,y)+zone:(patch-.5)*11)));
+   rect(c,px,py,T,T,shade(p.soil,Math.round(groundTone(x,y)*1.25+fine*.55+zone)));
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
   }
@@ -72,7 +77,7 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    const wave=hash(x,y,40), tone=Math.round(groundTone(x,y)*.65);
    rect(c,px,py,T,T,shade(p.water,tone));
    if(n<.48){const yy=py+3+Math.floor(wave*8),xx=px+2+Math.floor(n*5);rect(c,xx,yy,5+Math.floor(wave*4),1,shade(p.water,24));rect(c,xx+2,yy+2,3,1,shade(p.water,12))}
-   if(wave<.25)rect(c,px+7,py+12,5,1,shade(p.water,-10));
+   if(wave<.25){rect(c,px+7,py+12,5,1,shade(p.water,-10));rect(c,px+8,py+13,3,1,shade(p.water,17))}
   }
   if(t==='cliff'){
    for(let row=0;row<3;row++){
@@ -86,6 +91,14 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
  // All four shore edges, corner joins, cliff faces and soft path margins.
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
   const t=terrainAt(map,x,y),px=x*T,py=y*T;
+  // Decorative, deterministic forest-edge light and shadow. No terrain or
+  // collision changes: render only within the current tile.
+  if(t==='grass'||t==='soil'||t==='road'){
+   const shadow=season==='winter'?'#42665d19':'#244a3226';
+   if(terrainAt(map,x,y-1)==='forest'){const w=4+Math.floor(hash(x,y,73)*7);rect(c,px,py,T,2,shadow);rect(c,px+2,py+2,w,2,shadow);rect(c,px+4,py+4,Math.max(2,w-4),1,shadow)}
+   if(terrainAt(map,x-1,y)==='forest'){rect(c,px,py,2,T,shadow);rect(c,px+2,py+4,2,7,shadow)}
+   if(terrainAt(map,x+1,y)==='forest')rect(c,px+T-2,py+2,2,12,shadow);
+  }
   if(t==='water'||t==='road'||t==='soil'||t==='cliff'){
    const edge=t==='water'?p.bank:t==='cliff'?shade(p.cliff,30):t==='road'?shade(p.road,-18):shade(p.soil,-15);
    const dark=t==='water'?shade(p.water,-21):shade(edge,-18);
@@ -122,8 +135,9 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    : (x+y)%2===0;
   if(!tree)continue;
   const n=hash(x,y,5), offset=illustrated?Math.round(hash(x,y,21)*7)-3:Math.round(n*3);
-  const treeWidth=21+Math.round(n*8),treeHeight=25+Math.round(hash(x,y,55)*9);
-  foliage(c,x*T-3+offset,y*T-8,treeWidth,treeHeight,season,n<.35,Math.floor(n*1000),p.leaf);
+  const treeWidth=22+Math.round(n*10),treeHeight=26+Math.round(hash(x,y,55)*12);
+  const tint=Math.round((hash(x,y,57)-.5)*14),leaf=p.leaf.map(color=>shade(color,tint));
+  foliage(c,x*T-3+offset,y*T-8,treeWidth,treeHeight,season,n<.35,Math.floor(n*1000),leaf);
  }
 }
 type CropShape='root'|'round'|'berry'|'leaf'|'stalk'|'flower'|'vine';
