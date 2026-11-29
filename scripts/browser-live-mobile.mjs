@@ -1,0 +1,63 @@
+import {chromium,webkit,devices} from 'playwright';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const config=async p=>JSON.parse(await readFile('src/config/'+p,'utf8'));
+const identity=await config('site-identity.json'),pages=await config('pages.json'),publication=await config('free-publication.json'),release=await config('release.json');
+const origin=identity.canonicalOrigin,expected=process.argv[2];
+assert.match(expected??'',/^[0-9a-f]{40}$/);
+assert.equal(release.adsEnabled,false);
+const indexed=new Set(release.status==='production-approved'?pages.map(p=>p.path):publication.enabled?publication.indexPaths:[]);
+const result={origin,expectedRevision:expected,scope:'Deployed HTTPS; ephemeral browser contexts; desktop-hosted mobile emulation, not physical hardware.',devices:[]};
+await mkdir('live-mobile-evidence',{recursive:true});
+try{
+ for(const [device,engine] of [['Pixel 7',chromium],['iPhone 13',webkit]]){
+  const browser=await engine.launch({headless:true});
+  try{
+   const context=await browser.newContext({...devices[device],acceptDownloads:true,serviceWorkers:'block'});
+   const remote=[],errors=[],failed=[];
+   context.on('request',req=>{const u=new URL(req.url());if(['http:','https:','ws:','wss:'].includes(u.protocol)&&u.origin!==origin)remote.push(req.url())});
+   await context.route('**/*',route=>{const u=new URL(route.request().url());return ['http:','https:'].includes(u.protocol)&&u.origin!==origin?route.abort():route.continue()});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push(String(e)));
+   page.on('requestfailed',r=>{if(r.resourceType()==='script')failed.push(r.url()+' '+r.failure()?.errorText)});
+   const verified=[];
+   async function open(path,entry,isPrivate){
+    const response=await page.goto(origin+path,{waitUntil:'load',timeout:30000});
+    assert.equal(response?.status(),200,device+' '+path);assert.equal(new URL(page.url()).origin,origin);
+    assert.equal(await page.locator('meta[name="build-revision"]').getAttribute('content'),expected,path+' revision mismatch');
+    await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'),{},{timeout:20000});
+    assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('h1').textContent(),entry.h1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),device+' '+path+' overflow');
+    const robots=await page.locator('meta[name="robots"]').getAttribute('content');
+    const shouldIndex=!isPrivate&&indexed.has(entry.path);
+    if(shouldIndex){assert.equal(robots,'index,follow');assert.doesNotMatch(response.headers()['x-robots-tag']||'',/noindex/i)}
+    else assert.match(robots,/noindex/i);
+    if(!isPrivate)assert.equal(await page.locator('input[type=file]').count(),0,path+' unexpected private input');
+    verified.push(path);
+   }
+   for(const entry of pages){await open(entry.path,entry,false);await open('/workspace'+entry.path,entry,true)}
+   await page.goto(origin+'/?landscape=orchard');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+   await page.getByRole('heading',{name:'Farm designer',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Toggle object library'}).tap();
+   await page.getByLabel('Search objects').fill('Seedling');
+   await page.getByRole('button',{name:'Place Seedling',exact:true}).tap();
+   await page.getByRole('button',{name:'Fit',exact:true}).tap();
+   const viewport=page.locator('.map-viewport'),counter=page.locator('[data-scene-count]');
+   const initial=Number(await counter.getAttribute('data-scene-count'));await viewport.scrollIntoViewIfNeeded();
+   const rect=await viewport.boundingBox(),scale=Number(await viewport.getAttribute('data-camera-scale'));assert.ok(rect);
+   await page.touchscreen.tap(rect.x+Number(await viewport.getAttribute('data-camera-x'))+10.5*16*scale,rect.y+Number(await viewport.getAttribute('data-camera-y'))+19.5*16*scale);
+   await page.locator('[data-scene-count="'+(initial+1)+'"]').waitFor();
+   await page.getByRole('button',{name:'Undo',exact:true}).tap();await page.locator('[data-scene-count="'+initial+'"]').waitFor();
+   const before=Number(await viewport.getAttribute('data-camera-scale'));
+   await page.getByRole('button',{name:'Zoom in map',exact:true}).tap();
+   await page.waitForFunction(old=>Number(document.querySelector('.map-viewport').dataset.cameraScale)>old,before);
+   await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-planner.png'});
+   await page.goto(origin+'/workspace/tracker/');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+   await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'synthetic-mobile.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>')});
+   await page.getByText('1.6.15',{exact:true}).first().waitFor();
+   assert.deepEqual(remote,[],device+' unexpected cross-origin requests');assert.deepEqual(errors,[],device+' runtime errors');assert.deepEqual(failed,[],device+' failed scripts');
+   result.devices.push({device,routes:verified.length,paths:verified,touchPlacement:true,undo:true,zoom:true,syntheticLocalImport:true,remoteRequests:remote.length,runtimeErrors:errors.length});
+   console.log(JSON.stringify(result.devices.at(-1)));await context.close();
+  }finally{await browser.close()}
+ }
+}finally{await writeFile('live-mobile-evidence/report.json',JSON.stringify(result,null,2))}
