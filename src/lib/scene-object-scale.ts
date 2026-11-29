@@ -25,3 +25,11 @@ export function useSceneOriginalArt(id:string){
  const i=itemById.get(id);
  return i?.category==='Buildings'||i?.category==='Equipment'||i?.art==='tree'||i?.art==='pine';
 }
+
+// Snap the destination of native pixel art to the device-pixel lattice. Every
+// instance of the same art at the same zoom has the same rounded raster size.
+// Collision, camera coordinates and exported native geometry remain unchanged.
+export function pixelAlignedSpriteRect(x:number,y:number,w:number,h:number,t:Pick<DOMMatrixReadOnly,'a'|'b'|'c'|'d'|'e'|'f'>){
+ if(t.b!==0||t.c!==0||t.a<=0||t.d<=0||![t.a,t.d,t.e,t.f].every(Number.isFinite))return {x,y,w,h};
+ return {x:(Math.round(x*t.a+t.e)-t.e)/t.a,y:(Math.round(y*t.d+t.f)-t.f)/t.d,w:Math.max(1,Math.round(w*t.a))/t.a,h:Math.max(1,Math.round(h*t.d))/t.d};
+}

@@ -65,7 +65,18 @@ jobs:
             done
           fi
           if [ "$RELEASE_MODE" = production-approved ] || [ "$RELEASE_MODE" = free-index ]; then
-            node scripts/audit-live-release.mjs "$EXPECTED_REVISION" 2>&1 | tee live-evidence/audit.txt
+            # A stale edge response may appear after the homepage has reached the new revision.
+            # Retry the entire unchanged audit only on explicit revision mismatch; never retry away other failures.
+            for attempt in $(seq 1 6); do
+              if node scripts/audit-live-release.mjs "$EXPECTED_REVISION" 2>&1 | tee live-evidence/audit-attempt-$attempt.txt; then
+                cp live-evidence/audit-attempt-$attempt.txt live-evidence/audit.txt
+                break
+              fi
+              if [ "$attempt" -eq 6 ] || ! grep -Eq 'mixed revision|Pages alias revision' live-evidence/audit-attempt-$attempt.txt; then
+                exit 1
+              fi
+              sleep 15
+            done
           else
             node scripts/audit-live-preview.mjs "${args[@]}" 2>&1 | tee live-evidence/audit.txt
           fi
@@ -94,13 +105,25 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
-      - name: Mobile browser smoke on deployed HTTPS (not real hardware)
+      - name: Building scale and export/share on deployed HTTPS
         env:
           EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
-        run: |
-          node scripts/browser-live-building-scale.mjs "$EXPECTED_REVISION"
-          node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
-          node scripts/browser-live-isolated-workspace.mjs "$EXPECTED_REVISION"
+        run: node scripts/browser-live-building-scale.mjs "$EXPECTED_REVISION"
+      - name: Mobile browser smoke on deployed HTTPS (not real hardware)
+        if: always() && !cancelled()
+        env:
+          EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
+        run: node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
+      - name: Public tool calculation and interaction checks on deployed HTTPS
+        if: always() && !cancelled()
+        env:
+          EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
+        run: node scripts/browser-live-tools.mjs "$EXPECTED_REVISION"
+      - name: Isolated workspace backup and restore on deployed HTTPS
+        if: always() && !cancelled()
+        env:
+          EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
+        run: node scripts/browser-live-isolated-workspace.mjs "$EXPECTED_REVISION"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

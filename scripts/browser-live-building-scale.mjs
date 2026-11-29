@@ -8,8 +8,8 @@ await mkdir('live-mobile-evidence',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const evidence=[];
 try{
- for(const [origin,path,key] of [[identity.canonicalOrigin,'/','public'],[identity.isolatedWorkspaceOrigin,'/workspace/','private']]){
-  const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,serviceWorkers:'block'});
+ for(const [origin,path,key] of [[identity.canonicalOrigin,'/','public'],[identity.canonicalOrigin,'/workspace/','apex-workspace'],[identity.isolatedWorkspaceOrigin,'/workspace/','private']]){
+  const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,acceptDownloads:true,serviceWorkers:'block'});
   try{
    const page=await context.newPage();const errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
@@ -44,15 +44,73 @@ try{
    }
    const scale=await place('farmhouse',9,5,20,32);
    await place('greenhouse',7,6,39,31);
-   const comparison=await canvas.evaluate(c=>{
-    const v=c.parentElement,s=Number(v.dataset.cameraScale),x=Number(v.dataset.cameraX),y=Number(v.dataset.cameraY),d=c.width/v.clientWidth,ctx=c.getContext('2d');
-    const sample=(tx,ty)=>Array.from(ctx.getImageData(Math.floor((x+tx*16*s)*d),Math.floor((y+ty*16*s)*d),1,1).data).slice(0,3);
-    return {farmhouse:[[sample(63.5,11),sample(24.5,31)],[sample(63.5,14.4),sample(24.5,34.4)]],greenhouse:[[sample(28.5,10.5),sample(42.5,31.5)],[sample(28.5,13),sample(42.5,34)]]};
-   });
-   for(const [name,pairs] of Object.entries(comparison))for(const [a,b] of pairs)assert.ok(a.every((v,i)=>Math.abs(v-b[i])<=12),name+' starter/new sprite pixel mismatch: '+JSON.stringify(comparison));
-   assert.deepEqual(errors,[]);
+   // Retain evidence even when the verification fails. Fit zoom is fractional:
+   // corresponding single screen pixels can legitimately sample adjacent native texels.
    await page.screenshot({path:'live-mobile-evidence/'+key+'-same-size-buildings.png'});
-   const row={origin,path,revision,scale,farmhouse:[9,5],greenhouse:[7,6],sameSpritePixels:true,comparison};evidence.push(row);console.log(JSON.stringify(row));
+   await page.locator('.map-project-menu summary').click();
+   const download=page.waitForEvent('download');
+   await page.getByRole('button',{name:'Export PNG',exact:true}).click();
+   const file=await download;
+   const bytes=await readFile(await file.path());
+   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+   await writeFile('live-mobile-evidence/'+key+'-native-farm.png',bytes);
+   await settle();
+   const comparison=await canvas.evaluate(async(c,url)=>{
+    const image=new Image();image.src=url;await image.decode();
+    const native=document.createElement('canvas');native.width=image.width;native.height=image.height;
+    const n=native.getContext('2d');n.drawImage(image,0,0);
+    const v=c.parentElement,s=Number(v.dataset.cameraScale),cx=Number(v.dataset.cameraX),cy=Number(v.dataset.cameraY),d=Math.min(window.devicePixelRatio||1,2),ctx=c.getContext('2d');
+    const pixels=n.getImageData(0,0,native.width,native.height).data;
+    const nativePixel=(x,y)=>{const i=(y*native.width+x)*4;return [pixels[i],pixels[i+1],pixels[i+2]]};
+    const equal=(a,b,t=0)=>a.every((v,i)=>Math.abs(v-b[i])<=t);
+    const screen=(x,y)=>Array.from(ctx.getImageData(Math.floor((cx+(x+.5)*s)*d),Math.floor((cy+(y+.5)*s)*d),1,1).data).slice(0,3);
+    const result={};
+    for(const [name,ax,ay,bx,by,w,h] of [['farmhouse',59,10,20,30,9,7],['greenhouse',25,9,39,30,7,7]]){
+      const aX=ax*16,aY=ay*16,bX=bx*16,bY=by*16,W=w*16,H=h*16;
+      let nativeCompared=0,nativeMismatch=0,screenCompared=0,screenMismatch=0;
+      // Compare the entire solid interior (including roof and facade) at native
+      // resolution. Transparent margins and shadows blend with different terrain.
+      for(let y=Math.ceil(H*.39);y<Math.floor(H*.82);y++)for(let x=Math.ceil(W*.22);x<Math.floor(W*.78);x++){
+        const a=nativePixel(aX+x,aY+y),b=nativePixel(bX+x,bY+y);
+        nativeCompared++;if(!equal(a,b))nativeMismatch++;
+        // At fractional zoom only compare texels whose surrounding native patch
+        // is constant: a one-pixel sampling shift cannot alter this color.
+        if(x%3||y%3)continue;
+        let stable=true;
+        for(let dy=-2;dy<=2&&stable;dy++)for(let dx=-2;dx<=2;dx++)if(!equal(a,nativePixel(aX+x+dx,aY+y+dy))||!equal(a,nativePixel(bX+x+dx,bY+y+dy))){stable=false;break}
+        if(!stable)continue;
+        screenCompared++;
+        if(!equal(a,screen(aX+x,aY+y),12)||!equal(a,screen(bX+x,bY+y),12))screenMismatch++;
+      }
+      result[name]={nativeCompared,nativeMismatch,screenCompared,screenMismatch};
+    }
+    return {width:native.width,height:native.height,buildings:result};
+   },'data:image/png;base64,'+bytes.toString('base64'));
+   assert.equal(comparison.width,80*16);assert.equal(comparison.height,65*16);
+   for(const [name,row] of Object.entries(comparison.buildings)){
+     assert.ok(row.nativeCompared>2000,name+' insufficient native coverage');
+     assert.equal(row.nativeMismatch,0,name+' native sprite mismatch: '+JSON.stringify(comparison));
+     assert.ok(row.screenCompared>=20,name+' insufficient stable screen samples');
+     assert.equal(row.screenMismatch,0,name+' visible sprite mismatch: '+JSON.stringify(comparison));
+   }
+   // Verify the public share link in a fresh tab, not just generation.
+   if(key==='public'){
+     await page.locator('.map-project-menu summary').click();
+     await page.getByRole('button',{name:'Share layout',exact:true}).click();
+     await page.getByRole('button',{name:'Generate layout code',exact:true}).click();
+     const link=await page.getByLabel('Public share link',{exact:true}).inputValue();
+     assert.equal(new URL(link).origin,identity.canonicalOrigin);assert.ok(new URL(link).hash.startsWith('#layout='));
+     const shared=await context.newPage();
+     shared.on('pageerror',e=>errors.push(String(e)));
+     await shared.goto(link,{waitUntil:'load'});
+     const preview=shared.getByRole('region',{name:'Shared layout preview'});
+     await preview.getByText(/6 objects/).waitFor();
+     await preview.getByRole('button',{name:'Open shared layout',exact:true}).click();
+     await shared.locator('[data-scene-count="6"]').waitFor();
+     await shared.close();
+   }
+   assert.deepEqual(errors,[]);
+   const row={origin,path,revision,scale,farmhouse:[9,5],greenhouse:[7,6],sameSpritePixels:true,pngExport:true,publicShareRoundtrip:key==='public',comparison};evidence.push(row);console.log(JSON.stringify(row));
   }finally{await context.close()}
  }
 }finally{await browser.close();await writeFile('live-mobile-evidence/building-scale.json',JSON.stringify(evidence,null,2))}

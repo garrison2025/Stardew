@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 const config=async p=>JSON.parse(await readFile('src/config/'+p,'utf8'));
 const identity=await config('site-identity.json'),pages=await config('pages.json'),publication=await config('free-publication.json'),release=await config('release.json');
 const origin=identity.canonicalOrigin,expected=process.argv[2];
+const auxiliary=await config('auxiliary-keyword-baseline.json');
+assert.equal(auxiliary.rows.length,86);
 assert.match(expected??'',/^[0-9a-f]{40}$/);
 assert.equal(release.adsEnabled,false);
 const indexed=new Set(release.status==='production-approved'?pages.map(p=>p.path):publication.enabled?publication.indexPaths:[]);
-const result={origin,expectedRevision:expected,scope:'Deployed HTTPS; ephemeral browser contexts; desktop-hosted mobile emulation, not physical hardware.',devices:[]};
+const result={origin,expectedRevision:expected,scope:'Deployed HTTPS; ephemeral browser contexts; desktop-hosted mobile emulation, not physical hardware.',devices:[],auxiliaryKeywords:[],performance:[]};
 await mkdir('live-mobile-evidence',{recursive:true});
 try{
  for(const [device,engine] of [['Pixel 7',chromium],['iPhone 13',webkit]]){
@@ -38,6 +40,20 @@ try{
     else assert.match(robots,/noindex/i);
     if(!isPrivate)assert.equal(await page.locator('input[type=file]').count(),0,path+' unexpected private input');
     await settle();assertClean(path);verified.push(path);
+    if(!isPrivate){
+     const metrics=await page.evaluate(()=>{
+      const nav=performance.getEntriesByType('navigation')[0];
+      return {domContentLoadedMs:Math.round(nav?.domContentLoadedEventEnd??0),loadMs:Math.round(nav?.loadEventEnd??0),transferBytes:[nav,...performance.getEntriesByType('resource')].filter(Boolean).reduce((s,e)=>s+(e.transferSize||0),0)};
+     });
+     result.performance.push({device,path,...metrics});
+     if(device==='Pixel 7'){
+      const text=await page.evaluate(()=>[document.title,document.querySelector('meta[name="description"]')?.content,document.querySelector('main')?.innerText??document.body.innerText].join(' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
+      for(const row of auxiliary.rows.filter(r=>r.path===path)){
+       const phrase=row.keyword.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+       result.auxiliaryKeywords.push({...row,exactVisiblePhrase:(' '+text+' ').includes(' '+phrase+' ')});
+      }
+     }
+    }
    }
    for(const entry of pages){await open(entry.path,entry,false);await open('/workspace'+entry.path,entry,true)}
    await page.goto(origin+'/?landscape=orchard');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
