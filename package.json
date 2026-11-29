@@ -21,7 +21,8 @@
     "audit:reference": "node scripts/audit-reference-manifest.mjs",
     "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-include='src/lib/*.ts' --test tests/*.test.ts tests/*.test.mjs",
     "compile:local-farms": "node --experimental-strip-types scripts/compile-farm-data-layers.mjs",
-    "audit:domain": "node scripts/audit-domain.mjs"
+    "audit:domain": "node scripts/audit-domain.mjs",
+    "build:isolation-rehearsal": "npm run build && node scripts/stage-workspace-isolation.mjs"
   },
   "dependencies": {
     "astro": "7.4.13",

@@ -3,8 +3,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 // Accept only the exact expected address, whether direct or encoded by Cloudflare.
 export function contactEvidence(html,email){
- const escaped=email.replace(/[.*+?^${}()|[\]\\]/g,'\\export async function inspectDomain');
- if(new RegExp('href=["\\\']mailto:'+escaped+'["\\\']','i').test(html))return 'direct';
+ for(const m of html.matchAll(/href\s*=\s*["']mailto:([^"']+)["']/gi))if(m[1]===email)return 'direct';
  for(const m of html.matchAll(/(?:data-cfemail=["']|\/cdn-cgi\/l\/email-protection#)([0-9a-f]{4,512})/gi)){
   const hex=m[1];if(hex.length%2)continue;const bytes=Buffer.from(hex,'hex');
   const value=Buffer.from(bytes.subarray(1).map(n=>n^bytes[0])).toString('utf8');
