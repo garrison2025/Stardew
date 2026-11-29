@@ -4,6 +4,8 @@
   "pagesOrigin": "https://stardew-67b.pages.dev",
   "pagesProject": "stardew",
   "legacyWorkspaceOrigin": "https://stardew-local-workspace.pages.dev",
-  "customDomainStatus": "owner-purchased; binding and HTTPS not verified",
-  "thirdPartyScriptsAllowed": false
+  "customDomainStatus": "verified DNS, HTTPS and revision in run 46217927051; contact check pending",
+  "thirdPartyScriptsAllowed": false,
+  "workspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
+  "workspaceIsolationStatus": "staged; domain binding and migration not verified"
 }

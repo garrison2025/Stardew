@@ -271,3 +271,33 @@ body{background:var(--studio-cream)}
  .journal-content .studio-primary-guide>.tool-example,.journal-content .studio-primary-guide>.tool-faq{padding:12px}
  .journal-content .journal-reading .guide-steps>div,.journal-content .journal-reading .related-grid>a{padding:12px}
 }
+
+/* Accessible map status and high-frequency controls. */
+.journal-content .map-first .map-feedback,.journal-content .map-first .map-bottom{
+ background:#1f3e30;color:#eaf1e6;font-size:12px;line-height:1.5;
+}
+.journal-content .map-first .map-feedback [role=status],.journal-content .map-first .map-bottom span{color:#eaf1e6;opacity:1}
+.journal-content .map-first .map-feedback [role=alert]{color:#ffe1b8;font-weight:700}
+.journal-content .map-first .map-title small{font-size:12px}
+.deck-quick-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.deck-quick-items button{display:grid;place-items:center;gap:3px;min-width:0;min-height:44px;padding:4px 2px;border:1px solid #d3dfd0;background:#fffef8;border-radius:7px;color:#2d5039}
+.deck-quick-items button[aria-pressed=true]{background:#e0edda;border-color:#648865}
+.deck-quick-items canvas{width:26px;height:26px;image-rendering:pixelated}
+.deck-quick-items span{font-size:9px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck-quick-items button:focus-visible{outline:2px solid #386d4c;outline-offset:2px}
+@media(min-width:1100px){.journal-content .map-first .map-control-deck .map-quickbar>button:not(.quick-brush),.journal-content .map-first .map-control-deck .map-category-nav button{font-size:11px}.deck-quick-items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1099px){.deck-quick-items{order:0;padding:6px 8px;background:#f4f7ef}}
+@media(max-width:700px){.deck-quick-items{gap:5px}.deck-quick-items span{font-size:11px}.deck-quick-items button{min-height:48px}.journal-content .map-first .map-bottom{font-size:11px}}
+/* Preserve full searchable lists; skip painting distant cards in supporting browsers. */
+@supports(content-visibility:auto){
+ @media(max-width:700px){
+ .museum-grid>.museum-item,.walnut-task-grid>.walnut-task{content-visibility:auto;contain-intrinsic-size:auto 210px}
+ }
+}
+.perfection-part-track{height:7px;background:#dce7d9;border-radius:5px;overflow:hidden;margin:7px 0}
+.perfection-part-track span{display:block;height:100%;background:#4a845a;border-radius:5px}
+.collection-quick-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.collection-quick-actions button{min-height:44px;padding:6px 10px;border:1px solid #ccdaca;background:#fffdf8;color:#31583e;border-radius:8px;font-size:12px}
+.collection-quick-actions button[aria-pressed=true]{background:#dcebd6;border-color:#85a47e;font-weight:700}
+
+@media(min-width:1100px){.journal-content .map-first .map-control-deck .deck-quick-items button{min-height:44px}.journal-content .map-first .map-control-deck .deck-quick-items span{font-size:10px}}

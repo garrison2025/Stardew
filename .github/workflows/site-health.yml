@@ -1,0 +1,34 @@
+name: Daily deployed site health
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stardew-site-health
+  cancel-in-progress: true
+jobs:
+  health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Audit current deployment and immutable rollback candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p health-evidence
+          node scripts/audit-domain.mjs > health-evidence/domain.json
+          cat health-evidence/domain.json
+          node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com 2>&1 | tee health-evidence/live.txt
+          node scripts/audit-live-preview.mjs https://37d2f5dd.stardew-67b.pages.dev --revision 0da259b0f97d5cee33880bdeaf2b97ac5f494a54 2>&1 | tee health-evidence/rollback.txt
+          node --input-type=module -e 'import fs from "node:fs"; const report=JSON.parse(fs.readFileSync("health-evidence/domain.json","utf8")); if(!report.websiteReady)throw Error("Domain readiness failed; inspect evidence");'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: deployed-health-evidence
+          path: health-evidence/

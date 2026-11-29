@@ -24,3 +24,27 @@ The observed representative URLs are examples, not top-ten positions, ranking es
 | stardew valley skills | professions tracker | https://stardew.app/skills | /skills/ |
 
 Mixed recipe and broad mountain farm intents stay conservative. The selected mobile keywords need real-device evidence. Additional sites observed in public results include stardew.build and stardewvalley.tools. No evidence warrants new routes or changing the frozen primary mapping. Before production collect exact query, US desktop/mobile location, date, top 10 organic URLs and intent (tool/guide/mixed), compare against destination and retain evidence; update the matrix only for material intent changes. Never infer rankings from a generic search result.
+
+## US-targeted exact-query recheck (2026-11-29)
+16 unmodified primary keywords from pages.json, US country and en language supplied to TinyFish public search. 157 returned positions/URLs total, including 7 for farm types; duplicate domains and query strings preserved. Raw results: [first eight](search-evidence/2026-11-29-us-01.json), [last eight](search-evidence/2026-11-29-us-02.json). Provider position is not independently authenticated Google organic rank or a desktop/mobile-specific report. No fabricated positions or volume/KD. Intent-level disposition:
+
+| Destination | Query | Result count | Intent |
+|---|---|---:|---|
+| / | stardew valley planner | 10 | interactive tool dominates |
+| /bundles/ | stardew bundles | 10 | mixed, tracker + wiki/guide |
+| /museum/ | stardew valley museum | 10 | mixed, museum guide + tracker |
+| /predictor/ | stardew valley seed predictor | 10 | mixed, seed cracking, seed selection, predictor; keep narrow geode/seed model scope |
+| /tracker/ | stardew valley tracker | 10 | mixed, web tracker and companion app |
+| /crop-calculator/ | stardew crop calculator | 10 | strong calculator intent |
+| /fair-calculator/ | stardew valley fair calculator | 10 | strong calculator intent |
+| /fishing/ | fish collection stardew | 10 | mixed, collection reference and fishing guide |
+| /perfection/ | stardew valley perfection checklist | 10 | mixed, checklist and guide |
+| /crafting/ | crafting stardew valley | 10 | mixed, recipes and completion tracker |
+| /shipping/ | items shipped stardew | 10 | collection checklist |
+| /cooking/ | stardew valley cooking | 10 | mixed, recipe reference and tracker |
+| /golden-walnuts/ | golden walnuts stardew | 10 | mixed, location guide and tracker |
+| /farm-comparison/ | farm types stardew valley | 7 | mixed, choosing farm and guides; sample 7 |
+| /grandpa-calculator/ | stardew valley grandpa evaluation | 10 | evaluation explanation and calculator |
+| /skills/ | stardew valley skills | 10 | mixed, skills and profession guide |
+
+Keep 16 paths, no doorway pages. Keep 174 implemented, 3 partial, 2 mixed, 3 excluded; do not promote mobile-specific tasks without physical-device evidence. Predictor and broad recipe/skills/fish terms need clear scope rather than new pages. True US Google desktop/mobile results and actual rank not verified; retain serpApproved=false pending owner review of acceptance scope.
