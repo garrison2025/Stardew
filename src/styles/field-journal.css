@@ -117,7 +117,7 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .journal-preview-note {margin:24px 0 15px;padding:12px 15px;background:#eceddf;border-radius:9px;color:#44574b}
 .journal-preview-note summary {cursor:pointer;font-weight:650}
 .journal-preview-note p {margin:8px 0 0}
-.journal-reading {max-width:1160px;margin:auto}
+.journal-reading {width:100%;max-width:none;margin:0;min-width:0}
 .journal-reading .guide,.journal-reading .related {background:none;padding-inline:0}
 .journal-reading .guide-steps>div,.journal-reading .related-grid>a {background:#fcfaf3;border-color:#d8ded2}
 .journal-reading .related-icon {background:#e2ebdd;color:#426552}
