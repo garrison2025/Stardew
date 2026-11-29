@@ -184,15 +184,26 @@ export async function readGeodeSave(file: File) {
  if (!fields) throw Error('The required main-player RNG fields are missing or unsupported. Confirm the values in game and enter them manually.');
  return fields;
 }
-export async function readCartSave(file: File): Promise<CartStart> {
- const {root, version} = parseMainSave(await readSaveText(file));
- if (version !== '1.6.15') throw Error('Cart save prefill requires game version 1.6.15.');
+function readCartFields(root: SaveElement): CartStart | null {
  const gameId = text(root, 'uniqueIDForThisGame'), legacy = text(root, 'useLegacyRandom');
  const year = num(text(root, 'year')), day = num(text(root, 'dayOfMonth'));
  const rawSeason = text(root, 'currentSeason').toLowerCase();
  const season = (rawSeason === 'fall' ? 'autumn' : rawSeason) as CartSeason;
- if (!gameId || !['true','false'].includes(legacy) || year === null || day === null || !CART_SEASONS.includes(season)) throw Error('The save does not contain all required cart fields.');
+ if (!gameId || !['true','false'].includes(legacy) || year === null || day === null || !CART_SEASONS.includes(season)) return null;
  return {gameId, legacy: legacy === 'true', year, day, season};
+}
+export async function readCartSave(file:File): Promise<CartStart> {
+ const {root,version}=parseMainSave(await readSaveText(file));
+ if(version!=='1.6.15')throw Error('Cart save prefill requires game version 1.6.15.');
+ const fields=readCartFields(root);
+ if(!fields)throw Error('The save does not contain all required cart fields.');
+ return fields;
+}
+export type PredictionSaveFields={geodes:GeodeInput|null;dates:CartStart|null};
+export async function readPredictionSave(file:File):Promise<PredictionSaveFields>{
+ const {root,player,version}=parseMainSave(await readSaveText(file));
+ if(version!=='1.6.15')throw Error('Automatic prefill requires a save reporting game version 1.6.15.');
+ return {geodes:readGeodeFields(root,player),dates:readCartFields(root)};
 }
 async function readSaveText(file: File) {
  if(file.size>MAX_SAVE_BYTES)throw Error('File exceeds 50 MiB limit.');
