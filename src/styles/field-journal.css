@@ -777,3 +777,36 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  @keyframes public-live-accent {0%,100%{opacity:1}50%{opacity:.55}}
  @keyframes public-panel-reveal {from{opacity:.5}to{opacity:1}}
 }
+
+
+/* Mobile map priority and outcome-focused tool hierarchy. */
+.crop-jump-nav {display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.crop-jump-nav a {display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border:1px solid #d8dfd1;border-radius:8px;background:#f3f5ed;color:#34533d;text-decoration:none;font-weight:650;font-size:12px}
+.crop-jump-nav a:hover,.crop-jump-nav a:focus-visible {background:#e0ead9;border-color:#9eb39b}
+.crop-section-heading {margin-top:24px;border-top:1px solid #dce1d6;padding-top:16px}
+.crop-section-heading h3 {margin:0;color:#2a4936;font-size:17px}
+.crop-section-heading p {font-size:13px;color:#57695a;margin:4px 0}
+.crop-result-breakdown {display:grid;gap:5px;margin:14px 0 18px;padding:12px;border:1px solid #dce3d6;background:#f6f8ef;border-radius:10px}
+.crop-result-breakdown>div:not([class]) {display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3d5846;font-variant-numeric:tabular-nums}
+.crop-revenue-track,.crop-cost-track {height:8px;background:#e1e7da;border-radius:5px;overflow:hidden}
+.crop-revenue-track>span,.crop-cost-track>span {height:100%;display:block;border-radius:5px}
+.crop-revenue-track>span {background:#608c66}
+.crop-cost-track>span {background:#af8443}
+#planting-plan,#advanced-crop-tools,#crop-rankings,#protected-crops {scroll-margin-top:80px}
+.journal-content .metric b {font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.journal-content .rule-card {min-width:0}
+@media (max-width:700px){
+ .journal-home:not(.journal-workspace) .map-first-heading {padding:6px 9px}
+ .journal-home:not(.journal-workspace) .map-first-heading .journal-tool-meta a {min-height:34px}
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(300px,calc(100dvh - 380px),500px)}
+ .journal-content .map-first .map-quickbar {gap:3px;padding:4px 6px}
+ .journal-content .map-first .map-quickbar label {font-size:11px}
+ .journal-content .map-first .map-quickbar>button:not(.quick-brush) {font-size:10px}
+ .crop-jump-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .crop-jump-nav a {min-height:44px;justify-content:center;text-align:center;padding:5px}
+ .crop-result-breakdown {margin:10px 0 14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .crop-revenue-track>span,.crop-cost-track>span,.journal-content .progress-track>span {transition:width 240ms cubic-bezier(.2,.7,.2,1)}
+ .crop-jump-nav a {transition:background-color 150ms ease,border-color 150ms ease}
+}

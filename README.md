@@ -2,6 +2,7 @@
 
 Independent, free browser-based toolkit for the existing sixteen tool routes. Astro, React, TypeScript; no backend, paid API, official game artwork or advertising. Eight schematic terrain references, sixteen editable layout examples, crop and processing planning, local save observations, collection trackers and supported event predictions. The current scope is practical competitor-reference functionality, not complete official-game compatibility. See [release evidence](docs/RELEASE.md) and [competitor acceptance policy](docs/COMPETITOR-ACCEPTANCE-STANDARD.md).
 
+- Owner-confirmed intended canonical domain: https://stardewvalleyfarmplanner.com; contact: contact@stardewvalleyfarmplanner.com. Binding/HTTPS and mail delivery are not yet verified.
 - [Public preview](https://stardew-67b.pages.dev/): no personal save inputs, no persistent private workspace storage.
 - [Local workspace](https://stardew-67b.pages.dev/workspace/): same Pages project, local save parsing, explicit project and progress storage in IndexedDB, backup export/restore. No third-party requests or ads are allowed on the entire shared origin.
 - The legacy workspace host is retained only while users migrate backup files, then may be retired. The preview remains noindex. Commercial data/asset review, actual custom domains, localized search evidence and formal release approvals are not complete. Original game imagery is not bundled; derived terrain flags have unresolved commercial scope.
