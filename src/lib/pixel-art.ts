@@ -241,7 +241,13 @@ function house(c:Ctx,w:number,h:number,id:string,color:string,glass:boolean,seas
 function equipment(c:Ctx,id:string,art:string,color:string){
  const p={d:'#54473b',l:'#a17b55',h:'#d4b282',b:'#dce4cf',m:color,s:shade(color,-29),v:shade(color,31),w:'#b5e3e2',k:'#39595e'};
  oval(c,1,12,14,3,'#35473355');
- if(art==='sprinkler')pixel(c,1,1,['......w.......','..w.......w...','......m.......','...mmmmmmm....','...vvmvvmm....','......b.......','......b.......','......b.......','....kkbkk.....','...kkkkkkk....','...kvvvvkk....','....kkkkk.....'],p);
+ if(art==='sprinkler'){
+  // Wide, high-contrast metal silhouette, not a tiny inventory symbol.
+  rect(c,2,11,12,3,'#39595e');rect(c,1,13,14,2,'#27484b');
+  rect(c,3,12,10,1,p.v);rect(c,6,5,4,7,'#39595e');rect(c,7,5,2,7,'#dce4cf');
+  rect(c,2,2,12,4,'#39595e');rect(c,3,2,10,2,p.m);rect(c,1,3,3,2,p.v);rect(c,12,3,3,2,p.v);
+  rect(c,7,1,2,2,p.w);rect(c,5,6,6,1,p.s);rect(c,4,14,8,1,p.m);
+ }
  else if(art==='post')pixel(c,2,1,['....lll.....','...lllll....','..ddddddd...','....hhh.....','....hsh.....','.mmmmmmmmm..','...mmmm.....','...msmm.....','....ll......','....ll......','....ll......'],p);
  else if(art==='barrel')pixel(c,2,2,['...llll.....','..lhhhll....','.dlllllld...','.lhlhllld...','.dddddddd...','.lhlhllld...','.lhlhllld...','.dddddddd...','..llllll....','...dddd.....'],p);
  else if(art==='chest')pixel(c,1,2,['..dddddddd....','.dllhhlllld...','dllhhlllllld..','dddddddddddd..','dmmmmmmmmmmd..','dmmmbbmmmmmd..','dmmmbdmmmmmd..','dmmmmmmmmmmd..','dddddddddddd..'],p);
