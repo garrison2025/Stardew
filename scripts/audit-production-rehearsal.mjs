@@ -49,9 +49,9 @@ try{
   }
   // The actual Pages entry point must fail closed, and the standard dist must be
   // the indexable output when an approved main build is deliberately rehearsed.
-  const pagesBuild=spawnSync(process.execPath,['scripts/build-pages.mjs'],{cwd:root,encoding:'utf8',env:{...process.env,CF_PAGES:'1',CF_PAGES_BRANCH:'main'}});
-  assert.equal(pagesBuild.status,0,pagesBuild.stderr||pagesBuild.stdout);
   const identity=await readJson(join(root,'src/config/site-identity.json'));
+  const pagesBuild=spawnSync(process.execPath,['scripts/build-pages.mjs'],{cwd:root,encoding:'utf8',env:{...process.env,CF_PAGES:'1',CF_PAGES_BRANCH:'main',CF_PAGES_URL:identity.pagesOrigin}});
+  assert.equal(pagesBuild.status,0,pagesBuild.stderr||pagesBuild.stdout);
   const deployed=await readFile(join(root,'dist','sitemap.xml'),'utf8');
   assert.deepEqual([...deployed.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),pages.map(p=>identity.canonicalOrigin+p.path));
   const home=await readFile(join(root,'dist','index.html'),'utf8');assertProductionPage(home,pages[0],identity.canonicalOrigin);

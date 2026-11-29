@@ -1,2 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {pagesBuildMode} from '../scripts/build-pages.mjs';
-test('only approved main Cloudflare deployment uses production output',()=>{const preview={status:'development-preview'},production={status:'production-approved'},main={CF_PAGES:'1',CF_PAGES_BRANCH:'main'};assert.equal(pagesBuildMode(preview,main),'preview');assert.equal(pagesBuildMode(production,main),'production');assert.equal(pagesBuildMode(production,{CF_PAGES:'1',CF_PAGES_BRANCH:'feature'}),'preview');assert.equal(pagesBuildMode(production,{}),'preview');assert.equal(pagesBuildMode(preview,{...main,PUBLIC_APPROVED_RELEASE:'1'}),'preview')});
+const identity={pagesOrigin:'https://stardew-67b.pages.dev'},preview={status:'development-preview'},production={status:'production-approved'},main={CF_PAGES:'1',CF_PAGES_BRANCH:'main',CF_PAGES_URL:'https://254ea1b9.stardew-67b.pages.dev'};
+test('only approved retained Pages main build uses production output',()=>{
+ const mode=(release,env)=>pagesBuildMode(release,env,identity);
+ assert.equal(mode(preview,main),'preview');assert.equal(mode(production,main),'production');
+ assert.equal(mode(production,{...main,CF_PAGES_URL:identity.pagesOrigin}),'production');
+ assert.equal(mode(production,{...main,CF_PAGES_BRANCH:'feature'}),'preview');
+ assert.equal(mode(production,{}),'preview');
+ assert.equal(mode(preview,{...main,PUBLIC_APPROVED_RELEASE:'1'}),'preview');
+ for(const url of ['https://stardew-local-workspace.pages.dev','https://abc.stardew-local-workspace.pages.dev','https://stardew-67b.pages.dev.attacker.example','http://stardew-67b.pages.dev','https://user@stardew-67b.pages.dev','',undefined])assert.equal(mode(production,{...main,CF_PAGES_URL:url}),'preview');
+});
