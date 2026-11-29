@@ -11,3 +11,34 @@ const pack=read('src/config/reference-pack-lock.json');assert.equal(pack.schema,
 const sha=b=>createHash('sha256').update(b).digest('hex'),files=[...all,'src/config/reference-manifest.json','src/config/pages.json','src/config/seo-plan.json','src/config/keyword-coverage.json','src/config/reference-pack-lock.json','src/lib/reference-pack.ts'].sort().map(path=>({path,sha256:sha(fs.readFileSync(path))}));
 const result={schema:1,status:'reference-only',gameVersion:m.gameVersion,rulesVersion:m.rulesVersion,referencePack:pack.id,revision:process.env.GITHUB_SHA??null,sha256:sha(JSON.stringify(files)),files,keywordEvidence:{sourceRecords:759,unique:390,assigned:311,excluded:79,strictCandidates:182,configuredPrimary:16,configuredSecondary:pages.reduce((n,p)=>n+p.secondaryKeywords.length,0),fullMapping:'owner source only; 182 task-intent candidates reviewed, not a SERP or fixture pass',reviewed:coverage.reviewed,excludedFromStrictSet:coverage.excluded,referenceImplemented:coverage.rows.reduce((n,r)=>n+r.referenceImplemented,0),partial:coverage.rows.reduce((n,r)=>n+r.partial,0),mixedIntent:coverage.rows.reduce((n,r)=>n+r.mixedIntent,0)},rightsApproved:false,fixturesApproved:false};
 fs.mkdirSync('reference-evidence',{recursive:true});for(const f of pack.files){const dest='reference-evidence/pack/'+f.path;fs.mkdirSync(dest.slice(0,dest.lastIndexOf('/')),{recursive:true});fs.copyFileSync(f.path,dest)}fs.copyFileSync('src/config/reference-pack-lock.json','reference-evidence/pack/lock.json');fs.writeFileSync('reference-evidence/manifest.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({revision:result.revision,sha256:result.sha256,files:files.length,keywordEvidence:result.keywordEvidence}));
+
+ 
+// Branch-only spot check of published save archives. Print aggregate fields only.
+const {execFileSync}=await import('node:child_process');
+const {mkdtempSync,rmSync}=await import('node:fs');
+const {tmpdir}=await import('node:os');
+const {join}=await import('node:path');
+const {parseSave}=await import('../src/lib/save-parser-core.ts');
+const dir=mkdtempSync(join(tmpdir(),'stardew-public-audit-'));
+try{
+ for(const [label,member,attachment] of [
+  ['multiplayer-walnut','asdf_410770036','asdf_410770036-zip.31477'],
+  ['forest-farm','ShroomBoom_429904259','shroomboom_429904259-zip.36323']
+ ]){
+  try{
+   const path=join(dir,label+'.zip');
+   execFileSync('curl',['-fLsS','--max-time','20','https://forums.stardewvalley.net/attachments/'+attachment+'/', '-o',path]);
+   const names=execFileSync('unzip',['-Z1',path],{encoding:'utf8'}).split('\n');
+   const matches=names.filter(name=>name.split('/').at(-1)===member);
+   assert.equal(matches.length,1);
+   const xml=execFileSync('unzip',['-p',path,matches[0]],{encoding:'utf8',maxBuffer:10*1024*1024});
+   const save=parseSave(xml),p=save.progress;
+   assert.equal(save.version,'1.6.15');
+   assert.ok(p);
+   const scalar=(tag)=>xml.match(new RegExp('<'+tag+'>([0-9]+)</'+tag+'>'))?.[1]??null;
+   const rawFound=scalar('goldenWalnutsFound');
+   if(rawFound!==null)assert.equal(p.walnutsFound,Number(rawFound));
+   console.log('PUBLIC_SAVE_AGGREGATE',JSON.stringify({label,version:save.version,year:save.year,day:save.day,farmhands:save.farmhands?.length??0,rawFound,found:p.walnutsFound,wallet:p.walnutsBalance,recognizedTasks:Object.keys(p.walnutTasks?.found??{}).length,recognizedLocalContainers:p.storage?.containers??null,sharedInventories:p.storage?.sharedInventories??null,readyMachineOutputs:p.storage?.readyMachineOutputs??null,rawJunimoGlobalKey:xml.includes('<string>JunimoChests</string>'),rawReadyFlags:(xml.match(/<readyForHarvest>true<\/readyForHarvest>/g)??[]).length}));
+  }catch(error){console.log('PUBLIC_SAVE_UNAVAILABLE',JSON.stringify({label,reason:error instanceof Error?(error.code??error.status??error.name):'unknown'}));process.exitCode=1}
+ }
+}finally{rmSync(dir,{recursive:true,force:true})}
