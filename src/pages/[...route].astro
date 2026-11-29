@@ -47,13 +47,13 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{page.title}</title><meta name="description" content={page.description}/>
 <meta name="robots" content="noindex,nofollow"/>{buildRevision&&<meta name="build-revision" content={buildRevision}/>}
-<meta name="theme-color" content="#1e2c25"/>
+<meta name="theme-color" content="#FDFBF5"/>
 <meta property="og:title" content={page.title}/><meta property="og:description" content={page.description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Field &amp; Farm"/><meta property="og:locale" content="en_US"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content={page.title}/><meta name="twitter:description" content={page.description}/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to tool</a>
-<div class:list={['journal-shell',page.slug===''?'journal-home':'']}>
+<div class:list={['journal-shell',page.slug===''?'journal-home':'',workspace?'journal-workspace':'']}>
 <header class="journal-header">
  <div class="journal-nav">
   <a class="journal-brand" href="/"><span class="journal-brandmark" aria-hidden="true">✿</span><span>Field <i>&amp;</i> Farm</span></a>
@@ -69,6 +69,14 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  </div>
 </header>
 <main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
+ {page.slug!==''&&<aside class="journal-rail" aria-label="Tool navigation">
+  <nav aria-label="Tool categories">
+   {groups.map(group=><section class="rail-group"><h2>{group}</h2>
+    {pages.filter(p=>p.group===group).map(p=><a href={p.path} aria-current={p.path===page.path?'page':undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg><span>{short(p)}</span></a>)}
+   </section>)}
+  </nav>
+ </aside>}
+ <div class="journal-tool-body">
  <div class:list={[page.slug===''&&!workspace&&'map-first-heading']}>
  <header class:list={['journal-intro', 'journal-'+page.group.toLowerCase()]}>
   <div class="journal-intro-copy">
@@ -110,7 +118,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <section class="guide" aria-labelledby="next-task-heading"><div class="guide-header"><h2 id="next-task-heading">What to do next</h2></div><div class="guide-steps">{nextTasks.map(([heading,body,href])=><div><h3><a href={href}>{heading}</a></h3><p>{body}</p></div>)}</div></section>
 <section class="related"><h2>Related tools</h2><div class="related-grid">{(related.length?related:pages.filter(p=>p.group===page.group&&p.slug!==page.slug)).map(p=><a href={p.path}><span class="related-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg></span><div><strong>{short(p)}</strong><small>{p.description}</small></div><span aria-hidden="true">↗</span></a>)}</div></section>
 <footer><div>Field &amp; Farm · Independent fan-tool development project.</div><p>Stardew Valley belongs to ConcernedApe. This independent fan-tool is not affiliated with or endorsed by ConcernedApe. No original game artwork or third-party advertising scripts. <a href="/art/credits.html">Artwork credits</a> · <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
-</div></main></div>
+</div></div></main></div>
 <dialog id="tool-finder" class="tool-finder" aria-labelledby="tool-finder-heading">
   <div class="tool-finder-header">
     <h2 id="tool-finder-heading">Find a tool</h2>

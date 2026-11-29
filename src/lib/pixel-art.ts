@@ -30,6 +30,13 @@ function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:bo
   oval(c,x+w*.22,y+h*.08,w*.39,h*.26,p[3]);oval(c,x+w*.11,y+h*.27,w*.27,h*.19,p[3]);oval(c,x+w*.52,y+h*.25,w*.24,h*.16,p[3]);
   for(let j=0;j<10;j++){const xx=hash(j,seed,2),yy=hash(j,seed,3);if((xx-.5)**2+(yy-.4)**2<.12)rect(c,x+w*xx,y+h*yy,Math.max(1,w/12),1,p[4])}
  }
+ if(!pine){
+  // Small clusters of darker leaves give canopies depth without adding
+  // any geometry to the placement model.
+  for(let j=0;j<4;j++){const dx=hash(j,seed,61),dy=hash(j,seed,62);
+   rect(c,x+w*(.22+dx*.52),y+h*(.48+dy*.19),Math.max(1,w*.09),1,p[1]);
+  }
+ }
  if(season==='winter'){for(let j=0;j<4;j++)rect(c,x+w*(.24+j*.12),y+h*(.17+(j%2)*.18),w*.18,2,p[4])}
 }
 function groundTone(x:number,y:number){
@@ -47,8 +54,9 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
   const t=map.tiles[y*map.w+x],px=x*T,py=y*T,n=hash(x,y),patch=hash(Math.floor(x/5),Math.floor(y/5));
   const quadrant=(x>=map.w/2?1:0)+(y>=map.h/2?2:0);
   const zone=illustrated&&map.id==='local-starplan-5'?[-9,10,-14,3][quadrant]:0;
-  const grass=p.grass[Math.floor(patch*3)];
-  const base=zone?shade(grass,zone):grass;
+  const grass=p.grass[1];
+  // Interpolated noise prevents visibly square five-tile color blocks.
+  const base=shade(grass,Math.round(groundTone(x,y)*.8+zone));
   rect(c,px,py,T,T,t==='water'?p.water:t==='cliff'?p.cliff:t==='soil'?p.soil:t==='road'?p.road:t==='forest'?p.leaf[0]:base);
   if(t==='grass'||t==='forest'){for(let j=0;j<4;j++){const xx=px+Math.floor(hash(x,y,j+1)*14),yy=py+Math.floor(hash(x,y,j+9)*14);rect(c,xx,yy,1+(j%2),1,t==='forest'?p.leaf[1]:shade(base,j%2?8:-8))}
     if(t==='grass'&&n<.24){const xx=px+3+Math.floor(n*30),yy=py+8;rect(c,xx,yy,1,3,p.detail);rect(c,xx-2,yy+1,2,1,p.detail);rect(c,xx+1,yy-1,2,1,shade(base,23));if(n<.035){rect(c,xx,yy-3,3,2,season==='winter'?'#fff5e8':'#f4dc94');rect(c,xx+1,yy-3,1,1,'#d79664')}}
@@ -59,8 +67,13 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
   }
-  if(t==='road'){for(let j=0;j<6;j++)rect(c,px+Math.floor(hash(x,y,j+10)*14),py+Math.floor(hash(x,y,j+20)*14),1+(j%3===0?1:0),1,shade(p.road,j%2?15:-20))}
-  if(t==='water'){if(n<.56){rect(c,px+2,py+4+Math.floor(n*9),5+Math.floor(n*7),1,shade(p.water,32));rect(c,px+8,py+12,5,1,shade(p.water,-10))}}
+  if(t==='road'){rect(c,px,py,T,T,shade(p.road,Math.round(groundTone(x,y)*.55)));for(let j=0;j<5;j++)rect(c,px+Math.floor(hash(x,y,j+10)*14),py+Math.floor(hash(x,y,j+20)*14),1+(j%3===0?1:0),1,shade(p.road,j%2?12:-13))}
+  if(t==='water'){
+   const wave=hash(x,y,40), tone=Math.round(groundTone(x,y)*.65);
+   rect(c,px,py,T,T,shade(p.water,tone));
+   if(n<.48){const yy=py+3+Math.floor(wave*8),xx=px+2+Math.floor(n*5);rect(c,xx,yy,5+Math.floor(wave*4),1,shade(p.water,24));rect(c,xx+2,yy+2,3,1,shade(p.water,12))}
+   if(wave<.25)rect(c,px+7,py+12,5,1,shade(p.water,-10));
+  }
   if(t==='cliff'){
    for(let row=0;row<3;row++){
     const yy=py+2+row*5,seam=px+2+Math.floor(hash(x,y,30+row)*10);
@@ -83,6 +96,22 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    if(east){rect(c,px+T-2,py,2,T,edge);if(t==='water')rect(c,px+T-3,py,1,T,dark)}
    if(t==='water'){for(const [dx,dy,ex,ey] of [[-1,-1,0,0],[1,-1,13,0],[-1,1,0,13],[1,1,13,13]])if(terrainAt(map,x+dx,y)===t&&terrainAt(map,x,y+dy)===t&&terrainAt(map,x+dx,y+dy)!==t)rect(c,px+ex,py+ey,3,3,edge);if(south&&hash(x,y,5)<.35){rect(c,px+6,py+10,1,4,p.detail);rect(c,px+8,py+8,1,6,p.detail)}}
    if(t==='cliff'&&south){rect(c,px,py+10,T,4,shade(p.cliff,-25));rect(c,px+3,py+10,2,4,shade(p.cliff,8));rect(c,px+10,py+12,4,1,shade(p.cliff,8))}
+   // All decorative transitions are confined to their own tile. Keep the
+   // exact two-pixel boundary so planning remains unambiguous.
+   if(t==='water'){
+    const foam=shade(p.water,38),shallow=shade(p.water,11),start=4+Math.floor(hash(x,y,46)*5);
+    if(north){rect(c,px+3,py+3,10,2,shallow);rect(c,px+start,py+4,4,1,foam)}
+    if(south){rect(c,px+3,py+T-5,10,2,shallow);rect(c,px+start,py+T-5,4,1,foam)}
+    if(west)rect(c,px+3,py+4,2,8,shallow);
+    if(east)rect(c,px+T-5,py+4,2,8,shallow);
+   }
+   if(t==='soil'||t==='road'){
+    const texture=shade(t==='soil'?p.soil:p.road,-22);
+    if(north)rect(c,px+3+Math.floor(hash(x,y,51)*8),py+2,3,1,texture);
+    if(south)rect(c,px+4+Math.floor(hash(x,y,52)*6),py+T-3,3,1,texture);
+    if(west)rect(c,px+2,py+4+Math.floor(hash(x,y,53)*6),1,3,texture);
+    if(east)rect(c,px+T-3,py+4+Math.floor(hash(x,y,54)*6),1,3,texture);
+   }
   }
  }
  for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
@@ -93,7 +122,8 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    : (x+y)%2===0;
   if(!tree)continue;
   const n=hash(x,y,5), offset=illustrated?Math.round(hash(x,y,21)*7)-3:Math.round(n*3);
-  foliage(c,x*T-3+offset,y*T-8,22+Math.round(n*5),26+Math.round(n*6),season,n<.35,Math.floor(n*1000),p.leaf);
+  const treeWidth=21+Math.round(n*8),treeHeight=25+Math.round(hash(x,y,55)*9);
+  foliage(c,x*T-3+offset,y*T-8,treeWidth,treeHeight,season,n<.35,Math.floor(n*1000),p.leaf);
  }
 }
 type CropShape='root'|'round'|'berry'|'leaf'|'stalk'|'flower'|'vine';
@@ -121,7 +151,13 @@ function house(c:Ctx,w:number,h:number,id:string,color:string,glass:boolean,seas
  if(silo){oval(c,w*.17,h*.22,w*.66,h*.65,'#9d674b');rect(c,w*.17,h*.32,w*.66,h*.47,'#ac7755');for(let k=0;k<6;k++)rect(c,w*.2+k*w*.1,h*.33,1,h*.44,'#79523e');oval(c,w*.12,h*.07,w*.76,h*.31,roof);oval(c,w*.24,h*.08,w*.44,h*.13,ridge);rect(c,w*.43,h*.63,w*.16,h*.2,dark);return}
  const ry=Math.round(h*.13),rh=Math.round(h*.4);
  for(let y=0;y<rh;y++){const inset=Math.max(1,Math.round(w*.14*(1-y/rh)));rect(c,inset,ry+y,w-2*inset,1,y<rh*.48?roof:shade(color,-26));if(y%5===0)rect(c,inset+2,ry+y,w-2*inset-4,1,shade(color,17))}
+ // Staggered roof seams and an eave highlight, confined to the sprite.
+ for(let row=4;row<rh-3;row+=5){
+  const inset=Math.max(2,Math.round(w*.14*(1-row/rh))+2);
+  for(let xx=inset+((Math.floor(row/5)%2)*4);xx<w-inset-1;xx+=9)rect(c,xx,ry+row,1,2,shade(color,-35));
+ }
  rect(c,w*.13,ry,w*.74,2,ridge);rect(c,1,ry+rh-1,w-2,3,dark);
+ rect(c,3,ry+rh-3,w-6,1,shade(color,12));
  const barn=id.includes('barn'),coop=id.includes('coop'),shed=id.includes('shed'),doorW=w*(barn?.32:shed?.25:.17),dx=(w-doorW)/2,dy=h*.64;
  rect(c,dx-2,dy-2,doorW+4,h*.27+2,dark);rect(c,dx,dy,doorW,h*.26,barn?'#a76c49':'#79583c');if(barn||shed){rect(c,w*.5,dy,1,h*.26,'#d2a879');rect(c,dx+2,dy+3,doorW-4,1,'#d6ac7c')}
  for(const xx of [w*.19,w*.7]){const ww=Math.max(6,w*.12),yy=h*.62;rect(c,xx-1,yy-1,ww+2,10,dark);rect(c,xx,yy,ww,8,'#517c87');rect(c,xx+1,yy+1,ww-2,2,'#a3c4ba');rect(c,xx+ww/2,yy,1,8,'#e6c78e');rect(c,xx,yy+4,ww,1,'#e6c78e')}

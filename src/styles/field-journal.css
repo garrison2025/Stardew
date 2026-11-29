@@ -388,3 +388,350 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   .journal-home .map-first-heading .journal-tool-meta { width: 100%; }
   .journal-content .map-first .map-center .map-toolbar { justify-content: flex-start; }
 }
+
+/* Harvest workbench: light application chrome, focused original-art canvas.
+   Shared by the existing sixteen tools and private workspace. */
+:root {
+ --bg:#f5f3ec;--ink:#26362c;--muted:#58675b;--green:#365e48;--green-deep:#254735;
+ --green-soft:#e7eee2;--border:#dedfd2;--panel:#fffdf7;--radius:12px;
+ --shadow:0 4px 16px #26362c0b;--workbench-surface:#fdfbf5;--workbench-line:#deded1;
+ --workbench-action:#345b46;--workbench-wheat:#f0dfbb;--workbench-stage:#1d2d25;
+}
+.journal-header {background:var(--workbench-surface);color:var(--ink);border-bottom:1px solid var(--workbench-line)}
+.journal-nav {min-height:60px;gap:clamp(12px,2.4vw,34px)}
+.journal-brand {color:#263e2e;font-weight:600}
+.journal-brand i {color:#86632d}
+.journal-brandmark {background:var(--workbench-wheat);color:#37513d;width:34px;height:34px}
+.journal-nav>nav a,.journal-directory summary,.journal-header .tool-finder-trigger {color:#425348;border-radius:7px}
+.journal-nav>nav a:hover,.journal-directory summary:hover,.journal-directory[open] summary {background:#edf0e7;color:#263e2e}
+.journal-nav>nav a[aria-current=page] {background:#e1eadb;color:#254735}
+.journal-header .tool-finder-trigger {background:#fffdf8;border-color:var(--workbench-line)}
+.journal-header .tool-finder-trigger:hover:not(:disabled) {background:#e8eee3;color:#254735;border-color:#a8b9a7}
+.journal-header .tool-finder-trigger kbd {color:#56685a;background:#f1f2ea;border-color:#d8ded1}
+.journal-directory-grid {background:#fffdf8;box-shadow:0 10px 30px #1d322b24}
+.journal-content {padding-top:22px}
+.journal-content:not(.map-first-page) .journal-intro {border:0;border-radius:0;padding:0;background:none;min-height:0;gap:18px}
+.journal-content:not(.map-first-page) .journal-intro h1 {font-size:clamp(28px,3.3vw,40px);letter-spacing:-.04em}
+.journal-content:not(.map-first-page) .journal-intro-copy {max-width:76ch}
+.journal-content:not(.map-first-page) .journal-intro p {line-height:1.55}
+.journal-content:not(.map-first-page) .journal-emblem {width:48px;border-radius:12px;background:#e2ebdc;color:#3b654b;outline:none;box-shadow:none}
+.journal-content .panel {background:var(--panel);border-color:var(--workbench-line);border-radius:12px;box-shadow:var(--shadow)}
+.journal-content .panel h2,.journal-reading h2 {font:660 clamp(20px,2.1vw,27px)/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.journal-content .panel h3 {letter-spacing:-.015em}
+.journal-content input:not([type=checkbox]):not([type=range]),.journal-content select,.journal-content textarea {border-color:#d6dace;background-color:#fffefa}
+.journal-content input:focus-visible,.journal-content select:focus-visible,.journal-content textarea:focus-visible,.journal-content button:focus-visible,.journal-header a:focus-visible,.journal-header button:focus-visible {outline:2px solid #557d60;outline-offset:2px}
+.journal-content .metric {background:#f1f3eb;border-color:#e1e5da;border-radius:9px}
+.journal-crop-results .metric:first-child {background:#284a3a;color:#fff9ed;border-color:#284a3a}
+.journal-content .rule-card,.journal-content .farm-economy,.journal-content .workspace-entry {background:#f3f5ed;border-color:#dfe5d9}
+.journal-content .planner-switch {background:#e9ece2;border-color:#dce1d4}
+.journal-content .planner-switch button[aria-pressed=true] {background:#fffdf8;color:#294b37;box-shadow:0 1px 3px #24392b14}
+.journal-reading .guide-steps>div,.journal-reading .related-grid>a {background:#fffdf8;border-color:var(--workbench-line)}
+.journal-home .map-first-page {padding-top:10px}
+.journal-home .map-first-heading {margin-bottom:9px}
+.journal-home .map-first-heading .journal-intro h1 {font-size:clamp(23px,2.3vw,32px);letter-spacing:-.045em}
+.journal-content .immersive-studio {--editor-divider:#d9ded2;--editor-paper:var(--workbench-surface);border:1px solid #d3dacf;border-radius:12px;background:var(--workbench-surface);box-shadow:0 5px 20px #26362c12}
+.journal-home .map-first-page .map-first .map-header {background:var(--workbench-surface);color:var(--ink);border-bottom:1px solid var(--workbench-line);padding:8px 10px;gap:10px}
+.journal-content .map-first .map-title h2 {color:#263e2e;font:680 16px/1.25 system-ui,sans-serif;letter-spacing:-.02em}
+.journal-content .map-first .map-title small {color:#586b5c;font-size:11px}
+.journal-content .map-first .map-header button,.journal-content .map-first .map-project-menu summary {background:#f4f5ed;border-color:#dce1d5;color:#344b3b;border-radius:7px;box-shadow:none}
+.journal-content .map-first .map-header button:hover:not(:disabled),.journal-content .map-first .map-project-menu summary:hover,.journal-content .map-first .map-project-menu[open] summary {background:#e6eddf;border-color:#9db49f;color:#254735}
+.journal-content .map-first .map-header button[aria-expanded=true],.journal-content .map-first .map-header button[aria-pressed=true],.journal-content .map-first .map-actions .map-action-group button[aria-expanded=true] {background:#dce9d8;color:#244b33;border-color:#9ab59a}
+.journal-content .map-first .map-header .map-layouts-button {background:var(--workbench-action);border-color:var(--workbench-action);color:#fffdf7;font-weight:700}
+.journal-content .map-first .map-header .map-layouts-button:hover:not(:disabled) {background:#254735;color:#fffdf7;border-color:#254735}
+.journal-content .map-first .map-category-nav {gap:3px}
+.journal-content .map-first .map-category-nav button {background:transparent;border-color:transparent;font-weight:600}
+.journal-home .map-first-page .map-first .map-category-nav button[aria-pressed=true] {background:#e1eadb;border-color:#afc1aa;color:#254735}
+.journal-content .map-first .map-quickbar {background:#f6f4eb;border:0;border-bottom:1px solid #dce0d2;padding:6px 10px;gap:7px}
+.journal-content .map-first .map-quickbar label {font-weight:600;color:#536557}
+.journal-content .map-first .map-quickbar button {border-color:#d8ded0;background:#fffdf8;border-radius:7px}
+.journal-content .map-first .map-quickbar button[aria-pressed=true] {background:#dfeada;color:#244b33;border-color:#9fb99d}
+.journal-content .map-first .map-viewport {background:var(--workbench-stage)}
+.journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(350px,calc(100dvh - 310px),850px)}
+.journal-content .map-first .map-overlay-label,.journal-content .map-first .map-minimap,.journal-content .map-first .mini-show {background:#23382ee8;border-color:#60776a;color:#f5f6ef}
+.journal-content .map-first .map-center .map-toolbar {background:#fdfbf5;border-top:1px solid #d9ded2;padding:7px 10px;gap:10px}
+.journal-content .map-first .map-toolbar button {color:#354b3b;background:#f2f4eb;border-color:#dce1d4;border-radius:7px}
+.journal-content .map-first .map-toolbar button:hover:not(:disabled) {color:#254735;background:#e7eee1;border-color:#9cb39a}
+.journal-content .map-first .map-toolbar button[aria-pressed=true] {color:#fffdf7;background:var(--workbench-action);border-color:var(--workbench-action)}
+.journal-content .map-first .map-zoom span {color:#526456}
+.journal-content .map-first .map-bottom,.journal-content .map-first .map-feedback,.journal-content .map-first .map-footer,.journal-content .map-first .touch-hint {background:#f6f5ee;color:#526456;border-color:#dce0d5}
+.journal-content .map-first .map-footer .quick-help summary {background:#edf1e7;color:#354e3c;border-color:#d2ddce}
+.journal-content .map-first .map-catalog,.journal-content .map-first .map-inspector {background:#fffdf7;border-color:#dce0d4}
+.journal-content .map-first .catalog-items button {background:#f8f7ef;border-color:#e1e3d7;border-radius:8px}
+.journal-content .map-first .catalog-items button[aria-pressed=true] {background:#e0eadc;border-color:#8dab91}
+.journal-content .map-first .catalog-items button:hover:not(:disabled) {background:#eaf0e5;border-color:#a1b4a0}
+.journal-content .map-first .map-section {border-color:#e0e3d8}
+.journal-content .map-first .map-section h3 {color:#354d3a}
+.journal-content .layout-gallery {background:#fffdf7;border-color:#d5dfd0;border-radius:12px}
+.journal-content .layout-gallery .layout-card {border-radius:9px}
+.journal-content .layout-gallery .layout-card[aria-pressed=true] {border-color:#759a79;background:#e8efe3}
+.journal-content .layout-card-picture {background:#24382d}
+@media(max-width:900px) {
+ .journal-nav {gap:4px 10px;padding-block:6px}
+ .journal-nav>nav {gap:3px}
+ .journal-nav>nav a {min-height:36px;padding-inline:9px}
+}
+@media(max-width:700px) {
+ .journal-content:not(.map-first-page) {padding-top:14px}
+ .journal-content:not(.map-first-page) .journal-intro h1 {font-size:clamp(25px,6.5vw,31px)}
+ .journal-content:not(.map-first-page) .journal-intro {gap:8px}
+ .journal-content:not(.map-first-page) .journal-intro p {font-size:13px}
+ .journal-content:not(.map-first-page) .journal-emblem {width:38px}
+ .journal-content .panel {padding:14px}
+ .journal-content .panel h2 {font-size:21px}
+ .journal-home .map-first-page {padding-top:6px}
+ .journal-home .map-first-heading {gap:0;margin-bottom:6px}
+ .journal-home .map-first-heading .journal-intro h1 {font-size:clamp(21px,5.7vw,26px)}
+ .journal-home .map-first-heading .journal-tool-meta {min-height:24px}
+ .journal-home .map-first-page .map-first .map-header {padding:5px 7px;gap:4px}
+ .journal-home .map-first-page .map-first .map-actions {gap:3px}
+ .journal-content .map-first .map-quickbar {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px 7px}
+ .journal-content .map-first .map-quickbar label {grid-column:span 3}
+ .journal-content .map-first .map-quickbar>button:not(.quick-brush) {grid-column:span 2;min-height:44px}
+ .journal-content .map-first .map-quickbar select {min-height:44px;max-width:none;font-size:12px}
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(250px,calc(100dvh - 415px),480px);min-height:250px;max-height:none;aspect-ratio:auto}
+ .journal-content .map-first .map-center .map-toolbar {display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:6px;overflow:visible}
+ .journal-content .map-first .map-toolbar .map-modes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0}
+ .journal-content .map-first .map-toolbar .map-modes button {min-width:0;padding-inline:3px;font-size:11px}
+ .journal-content .map-first .map-toolbar .map-batch,.journal-content .map-first .map-toolbar .map-zoom {min-width:0;justify-content:space-between;gap:3px}
+ .journal-content .map-first .map-toolbar .map-batch {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .journal-content .map-first .map-toolbar .map-zoom {grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(60px,1fr);text-align:center}
+ .journal-content .map-first .map-toolbar button {min-height:44px}
+ .journal-content .map-first .map-toolbar .map-mobile-library {background:#e4ebdf;font-weight:700;padding-inline:7px}
+ .journal-content .map-first .map-toolbar .map-mobile-library[aria-expanded=true] {background:#cfe0ca;border-color:#8dab91}
+ .journal-content .map-first .map-minimap {width:78px}
+ .journal-content .map-first .map-minimap canvas {width:68px}
+ .journal-content .map-first .map-footer {font-size:11px;line-height:1.45}
+}
+@media(max-width:360px) {
+ .journal-content .map-first .map-toolbar .map-modes button {font-size:10px}
+ .journal-content .map-first .map-toolbar .map-mobile-library {padding-inline:4px;font-size:11px}
+ .journal-content .map-first .map-header .map-actions button {padding-inline:4px}
+}
+
+
+/* Workbench structure and motion layer: all existing routes share the same
+   spacing, type scale and states. The map renderer is deliberately untouched. */
+.journal-tool-body {min-width:0}
+.journal-rail {display:none}
+.journal-content.tool-page {width:min(100%,1512px)}
+.journal-content.tool-page .journal-intro h1 {max-width:26ch}
+.journal-content.tool-page .journal-intro-copy {flex:1}
+.journal-content.tool-page .journal-tool-meta {min-height:35px;margin-bottom:10px}
+.journal-content.tool-page .journal-reading {margin-top:30px}
+.journal-reading .guide-header {max-width:72ch}
+.journal-reading .guide-steps {gap:12px}
+.journal-reading .guide-steps>div {border-radius:10px;padding:clamp(12px,2vw,20px)}
+.journal-reading .related-grid>a {border-radius:10px;gap:10px}
+.journal-content .panel {margin-bottom:16px}
+.journal-content .metric small,.journal-content .metric b {line-height:1.35}
+.journal-content .metric b {letter-spacing:-.025em}
+.journal-content button,.journal-content summary,.journal-header a,.journal-header button {touch-action:manipulation}
+.journal-content button:disabled {cursor:not-allowed}
+.journal-content button:not(:disabled):active {filter:brightness(.96)}
+.journal-content .map-first .map-actions button[aria-expanded=true] {font-weight:650}
+.journal-content .map-first .map-quickbar>label>select {border-color:#d4ddcd}
+.journal-content .map-first .map-center .map-toolbar {justify-content:space-between}
+.journal-content .map-first .map-toolbar>div {gap:5px}
+.journal-content .map-first .map-toolbar .map-modes button[aria-pressed=true] {box-shadow:inset 0 -2px 0 #1d4531}
+.journal-content .map-first .map-footer {padding:9px 12px}
+.journal-content .map-first .map-feedback [role=alert] {color:#922f28}
+.journal-content .map-first .map-selection-actions {border-top:1px solid #dce2d5}
+.journal-content .layout-gallery-grid {gap:12px}
+.journal-content .layout-gallery .layout-card {padding:10px}
+.journal-content .layout-card-picture {aspect-ratio:1.45}
+.journal-content .layout-gallery-preview {background:#f1f4eb;border:1px solid #dce4d5}
+@media(min-width:1280px) {
+ .journal-content.tool-page {display:grid;grid-template-columns:216px minmax(0,1fr);gap:clamp(22px,2.5vw,38px);align-items:start;padding-inline:clamp(20px,2.5vw,42px)}
+ .journal-rail {display:block;position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;padding:12px 9px;border:1px solid #e0e2d7;border-radius:12px;background:#fcfaf4;scrollbar-width:thin}
+ .rail-group + .rail-group {border-top:1px solid #e5e6dc;margin-top:10px;padding-top:10px}
+ .rail-group h2 {margin:0 7px 5px;color:#647062;font:650 11px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+ .rail-group a {display:flex;align-items:center;gap:8px;min-height:34px;padding:7px 8px;border-radius:6px;color:#435548;font-size:12px;font-weight:550;line-height:1.3;text-decoration:none}
+ .rail-group a svg {width:17px;height:17px;flex:none;color:#6c806d}
+ .rail-group a span {min-width:0;overflow-wrap:anywhere}
+ .rail-group a:hover {background:#edf0e7;color:#244b33}
+ .rail-group a[aria-current=page] {background:#e1eadb;color:#244b33;font-weight:700;box-shadow:inset 3px 0 #527b56}
+ .rail-group a[aria-current=page] svg {color:#365e48}
+ .rail-group a:focus-visible {outline:2px solid #557d60;outline-offset:1px}
+ .journal-content.tool-page .journal-tool-body {padding-top:2px}
+ .journal-content.tool-page .journal-intro {margin-bottom:2px}
+}
+@media(min-width:701px) {
+ .journal-content.tool-page .panel {padding:clamp(16px,2vw,26px)}
+ .journal-content.tool-page .journal-intro h1 {text-wrap:pretty}
+ .journal-content .map-first .map-toolbar {min-height:50px}
+}
+@media(max-width:700px) {
+ .journal-content.tool-page {padding-inline:12px}
+ .journal-content.tool-page .journal-intro h1 {max-width:none}
+ .journal-content.tool-page .journal-tool-meta {min-height:29px;margin-bottom:6px}
+ .journal-content.tool-page .journal-reading {margin-top:22px}
+ .journal-content.tool-page .journal-emblem {display:none}
+ .journal-content .journal-intro .journal-crumb {margin-bottom:4px}
+ .journal-content .panel {margin-bottom:12px}
+ .journal-content .map-first .map-center .map-toolbar {gap:5px}
+ .journal-content .map-first .map-toolbar>div {gap:3px}
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(250px,calc(100dvh - 500px),470px)}
+ .journal-content .map-first .map-feedback {padding:6px 9px}
+ .journal-content .map-first .map-bottom {padding:6px 9px;gap:6px}
+ .journal-content .map-first .map-footer {padding:6px 9px}
+ .journal-content .layout-gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .journal-content .layout-gallery .layout-card {padding:7px}
+ .journal-content .layout-card strong {font-size:12px}
+ .journal-content .layout-card>span:not(.layout-card-picture) {font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ /* No full-page entrance: visible content and canvas remain immediately usable. */
+ .journal-content button:not(:disabled),.journal-header button:not(:disabled),
+ .journal-header a,.journal-content a,.journal-content summary,
+ .journal-content select,.journal-content input:not([type=checkbox]):not([type=range]) {
+   transition:background-color 140ms ease-out,color 140ms ease-out,border-color 140ms ease-out,box-shadow 140ms ease-out;
+ }
+ .journal-content .related-grid>a,.journal-content .layout-gallery .layout-card {transition:background-color 160ms ease-out,border-color 160ms ease-out,box-shadow 160ms ease-out}
+ .journal-content .related-grid>a:hover,.journal-content .layout-gallery .layout-card:hover {box-shadow:0 3px 10px #28473513}
+ .journal-directory[open]>.journal-directory-grid,.quick-help[open]>div,.map-project-menu[open]>div {animation:workbench-pop 160ms cubic-bezier(.2,.75,.25,1) both}
+ .tool-finder[open],.layout-gallery[open] {animation:workbench-dialog 180ms cubic-bezier(.2,.75,.25,1) both}
+ .tool-finder[open]::backdrop,.layout-gallery[open]::backdrop {animation:workbench-backdrop 160ms ease-out both}
+ @keyframes workbench-pop {from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes workbench-dialog {from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+ @keyframes workbench-backdrop {from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce) {
+ .journal-content button,.journal-header button,.journal-header a,.journal-content a,.journal-content summary,.journal-content select,.journal-content input,
+ .journal-content .related-grid>a,.journal-content .layout-gallery .layout-card {transition:none!important}
+ .journal-directory[open]>.journal-directory-grid,.quick-help[open]>div,.map-project-menu[open]>div,.tool-finder[open],.layout-gallery[open],
+ .tool-finder[open]::backdrop,.layout-gallery[open]::backdrop {animation:none!important}
+}
+
+
+/* Original line-icon family and canvas presentation. No external icon font. */
+.workbench-icon {width:16px;height:16px;flex:none;vertical-align:middle}
+.immersive-studio .map-header button:has(.workbench-icon),
+.immersive-studio .map-toolbar button:has(.workbench-icon),
+.immersive-studio .map-quickbar button:has(.workbench-icon),
+.map-project-menu summary:has(.workbench-icon) {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.immersive-studio .map-header .map-history button .workbench-icon {width:17px;height:17px}
+.immersive-studio .map-title small {font-variant-numeric:tabular-nums}
+.journal-content .map-first .map-viewport {background:#26382f}
+.journal-content .map-first .map-overlay-label {border-radius:7px;gap:6px;padding:5px 8px;font-size:11px;backdrop-filter:none}
+.map-overlay-label .workbench-icon {width:15px;height:15px}
+.map-overlay-label[data-season=spring] .workbench-icon {color:#c0dca1}
+.map-overlay-label[data-season=summer] .workbench-icon {color:#f2d084}
+.map-overlay-label[data-season=autumn] .workbench-icon {color:#f1b183}
+.map-overlay-label[data-season=winter] .workbench-icon {color:#c9e4e8}
+.journal-content .map-first .map-minimap {padding:5px;border-radius:8px;box-shadow:0 3px 10px #101d1660}
+.journal-content .map-first .map-minimap canvas {border-radius:4px}
+.journal-content .map-first .map-bottom {font-size:11px;font-variant-numeric:tabular-nums}
+.journal-content .map-first .map-bottom span:last-child {color:#526456}
+.journal-content .map-first .map-feedback [role=status] {font-weight:600;color:#405a46}
+.journal-content .map-first .map-toolbar .map-zoom span {font-variant-numeric:tabular-nums;font-weight:650}
+.journal-content .map-first .map-toolbar .map-modes button:not([aria-pressed=true]) {background:#fffdf7}
+.journal-content .map-first .catalog-heading h3 {font-size:15px}
+.journal-content .map-first .catalog-top {background:#f6f5ed;border-bottom:1px solid #dce2d5}
+.journal-content .map-first .catalog-items button small {color:#617260}
+@media(min-width:1050px) {
+ .journal-content .map-first .map-toolbar .map-batch {border-left:1px solid #dce2d5;padding-left:10px}
+ .journal-content .map-first .map-toolbar .map-zoom {margin-left:auto}
+}
+@media(max-width:700px) {
+ .journal-content .map-first .map-header .map-actions button:not(.map-history button) .workbench-icon,
+ .journal-content .map-first .map-project-menu summary .workbench-icon {display:none}
+ .journal-content .map-first .map-toolbar button:has(.workbench-icon) {flex-direction:column;gap:2px;line-height:1.1;padding:4px 2px}
+ .journal-content .map-first .map-toolbar .workbench-icon {width:17px;height:17px}
+ .journal-content .map-first .map-toolbar .map-mobile-library:has(.workbench-icon) {padding-inline:5px}
+ .journal-content .map-first .map-quickbar button:has(.workbench-icon) {gap:3px;font-size:11px}
+ .journal-content .map-first .map-quickbar button .workbench-icon {width:14px;height:14px}
+ .journal-content .map-first .map-bottom {font-size:10px}
+ .journal-content .map-first .map-minimap {padding:3px}
+}
+
+/* Preserve mutually exclusive library buttons despite shared icon styles. */
+@media(min-width:701px) {
+ .journal-content .map-first .map-toolbar .map-mobile-library {display:none}
+}
+@media(max-width:700px) {
+ .journal-content .map-first .map-header .map-desktop-library {display:none}
+}
+
+
+/* Private workspace: the actual local-data application, not the public landing
+   page. Compact command bar, map-focused surface and distinct visual identity. */
+.journal-workspace {--workspace-forest:#183d30;--workspace-lime:#c6da91}
+.journal-workspace.journal-home .journal-content {width:min(100%,1720px);padding:14px clamp(10px,2vw,30px) 0}
+.journal-workspace.journal-home .journal-intro {min-height:0;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:15px;border:0;background:linear-gradient(110deg,#183d30 0%,#2c5841 65%,#477451 100%);color:#fffdf3;position:relative;isolation:isolate;overflow:hidden}
+.journal-workspace.journal-home .journal-intro::after {content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 87% 105%,#d4df8b30 0%,transparent 48%);pointer-events:none}
+.journal-workspace.journal-home .journal-intro h1 {font:650 clamp(25px,3vw,40px)/1.12 system-ui,sans-serif;letter-spacing:-.045em;margin-bottom:5px;color:#fffdf3}
+.journal-workspace.journal-home .journal-intro p {color:#e0ebdc;font-size:13px;line-height:1.5;max-width:100ch}
+.journal-workspace.journal-home .journal-emblem {width:56px;border:1px solid #e3edc76b;background:#dbe6b8;color:#254735;outline:none;box-shadow:none;border-radius:14px}
+.journal-workspace.journal-home .journal-tool-meta {min-height:28px;font-weight:600}
+.workspace-commandbar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;padding:7px 10px;border:1px solid #d8dfd1;background:#fffdf7;border-radius:11px}
+.workspace-editor-choice {min-width:0;display:flex;align-items:center;gap:12px}
+.workspace-command-label {font-size:10px;font-weight:750;letter-spacing:.08em;color:#596f60;white-space:nowrap}
+.journal-content .workspace-commandbar .planner-switch {margin:0;max-width:100%;background:#eef0e7}
+.journal-content .workspace-commandbar .planner-switch button[aria-pressed=true] {background:#345b46;color:#fffdf7;box-shadow:0 2px 5px #1b3e3025}
+.journal-content .workspace-commandbar .farm-profiles {padding:8px 12px;margin:0;min-width:0;border-radius:8px;box-shadow:none;background:#f4f5ed;border-color:#dce2d5;font-size:13px;max-width:min(100%,520px)}
+.workspace-commandbar .farm-profiles summary {font-weight:650;cursor:pointer;white-space:normal}
+.workspace-commandbar:has(.farm-profiles[open]) {flex-wrap:wrap}
+.workspace-commandbar .farm-profiles[open] {flex:1 1 100%;max-width:none}
+.journal-content .workspace-map {--editor-shell:#fdfbf5;--editor-divider:#d9ded2;--editor-paper:#fffdf7;box-shadow:0 6px 20px #26362c16}
+.journal-content .workspace-map .map-header,.journal-content .workspace-map .map-toolbar {background:#fdfbf5;color:#263e2e;border-color:#d9ded2}
+.journal-content .workspace-map .map-title h2 {font:680 17px/1.25 system-ui,sans-serif;color:#263e2e}
+.journal-content .workspace-map .map-title small,.journal-content .workspace-map .map-zoom span {color:#53675a}
+.journal-content .workspace-map .map-header button,.journal-content .workspace-map .map-toolbar button,.journal-content .workspace-map .map-project-menu summary {background:#f1f4eb;color:#354e3c;border-color:#d7dfd1}
+.journal-content .workspace-map .map-header button:hover:not(:disabled),.journal-content .workspace-map .map-toolbar button:hover:not(:disabled),.journal-content .workspace-map .map-header button[aria-expanded=true] {background:#e0ebd9;color:#254735;border-color:#9eb79d}
+.journal-content .workspace-map .map-toolbar button[aria-pressed=true],.journal-content .workspace-map .map-layouts-button {background:#345b46;color:#fffdf7;border-color:#345b46}
+.journal-content .workspace-map .map-quickbar {background:#f6f4eb;border-color:#d9ded2}
+.journal-content .workspace-map .map-viewport {background:#26382f;height:clamp(360px,calc(100dvh - 340px),830px)}
+.journal-content .workspace-map.map-focus .map-viewport {height:clamp(390px,calc(100dvh - 200px),1080px)}
+.journal-content .workspace-map .map-bottom,.journal-content .workspace-map .map-feedback,.journal-content .workspace-map .map-footer,.journal-content .workspace-map .touch-hint {background:#f6f5ed;color:#42594a;border-color:#dce0d5}
+.journal-content .workspace-map .map-bottom span:last-child {color:#526456}
+.journal-content .workspace-map .map-feedback [role=alert] {color:#922f28}
+.journal-content .workspace-map .map-footer .quick-help summary {background:#e8eee2;color:#34513c;border-color:#d2ddce}
+.journal-content .workspace-map .map-catalog,.journal-content .workspace-map .map-inspector {background:#fffdf7}
+.journal-content .workspace-map .catalog-top input[type=checkbox] {width:16px;min-height:16px;accent-color:#345b46}
+.journal-content .workspace-map .catalog-top>label {display:flex;align-items:center;gap:7px;font-size:12px}
+.workspace-motion-toggle {position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:5px;padding:6px 10px;min-height:36px;border-radius:8px;background:#20372eea;color:#f5f6e9;border-color:#77937b;font-size:12px}
+.workspace-motion-toggle[aria-pressed=true] {background:#365b43;color:#fffde9;border-color:#a7c08e}
+.workspace-motion-toggle:disabled {opacity:.85}
+.journal-content .workspace-map .map-overlay-label {max-width:calc(100% - 138px);white-space:nowrap;overflow:hidden}
+@media(min-width:1050px){.journal-content .workspace-map .map-workspace.catalog-open.inspector-open {grid-template-columns:198px minmax(0,1fr) 246px}}
+@media(max-width:900px){.workspace-command-label {display:none}.workspace-commandbar {flex-wrap:wrap}.workspace-editor-choice {flex:1}.workspace-commandbar .farm-profiles {flex:1 1 190px}}
+@media(max-width:700px){
+ .journal-workspace.journal-home .journal-content {padding-top:8px}
+ .journal-workspace.journal-home .journal-intro {padding:10px 12px;border-radius:10px}
+ .journal-workspace.journal-home .journal-intro h1 {font-size:clamp(22px,6.2vw,30px)}
+ .journal-workspace.journal-home .journal-intro p {font-size:12px}
+ .journal-workspace.journal-home .journal-intro .journal-emblem {display:none}
+ .workspace-commandbar {gap:5px;padding:5px;margin-bottom:7px}
+ .workspace-commandbar .workspace-editor-choice,.workspace-commandbar .farm-profiles {flex:1 1 100%}
+ .journal-content .workspace-commandbar .farm-profiles {padding:6px 9px}
+ .journal-content .workspace-commandbar .planner-switch {width:100%}
+ .journal-content .workspace-map .map-header {padding:5px;min-height:0}
+ .journal-content .workspace-map .map-actions {flex-wrap:wrap;justify-content:flex-start;gap:3px}
+ .journal-content .workspace-map .map-actions button:not(.map-history button) .workbench-icon,.journal-content .workspace-map .map-project-menu summary .workbench-icon {display:none}
+ .journal-content .workspace-map .map-header .map-actions button,.journal-content .workspace-map .map-project-menu summary {min-height:44px}
+ .journal-content .workspace-map .map-quickbar {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:6px}
+ .journal-content .workspace-map .map-quickbar>label,.journal-content .workspace-map .map-quickbar>button.quick-brush,.journal-content .workspace-map .map-quickbar>button:nth-child(2) {grid-column:span 3}
+ .journal-content .workspace-map .map-quickbar>button {grid-column:span 2;min-height:44px}
+ .journal-content .workspace-map .map-quickbar button .workbench-icon {width:14px;height:14px}
+ .journal-content .workspace-map .map-viewport {height:clamp(280px,48dvh,460px);max-height:none;aspect-ratio:auto}
+ .journal-content .workspace-map.map-focus .map-viewport {height:54dvh}
+ .journal-content .workspace-map .map-catalog {position:fixed;inset:auto 8px max(8px,env(safe-area-inset-bottom));z-index:40;max-height:min(58dvh,440px);width:auto;border:1px solid #a8baaa;border-radius:12px;box-shadow:0 12px 35px #142d2070}
+ .journal-content .workspace-map .map-toolbar {display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;gap:5px;padding:6px}
+ .journal-content .workspace-map .map-toolbar .map-modes {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;min-width:0}
+ .journal-content .workspace-map .map-toolbar .map-batch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .journal-content .workspace-map .map-toolbar .map-zoom {display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(60px,1fr);text-align:center}
+ .journal-content .workspace-map .map-toolbar button:has(.workbench-icon) {flex-direction:column;gap:2px;font-size:10px;padding:4px 2px}
+ .journal-content .workspace-map .map-toolbar button {min-height:44px}
+ .journal-content .workspace-map .map-overlay-label {font-size:10px}
+ .workspace-motion-toggle {top:7px;right:7px;min-height:34px;font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journal-workspace.journal-home .journal-intro::after {animation:workspace-glow 9s ease-in-out infinite alternate}
+ .workspace-commandbar .planner-switch button {transition:background-color 180ms ease-out,color 180ms ease-out,box-shadow 180ms ease-out}
+ .journal-content .workspace-map .map-header button:not(:disabled):active,.journal-content .workspace-map .map-toolbar button:not(:disabled):active {transform:translateY(1px)}
+ .journal-content .workspace-map .map-header button,.journal-content .workspace-map .map-toolbar button {transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 120ms ease-out}
+ .journal-content .workspace-map .map-catalog:not([hidden]) {animation:workspace-panel-in 190ms cubic-bezier(.2,.7,.2,1) both}
+ @keyframes workspace-glow {from{opacity:.45;transform:translateX(-5%)}to{opacity:1;transform:translateX(3%)}}
+ @keyframes workspace-panel-in {from{opacity:.55}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){.journal-workspace.journal-home .journal-intro::after,.journal-content .workspace-map .map-catalog:not([hidden]){animation:none!important}}
