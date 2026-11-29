@@ -16,7 +16,7 @@ try{
   const release=await readJson(join(root,'src/config/release.json'));
   const pages=await readJson(join(root,'src/config/pages.json'));
   const publicOrigin='https://fieldandfarm.example.org';
-  const workspaceOrigin='https://app.fieldandfarm.example.org';
+  const workspaceOrigin=publicOrigin;
   const execute=(...args)=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',env:{
     ...process.env,PUBLIC_SITE_ORIGIN:publicOrigin,PUBLIC_WORKSPACE_ORIGIN:workspaceOrigin,
   }});
@@ -40,10 +40,14 @@ try{
   for(const page of pages){
     const html=await readFile(join(output,page.slug,'index.html'),'utf8');
     assertProductionPage(html,page,publicOrigin);
-    assert.ok(html.includes(workspaceOrigin+page.path),page.path+' workspace link');
+    assert.ok(html.includes('href="/workspace'+page.path+'"'),page.path+' workspace link');
+    const local=await readFile(join(output,'workspace',page.slug,'index.html'),'utf8');
+    assert.ok(local.includes('noindex,nofollow'));
+    assert.doesNotMatch(local,/rel="canonical"/i);
+    if(page.slug==='tracker')assert.ok(local.includes('Choose main save file'));
     assert.doesNotMatch(html,/type="file"/i);
   }
-  console.log('Production rehearsal: unapproved build rejected; all 16 built pages, sitemap, robots and workspace separation verified on example origins.');
+  console.log('Production rehearsal: unapproved build rejected; all 16 built pages, sitemap, robots and nonindexable workspace routes verified on a single example origin.');
 }finally{
   await rm(root,{recursive:true,force:true});
 }

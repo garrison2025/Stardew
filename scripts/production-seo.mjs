@@ -4,9 +4,11 @@ export function approvedOrigins(release,pages,publicValue,privateValue){
  assert.ok(Array.isArray(release.gameVersions)&&release.gameVersions.length>0&&release.gameVersions.every(v=>/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(v)),'Explicit supported patch versions required');
  assert.ok(pages.length===16&&new Set(pages.map(p=>p.path)).size===16&&pages.every(p=>p.indexable===true&&p.releaseStatus==='approved'&&p.adsEnabled===false),'Every core tool needs separate approval; advertising remains disabled');
  function parse(value){const u=new URL(value);assert.ok(u.protocol==='https:'&&u.pathname==='/'&&!u.search&&!u.hash&&!u.username&&!u.password&&!u.port,'Use an HTTPS root origin');assert.ok(u.hostname.includes('.')&&!u.hostname.endsWith('.pages.dev')&&!u.hostname.endsWith('.localhost')&&!/^\d+\.\d+\.\d+\.\d+$/.test(u.hostname),'Use an approved custom domain, not a preview or IP');return u}
- const pub=parse(publicValue),priv=parse(privateValue);
- assert.notEqual(pub.origin,priv.origin);assert.ok(!pub.hostname.startsWith('www.')&&priv.hostname==='app.'+pub.hostname,'Public apex and distinct app subdomain required');
- return {publicOrigin:pub.origin,workspaceOrigin:priv.origin};
+ const pub=parse(publicValue);
+ assert.ok(!pub.hostname.startsWith('www.'),'Use the approved apex origin');
+ assert.ok(!privateValue||parse(privateValue).origin===pub.origin,'Single-site build requires one origin; remove the legacy workspace origin');
+ assert.ok(release.adsEnabled!==true,'Advertising is forbidden on the shared workspace origin');
+ return {publicOrigin:pub.origin,workspaceOrigin:pub.origin};
 }
 export function canonicalFor(page,origin){assert.ok(/^\/(?:[a-z0-9-]+\/)?$/.test(page.path),'Invalid public route');return new URL(page.path,origin).href}
 export function schemaFor(page,origin){

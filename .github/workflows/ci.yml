@@ -78,7 +78,7 @@ jobs:
             ...page, releaseStatus: 'approved', indexable: true,
           }))));
           NODE
-            PUBLIC_SITE_ORIGIN=https://example.org PUBLIC_WORKSPACE_ORIGIN=https://app.example.org npm run build:production
+            PUBLIC_SITE_ORIGIN=https://example.org PUBLIC_WORKSPACE_ORIGIN=https://example.org npm run build:production
           )
           python3 scripts/audit-search-build.py --site-dir "$rehearsal/dist-production" --origin https://example.org --mode production --output search-evidence/production-rehearsal
       - uses: actions/upload-artifact@v6
@@ -101,7 +101,7 @@ jobs:
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
         with:
-          name: private-workspace-preview-build
+          name: legacy-workspace-migration-fixture
           path: dist-workspace/
           if-no-files-found: error
       - uses: actions/upload-artifact@v6

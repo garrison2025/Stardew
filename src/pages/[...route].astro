@@ -24,9 +24,8 @@ import '../styles/field-journal.css';
 export function getStaticPaths(){
  const legacy=import.meta.env.MODE==='workspace';
  const roots=pages.map(page=>({params:{route:page.slug||undefined},props:{page,workspace:legacy,prefix:''}}));
- // The guarded production rehearsal still tests the historical split-origin
- // contract. The deployable preview integrates all local tools on one host.
- if(legacy||import.meta.env.PUBLIC_APPROVED_RELEASE==='1')return roots;
+ // Legacy output is retained only as a backup migration source and test fixture.
+ if(legacy)return roots;
  return [...roots,...pages.map(page=>({params:{route:['workspace',page.slug].filter(Boolean).join('/')},props:{page,workspace:true,prefix:'/workspace'}}))];
 }
 const {page,workspace,prefix}=Astro.props;
@@ -36,10 +35,7 @@ const evidence=toolEvidence.tools[page.slug as keyof typeof toolEvidence.tools];
 const nextTasks=seoTasks[page.slug as keyof typeof seoTasks];
 const catalogue=['crafting','cooking','shipping','fishing'].includes(page.slug)?CATALOGS[page.slug as CatalogKind]:undefined;
 const approvedPublic=!workspace&&import.meta.env.PUBLIC_APPROVED_RELEASE==='1'&&release.status==='production-approved'&&release.rightsApproved&&release.dataApproved&&release.fixturesApproved&&release.serpApproved&&page.releaseStatus==='approved'&&page.indexable;
-function validOrigin(value:unknown){if(typeof value!=='string'||!value)return undefined;try{const u=new URL(value);return u.protocol==='https:'&&u.pathname==='/'&&!u.search&&!u.hash&&!u.username&&!u.password?u.origin:undefined}catch{return undefined}}
-const publicOrigin=validOrigin(import.meta.env.PUBLIC_SITE_ORIGIN);
-const workspaceOrigin=validOrigin(import.meta.env.PUBLIC_WORKSPACE_ORIGIN);
-const workspaceUrl=workspace?undefined:import.meta.env.PUBLIC_APPROVED_RELEASE==='1'?(workspaceOrigin&&workspaceOrigin!==publicOrigin?new URL(page.path,workspaceOrigin).href:undefined):'/workspace'+page.path;
+const workspaceUrl=workspace?undefined:'/workspace'+page.path;
 const pageTitle=prefix?page.title+' · Local workspace':page.title;
 const pageDescription=prefix?page.description+' Local workspace: save progress on this device.':page.description;
 const revision=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||'';
