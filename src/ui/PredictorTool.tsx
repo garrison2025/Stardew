@@ -20,14 +20,12 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
   setResult([]);
   setError('');
   try {
-   const parser=await import('../lib/save-parser');
-   const [geodes,dates]=await Promise.allSettled([parser.readGeodeSave(file),parser.readCartSave(file)]);
-   if(geodes.status==='fulfilled')setInput(geodes.value);
-   else {setInput(empty);setError(String(geodes.reason))}
-   setSavedStart(dates.status==='fulfilled'?dates.value:undefined);
-   const loaded=[geodes.status==='fulfilled'?'geode fields':'',dates.status==='fulfilled'?'cart and event dates':''].filter(Boolean);
+   const {geodes,dates}=await (await import('../lib/save-parser')).readPredictionSave(file);
+   setInput(geodes??empty);
+   setSavedStart(dates??undefined);
+   const loaded=[geodes?'geode fields':'',dates?'cart and event dates':''].filter(Boolean);
    if(loaded.length)setImportStatus('Loaded '+loaded.join(' and ')+' for this session. Confirm an unmodded PC 1.6.15 save and review the switches.');
-   if(dates.status==='rejected'&&geodes.status==='fulfilled')setError('Cart and event dates could not be read: '+String(dates.reason));
+   if(!geodes||!dates)setError('Missing '+[!geodes?'geode fields':'',!dates?'cart and event dates':''].filter(Boolean).join(' and ')+'. Enter missing fields manually.');
   } catch (e) {
    setError((e as Error).message);
   } finally {
