@@ -51,6 +51,10 @@ jobs:
           if-no-files-found: error
       - run: npm run build
       - run: node scripts/audit-preview.mjs dist
+      - name: Rehearse free reference indexing without deploying
+        run: |
+          cp -a dist dist-free-index-rehearsal
+          node scripts/build-free-index.mjs dist-free-index-rehearsal
       - name: Build isolated workspace rehearsal (not deployed)
         run: node scripts/stage-workspace-isolation.mjs
       - run: npm run audit:assets -- dist
@@ -66,6 +70,8 @@ jobs:
           set -euo pipefail
           python3 scripts/audit-search-build.py --site-dir dist --origin https://stardew-67b.pages.dev --mode preview --output search-evidence/public-preview
           python3 scripts/audit-search-build.py --site-dir dist-workspace --origin https://stardew-local-workspace.pages.dev --mode preview --output search-evidence/workspace
+
+          python3 scripts/audit-search-build.py --site-dir dist-free-index-rehearsal --origin https://stardewvalleyfarmplanner.com --mode free-index --output search-evidence/free-index-rehearsal
 
           # Exercise real production output in a disposable checkout using test-only approvals.
           rehearsal=$(mktemp -d)

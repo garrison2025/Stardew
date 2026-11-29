@@ -1,4 +1,5 @@
 ---
+import RightsNotice from '../components/RightsNotice.astro';
 import '../styles/global.css';
 import '../styles/field-journal.css';
 import '../styles/studio-system.css';
@@ -12,5 +13,5 @@ const buildRevision=/^[0-9a-f]{40}$/i.test(revision)?revision:undefined;
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="journal-header"><div class="journal-nav"><a class="journal-brand" href="/"><span class="journal-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" shape-rendering="crispEdges"><path fill="#f4d28a" d="M3 16h18v2H3zm2 4h14v2H5z"/><path fill="#a9d19b" d="M11 8h2v8h-2zM5 4h4v2h2v5H7V9H5zm10 1h4v5h-2v2h-4V8h2z"/></svg></span><span class="studio-brand-name"><span>Field <i>&amp;</i> Farm</span><small>FARM DESIGN STUDIO</small></span></a><nav aria-label="Main tools"><a href="/">Farm Planner</a><a href="/tracker/">Save Tracker</a><a href="/crop-calculator/">Crop Calculator</a></nav></div></header>
-<main id="main" class="journal-content journal-support"><header class="journal-intro"><div class="journal-intro-copy"><h1>{title}</h1><p>{summary}</p></div></header><slot/><footer><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer></main>
+<main id="main" class="journal-content journal-support"><header class="journal-intro"><div class="journal-intro-copy"><h1>{title}</h1><p>{summary}</p></div></header><slot/><footer><RightsNotice/><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer></main>
 </body></html>

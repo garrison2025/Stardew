@@ -69,16 +69,16 @@ def geo_contract(pages, guides, evidence, references, release):
 
 # Keep the pinned upstream scanner unchanged. Explain only findings that are
 # independently verified against our intentional indexation or static-file policy.
-def review_production_warnings(report, root, origin, paths):
+def review_production_warnings(report, root, origin, paths, held_paths=()):
     from urllib.parse import urljoin, urlsplit, unquote
     from xml.etree import ElementTree as ET
-    support = {"/404.html", "/about/", "/contact/", "/privacy/", "/terms/", "/art/credits.html"} | {"/workspace" + route for route in paths}
+    support = {"/404.html", "/about/", "/contact/", "/privacy/", "/terms/", "/licenses/", "/art/credits.html"} | set(held_paths) | {"/workspace" + route for route in [*paths, *held_paths]}
     root = root.resolve()
     pages = {p["route"]: p for p in report["pages"]}
     locs = {element.text for element in ET.parse(root / "sitemap.xml").iter()
             if element.tag.rsplit("}", 1)[-1] == "loc"}
     if locs != {origin + path for path in paths}:
-        raise ValueError("Production sitemap must contain exactly the approved 16 tool URLs")
+        raise ValueError("Sitemap must contain exactly the selected indexable tool URLs")
     for route in support:
         page = pages.get(route)
         if not page or not any("noindex" in value.lower().split(",") for value in
@@ -117,7 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, required=True)
     parser.add_argument("--origin", required=True)
-    parser.add_argument("--mode", choices=["preview", "production"], required=True)
+    parser.add_argument("--mode", choices=["preview", "production", "free-index"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not args.site_dir.is_dir():
@@ -125,6 +125,14 @@ def main():
     args.origin = args.origin.rstrip("/")
     pages = read_config("pages.json")
     paths = [page["path"] for page in pages]
+    held_paths = []
+    if args.mode == "free-index":
+        publication = read_config("free-publication.json")
+        held_paths = publication["excludedPaths"]
+        indexed = publication["indexPaths"]
+        if len(paths) != 16 or len(indexed) != 14 or len(set(indexed)) != 14 or set(held_paths) != {"/", "/farm-comparison/"} or set(paths) != set(indexed) | set(held_paths) or set(indexed) & set(held_paths):
+            raise ValueError("Invalid free-index scope")
+        paths = [path for path in paths if path in indexed]
     if args.mode == "preview":
         policy = {
             "mode": "preview",
@@ -143,9 +151,9 @@ def main():
     if args.mode == "preview":
         return bool(errors)
 
-    dispositions = review_production_warnings(seo, args.site_dir, args.origin, paths)
+    dispositions = review_production_warnings(seo, args.site_dir, args.origin, paths, held_paths)
     write_report(args.output, "seo-disposition.json", dispositions)
-    print(f"production: {len(dispositions['reviewed'])} verified warning dispositions; {len(dispositions['unresolved'])} unresolved warnings")
+    print(f"{args.mode}: {len(dispositions['reviewed'])} verified warning dispositions; {len(dispositions['unresolved'])} unresolved warnings")
     for finding in dispositions["unresolved"]:
         print(finding)
 
@@ -153,10 +161,14 @@ def main():
         pages, read_config("tool-guides.json"), read_config("tool-evidence.json"),
         read_config("reference-manifest.json"), read_config("release.json"),
     )
+    # The GEO scanner requires production canonicals. Held routes retain noindex
+    # and are fully checked in the separate 16-route production rehearsal.
+    if args.mode == "free-index":
+        contract["routes"] = [route for route in contract["routes"] if route["route"] in paths]
     write_report(args.output, "geo-contract.json", contract)
     geo = audit_geo(args.site_dir, contract, args.origin)
     write_report(args.output, "geo.json", geo)
-    print(f"production: GEO {geo['status']} across {len(contract['routes'])} core routes")
+    print(f"{args.mode}: GEO {geo['status']} across {len(contract['routes'])} core routes")
     for check in geo["checks"]:
         if check["status"] != "PASS":
             print(check)

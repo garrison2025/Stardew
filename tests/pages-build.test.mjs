@@ -9,3 +9,5 @@ test('only approved retained Pages main build uses production output',()=>{
  assert.equal(mode(preview,{...main,PUBLIC_APPROVED_RELEASE:'1'}),'preview');
  for(const url of ['https://stardew-local-workspace.pages.dev','https://abc.stardew-local-workspace.pages.dev','https://stardew-67b.pages.dev.attacker.example','http://stardew-67b.pages.dev','https://user@stardew-67b.pages.dev','',undefined])assert.equal(mode(production,{...main,CF_PAGES_URL:url}),'preview');
 });
+
+test('free indexing only on retained production branch',()=>{const publication={enabled:true};assert.equal(pagesBuildMode(preview,main,identity,publication),'free-index');assert.equal(pagesBuildMode(preview,{...main,CF_PAGES_URL:'https://stardew-local-workspace.pages.dev'},identity,publication),'preview');assert.equal(pagesBuildMode(preview,{...main,CF_PAGES_BRANCH:'feature'},identity,publication),'preview');assert.equal(pagesBuildMode(preview,main,identity,{enabled:false}),'preview')});
