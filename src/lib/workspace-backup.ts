@@ -28,3 +28,7 @@ export function decodeBackup(raw:unknown){const v=object(raw);if(v.schema!==1||t
  else if(checklists.has(k))out[k]=legacy(r);else throw Error('Unknown backup record')}catch(e){throw Error(k+': '+String(e))}}
  if(out['scene-book-v1'])out['scene-plan-v2']=latestPlan(decodeBook(out['scene-book-v1']));return {schema:1 as const,createdAt:v.createdAt,records:out,...(referencePack?{referencePack}:{})}
 }
+
+export const MAX_BACKUP_BYTES=32*1024*1024;
+// Validate the actual serialized file using exactly the same decoder as restore.
+export function validateBackupText(text:string){if(new TextEncoder().encode(text).byteLength>MAX_BACKUP_BYTES)throw Error('Backup exceeds 32 MiB');return decodeBackup(JSON.parse(text))}
