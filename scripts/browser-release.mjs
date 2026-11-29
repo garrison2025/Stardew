@@ -31,7 +31,7 @@ const privateSite=await serve('dist-workspace');
 
 
 async function verifyWorkspaceMigration(browser){
-  const destination=await serve('dist-workspace');
+  const destination={origin:publicSite.origin+'/workspace'};
   const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
   try{
     const source=await context.newPage();
@@ -66,6 +66,11 @@ async function verifyWorkspaceMigration(browser){
     assert.deepEqual(savedCollection.done,['Fried Egg']);
 
     const target=await context.newPage();
+    await target.goto(publicSite.origin+'/tracker/');
+    assert.equal(await target.getByLabel('Choose main save file',{exact:true}).count(),0);
+    await target.getByRole('link',{name:'Open local workspace',exact:false}).first().click();
+    await target.waitForURL(destination.origin+'/tracker/');
+    await target.getByLabel('Choose main save file',{exact:true}).waitFor();
     await target.goto(destination.origin+'/cooking/');
     await target.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
     assert.equal(await target.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'missing');
@@ -94,6 +99,14 @@ async function verifyWorkspaceMigration(browser){
     assert.ok(restoredBook.revision>sourceBook.revision);
     assert.deepEqual({...restoredBook,revision:sourceBook.revision},sourceBook);
     assert.deepEqual(after.records['collection-v1:cooking'],savedCollection);
+    await target.goto(destination.origin+'/tracker/');
+    await target.locator('.rule-card').getByRole('link',{name:'Cooking',exact:true}).click();
+    await target.waitForURL(destination.origin+'/cooking/');
+    await target.getByText('Collection restored',{exact:true}).waitFor();
+    assert.equal(await target.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');
+    await target.getByRole('link',{name:'Back to public tool',exact:false}).click();
+    await target.waitForURL(publicSite.origin+'/cooking/');
+    assert.equal(await target.getByRole('button',{name:'Save collection',exact:true}).count(),0);
 
     const defaultFarm=await context.newPage();
     await defaultFarm.goto(destination.origin+'/cooking/');
@@ -102,10 +115,9 @@ async function verifyWorkspaceMigration(browser){
     await source.goto(privateSite.origin+'/cooking/');
     await source.getByText('Collection restored',{exact:true}).waitFor();
     assert.equal(await source.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');
-    console.log('Workspace migration: actual backup export and restore across two isolated origins; exact layout and cooking progress, target farm isolation and original data verified.');
+    console.log('Workspace migration: backup export from legacy origin and restore on the retained site /workspace; exact layout and cooking progress, target farm isolation and original data verified.');
   }finally{
     await context.close();
-    destination.server.close();
   }
 }
 

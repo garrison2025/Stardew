@@ -39,7 +39,7 @@ export default function SaveNextActions({progress, season}: {progress: SaveProgr
     {seasonalFish.length > 0 && <details open>
       <summary>{seasonalFish.length} fish to check for {season} · common routes</summary>
       <ul>{seasonalFish.map(item => <li key={item.name}><strong>{item.name}</strong>{item.hint ? ' · ' + item.hint : ''}</li>)}</ul>
-      <a href="/fishing/">Open fish collection and filters</a>
+      <a href="../fishing/">Open fish collection and filters</a>
     </details>}
     {bundles.length > 0 && <details open>
       <summary>Community Center · {openBundles.length} bundles to check</summary>
@@ -55,12 +55,12 @@ export default function SaveNextActions({progress, season}: {progress: SaveProgr
           })}</ul>
         </details>;
       })}
-      <a href="/bundles/">Open bundle tracker</a>
+      <a href="../bundles/">Open bundle tracker</a>
     </details>}
     {learned.length > 0 && <details>
       <summary>{learned.length} known crafting recipes without a positive crafted count</summary>
       <ul>{learned.map(name => <li key={name}>{name}</li>)}</ul>
-      <a href="/crafting/">Open recipe and material planner</a>
+      <a href="../crafting/">Open recipe and material planner</a>
     </details>}
     {collectionFollowUps.map(({kind, label, entries}) => {
       const observed = progress.collections?.[kind];
@@ -73,7 +73,7 @@ export default function SaveNextActions({progress, season}: {progress: SaveProgr
         {!!observed.outsideTarget?.length && <p>Fish recorded in shipping history and excluded from the 1.6 Full Shipment checklist: {observed.outsideTarget.join(', ')}.</p>}
         {observed.unmapped > 0 && <p>{observed.unmapped} distinct saved item IDs could not be matched.</p>}
         {candidates.length > 0 && <ul>{candidates.map(entry => <li key={entry.name}>{entry.name}</li>)}</ul>}
-        <a href={'/' + kind + '/'}>Open {label.toLowerCase()} tracker</a>
+        <a href={'../' + kind + '/'}>Open {label.toLowerCase()} tracker</a>
       </details>;
     })}
     <div className="rules-grid">
@@ -81,11 +81,11 @@ export default function SaveNextActions({progress, season}: {progress: SaveProgr
         const observed = kind === 'crafting' ? progress.crafting : progress.collections?.[kind];
         const count = kind === 'museum' ? MUSEUM_ITEMS.length : CATALOGS[kind].length;
         return <article className="rule-card" key={kind}>
-          <strong><a href={'/' + kind + '/'}>{label}</a></strong>
+          <strong><a href={'../' + kind + '/'}>{label}</a></strong>
           <small>{observed ? observed.done.length + ' recognized out of ' + count + ' reference entries' : 'No readable records in this file'}</small>
         </article>;
       })}
     </div>
-    <p><a href="/golden-walnuts/">Check walnut tasks manually</a> · <a href="/perfection/">Review perfection estimate</a></p>
+    <p><a href="../golden-walnuts/">Check walnut tasks manually</a> · <a href="../perfection/">Review perfection estimate</a></p>
   </section>;
 }

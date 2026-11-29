@@ -6,3 +6,9 @@ const headers=fs.readFileSync(dir+'/_headers','utf8');assert.ok(headers.includes
 for(const file of ['art/kenney-outdoor.png','art/kenney-indoor.png','art/credits.html','art/manifest.json'])assert.ok(fs.existsSync(path.join(dir,file)),'Missing bundled artwork '+file);
 
 const taskLinks=JSON.parse(fs.readFileSync('src/config/seo-task-links.json','utf8'));assert.equal(Object.keys(taskLinks).length,16);let contextual=0;for(const p of pages){const tasks=taskLinks[p.slug],html=fs.readFileSync(path.join(dir,p.slug,'index.html'),'utf8');assert.equal(tasks.length,2,p.path+' contextual tasks');assert.ok(html.includes('What to do next'));assert.ok(html.includes('property="og:site_name"')&&html.includes('name="twitter:description"'));for(const [heading,body,href] of tasks){assert.ok(heading.length>=12&&body.length>=45);assert.ok(paths.has(href)&&href!==p.path);assert.ok(html.includes('href="'+href+'"'));contextual++;}}console.log(contextual+' contextual task links and 16 social metadata sets checked.');
+
+if(dir==='dist'){
+ for(const p of pages){const html=fs.readFileSync(path.join(dir,'workspace',p.slug,'index.html'),'utf8');assert.ok(html.includes('journal-workspace')&&html.includes('noindex,nofollow'),p.path+' local mode');const root=fs.readFileSync(path.join(dir,p.slug,'index.html'),'utf8');assert.ok(root.includes('href="/workspace'+p.path+'"'),p.path+' workspace entry');assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics/);if(p.slug==='tracker'){assert.ok(html.includes('Choose main save file'));assert.ok(!root.includes('Choose main save file'))}}
+ assert.match(headers,/script-src 'self' 'unsafe-inline'/);assert.match(headers,/connect-src 'self'/);
+ console.log('Single deployment: all 16 same-origin workspace views, file-input separation and advertising block checked.');
+}

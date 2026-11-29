@@ -72,7 +72,7 @@ def geo_contract(pages, guides, evidence, references, release):
 def review_production_warnings(report, root, origin, paths):
     from urllib.parse import urljoin, urlsplit, unquote
     from xml.etree import ElementTree as ET
-    support = {"/404.html", "/about/", "/contact/", "/privacy/", "/terms/", "/art/credits.html"}
+    support = {"/404.html", "/about/", "/contact/", "/privacy/", "/terms/", "/art/credits.html"} | {"/workspace" + route for route in paths}
     root = root.resolve()
     pages = {p["route"]: p for p in report["pages"]}
     locs = {element.text for element in ET.parse(root / "sitemap.xml").iter()
