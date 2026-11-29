@@ -252,14 +252,16 @@ const bundleFixture='<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>s
 await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'bundle-fixture',mimeType:'text/xml',buffer:Buffer.from(bundleFixture)});
 await page.getByText('Pantry · Test Basket · 1 remaining',{exact:true}).waitFor();
 await visit('/predictor/',priv.origin);
-const rngFixture='<SaveGame><gameVersion>1.6.15</gameVersion><uniqueIDForThisGame>123456789</uniqueIDForThisGame><useLegacyRandom>false</useLegacyRandom><specialOrders/><player><UniqueMultiplayerID>987654321</UniqueMultiplayerID><deepestMineLevel>120</deepestMineLevel><stats><Values><item><key><string>geodesCracked</string></key><value><unsignedInt>8</unsignedInt></value></item></Values></stats></player></SaveGame>';
+const rngFixture='<SaveGame><gameVersion>1.6.15</gameVersion><uniqueIDForThisGame>123456789</uniqueIDForThisGame><useLegacyRandom>false</useLegacyRandom><year>2</year><dayOfMonth>12</dayOfMonth><currentSeason>fall</currentSeason><specialOrders/><player><UniqueMultiplayerID>987654321</UniqueMultiplayerID><deepestMineLevel>120</deepestMineLevel><stats><Values><item><key><string>geodesCracked</string></key><value><unsignedInt>8</unsignedInt></value></item></Values></stats></player></SaveGame>';
 await page.getByLabel('Prefill from main save (local)',{exact:true}).setInputFiles({name:'geode-fixture',mimeType:'text/xml',buffer:Buffer.from(rngFixture)});
-await page.getByText(/Main-player fields loaded for this session/).waitFor();
+await page.getByText(/Loaded geode fields and cart and event dates for this session/).waitFor();
+assert.equal(await page.getByLabel('Calendar start day',{exact:true}).inputValue(),'12');
+assert.equal(await page.getByLabel('Cart starting day',{exact:true}).inputValue(),'12');
 assert.equal(await page.getByLabel('Geodes previously opened').inputValue(),'8');
 await page.getByRole('button',{name:'Calculate next 20 openings'}).click();
 assert.equal(await page.getByRole('table',{name:'Alternate outcomes for opening the selected container at each index'}).locator('tbody tr').count(),20);
 
-await page.getByLabel('Cart game ID',{exact:true}).fill('123456789');
+assert.equal(await page.getByLabel('Cart game ID',{exact:true}).inputValue(),'123456789');
 await page.getByRole('button',{name:'Forecast selected cart offers'}).click();
 await page.getByRole('region',{name:'Traveling Cart forecast'}).getByRole('table').waitFor();
 await visit('/cooking/',priv.origin);
