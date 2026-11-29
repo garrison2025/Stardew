@@ -114,6 +114,11 @@ jobs:
         env:
           EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
         run: node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
+      - name: Public tool calculation and interaction checks on deployed HTTPS
+        if: always() && !cancelled()
+        env:
+          EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
+        run: node scripts/browser-live-tools.mjs "$EXPECTED_REVISION"
       - name: Isolated workspace backup and restore on deployed HTTPS
         if: always() && !cancelled()
         env:
