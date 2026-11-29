@@ -8,6 +8,16 @@ jobs:
   public-save:
     runs-on: ubuntu-24.04
     timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fixture: multiplayer-walnut
+            member: asdf_410770036
+            attachment: asdf_410770036-zip.31477
+          - fixture: forest-farm
+            member: ShroomBoom_429904259
+            attachment: shroomboom_429904259-zip.36323
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -16,14 +26,17 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Inspect public multiplayer fixture without retaining the archive
         shell: bash
+        env:
+          SAVE_MEMBER: ${{ matrix.member }}
+          ATTACHMENT: ${{ matrix.attachment }}
         run: |
           set -euo pipefail
           archive="$(mktemp)"
           save="$(mktemp)"
           trap 'rm -f "$archive" "$save"' EXIT
-          curl -fLsS --retry 1 --max-time 30 'https://forums.stardewvalley.net/attachments/asdf_410770036-zip.31477/' -o "$archive"
-          member="$(unzip -Z1 "$archive" | sed -n '/\/asdf_410770036$/p' | head -n 1)"
-          if [ -z "$member" ]; then member=asdf_410770036; fi
+          curl -fLsS --retry 1 --max-time 30 "https://forums.stardewvalley.net/attachments/$ATTACHMENT/" -o "$archive"
+          member="$(unzip -Z1 "$archive" | awk -F/ -v base="$SAVE_MEMBER" '$NF==base && !found {print; found=1}')"
+          if [ -z "$member" ]; then member="$SAVE_MEMBER"; fi
           unzip -p "$archive" "$member" > "$save"
           node --experimental-strip-types --input-type=module - "$save" <<'JS'
           import {readFileSync} from 'node:fs';
@@ -36,5 +49,5 @@ jobs:
           const scalar=(tag)=>xml.match(new RegExp('<'+tag+'>([0-9]+)</'+tag+'>'))?.[1]??null;
           const rawFound=scalar('goldenWalnutsFound');
           if(rawFound!==null)assert.equal(p.walnutsFound,Number(rawFound));
-          console.log(JSON.stringify({version:result.version,year:result.year,day:result.day,farmhands:result.farmhands?.length??0,rawFound,found:p.walnutsFound,wallet:p.walnutsBalance,recognizedTasks:Object.keys(p.walnutTasks?.found??{}).length,recognizedLocalContainers:p.storage?.containers??null,sharedInventories:p.storage?.sharedInventories??null,readyMachineOutputs:p.storage?.readyMachineOutputs??null,rawJunimoGlobalKey:xml.includes('<string>JunimoChests</string>')}));
+          console.log(JSON.stringify({version:result.version,year:result.year,day:result.day,farmhands:result.farmhands?.length??0,rawFound,found:p.walnutsFound,wallet:p.walnutsBalance,recognizedTasks:Object.keys(p.walnutTasks?.found??{}).length,recognizedLocalContainers:p.storage?.containers??null,sharedInventories:p.storage?.sharedInventories??null,readyMachineOutputs:p.storage?.readyMachineOutputs??null,rawJunimoGlobalKey:xml.includes('<string>JunimoChests</string>'),rawReadyFlags:(xml.match(/<readyForHarvest>true<\/readyForHarvest>/g)??[]).length}));
           JS
