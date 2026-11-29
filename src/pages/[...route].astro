@@ -1,6 +1,8 @@
 ---
 import pages from '../config/pages.json';
 import release from '../config/release.json';
+import RightsNotice from '../components/RightsNotice.astro';
+import publication from '../config/free-publication.json';
 import identity from '../config/site-identity.json';
 import toolGuides from '../config/tool-guides.json';
 import toolEvidence from '../config/tool-evidence.json';
@@ -36,6 +38,7 @@ const guide=toolGuides[page.slug as keyof typeof toolGuides];
 const evidence=toolEvidence.tools[page.slug as keyof typeof toolEvidence.tools];
 const nextTasks=seoTasks[page.slug as keyof typeof seoTasks];
 const catalogue=['crafting','cooking','shipping','fishing'].includes(page.slug)?CATALOGS[page.slug as CatalogKind]:undefined;
+const freePublic=!workspace&&import.meta.env.PUBLIC_FREE_REFERENCE_RELEASE==='1'&&publication.enabled&&publication.indexPaths.includes(page.path);
 const approvedPublic=!workspace&&import.meta.env.PUBLIC_APPROVED_RELEASE==='1'&&release.status==='production-approved'&&release.rightsApproved&&release.dataApproved&&release.fixturesApproved&&release.serpApproved&&page.releaseStatus==='approved'&&page.indexable;
 const workspaceUrl=workspace?undefined:'/workspace'+page.path;
 const pageTitle=prefix?page.title+' · Local workspace':page.title;
@@ -94,7 +97,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   <div class="journal-emblem" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={selectedIcon}/></svg></div>
  </header>
  <div class="journal-tool-meta">
-  <span><i aria-hidden="true"></i>{workspace?'Local workspace':approvedPublic?'Public toolkit':'Development preview'}</span>
+  <span><i aria-hidden="true"></i>{workspace?'Local workspace':approvedPublic?'Public toolkit':freePublic?'Free reference toolkit':'Development preview'}</span>
   {!workspace&&workspaceUrl&&<a href={workspaceUrl}>{page.slug?'Open local workspace':'Use my farm screenshot'} <span aria-hidden="true">↗</span></a>}{prefix&&<a href={page.path}>Back to public tool <span aria-hidden="true">↗</span></a>}
  </div>
  </div>
@@ -121,10 +124,10 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   <p>{guide.example}</p>
   <p>{evidence.limitations}</p>
   <p>Game references: {evidence.sources.map(({label,url},index)=><>{index>0&&' · '}<a href={url}>{label}</a></>)}. Tool reference: Stardew Valley {toolEvidence.referenceVersion}.</p>
-</div><div class="tool-faq"><h3>Frequently asked questions</h3>{guide.faq.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div><details class="version-details"><summary>Game version &amp; preview limitations</summary><p>1.6: {release.adapters['1.6']}. 1.7: {release.adapters['1.7']}. {approvedPublic?'See the tool-specific supported version and limitations.':'Approved data and independent test fixtures are required before production release.'}</p></details></section>
+</div><div class="tool-faq"><h3>Frequently asked questions</h3>{guide.faq.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div><details class="version-details"><summary>Game version &amp; preview limitations</summary><p>1.6: {release.adapters['1.6']}. 1.7: {release.adapters['1.7']}. {(approvedPublic||freePublic)?'See the tool-specific supported reference scope and limitations.':'Approved data and independent test fixtures are required before production release.'}</p></details></section>
 <section class="guide studio-next-guide" aria-labelledby="next-task-heading"><div class="guide-header"><h2 id="next-task-heading">What to do next</h2></div><div class="guide-steps">{nextTasks.map(([heading,body,href])=><div><h3><a href={toolPath(href)}>{heading}</a></h3><p>{body}</p></div>)}</div></section>
 <section class="related"><h2>Related tools</h2><div class="related-grid">{(related.length?related:pages.filter(p=>p.group===page.group&&p.slug!==page.slug)).map(p=><a href={toolPath(p.path)}><span class="related-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg></span><div><strong>{short(p)}</strong><small>{p.description}</small></div><span aria-hidden="true">↗</span></a>)}</div></section>
-<footer><div>Field &amp; Farm · Independent fan-tool development project.</div><p>Stardew Valley belongs to ConcernedApe. This independent fan-tool is not affiliated with or endorsed by ConcernedApe. No original game artwork or third-party advertising scripts. <a href="/art/credits.html">Artwork credits</a> · <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
+<footer><div>Field &amp; Farm · Independent fan-tool project.</div><RightsNotice/><p>No original game artwork or third-party advertising scripts. <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
 </div></div></main></div>
 <dialog id="tool-finder" class="tool-finder" aria-labelledby="tool-finder-heading">
   <div class="tool-finder-header">

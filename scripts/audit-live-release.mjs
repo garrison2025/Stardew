@@ -5,7 +5,7 @@ import {assertProductionPage,canonicalFor} from './production-seo.mjs';
 import {inspectDomain} from './audit-domain.mjs';
 const revisionOf=html=>html.match(/<meta\s+name="build-revision"\s+content="([0-9a-f]{40})"/i)?.[1];
 const forbidden=/googlesyndication|adsterra|google-analytics/i;
-export async function auditRelease(identity,pages,expected,fetcher=fetch){
+export async function auditRelease(identity,pages,expected,fetcher=fetch,publication=null){
  const origin=identity.canonicalOrigin;
  assert.equal(new URL(origin).origin,origin);assert.equal(pages.length,16);
  let revision=expected;
@@ -18,15 +18,17 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch){
   else {assert.match(h,/<meta name="robots" content="noindex,nofollow"/i);}
   return h;
  }
- for(const p of pages){const html=await page(p.path,true);assertProductionPage(html,p,origin);const local=await page('/workspace'+p.path,false);assert.ok(local.includes('journal-workspace'));if(p.slug==='tracker')assert.ok(local.includes('Choose main save file'))}
- for(const path of ['/about/','/contact/','/privacy/','/terms/'])await page(path,false);
+ const indexed=publication?pages.filter(p=>publication.indexPaths.includes(p.path)):pages;
+ for(const p of pages){const indexable=indexed.includes(p);const html=await page(p.path,indexable);if(indexable)assertProductionPage(html,p,origin);const local=await page('/workspace'+p.path,false);assert.ok(local.includes('journal-workspace'));if(p.slug==='tracker')assert.ok(local.includes('Choose main save file'))}
+ for(const path of ['/about/','/contact/','/privacy/','/terms/','/licenses/'])await page(path,false);
  const robots=await fetcher(origin+'/robots.txt');assert.equal(robots.status,200);const body=await robots.text();assert.doesNotMatch(body,/Disallow:\s*\/\s*$/m);assert.ok(body.includes('Sitemap: '+origin+'/sitemap.xml'));
- const sitemap=await fetcher(origin+'/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),pages.map(p=>canonicalFor(p,origin)));
+ const sitemap=await fetcher(origin+'/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),indexed.map(p=>canonicalFor(p,origin)));
  const domain=await inspectDomain(identity,revision,{fetcher});assert.equal(domain.websiteReady,true,'Contact/domain readiness failed');
- return {origin,revision,publicPages:16,workspacePages:16,supportPages:4,sitemapUrls:16,indexDirectivesVerified:true,adsDisabled:true,domain};
+ return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,adsDisabled:true,domain};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const json=p=>JSON.parse(readFileSync(p,'utf8')),id=json('src/config/site-identity.json'),pages=json('src/config/pages.json');
  const sha=process.argv[2];if(sha)assert.match(sha,/^[0-9a-f]{40}$/i);
- console.log(JSON.stringify(await auditRelease(id,pages,sha),null,2));
+ const release=json('src/config/release.json'),publication=json('src/config/free-publication.json');
+ console.log(JSON.stringify(await auditRelease(id,pages,sha,fetch,release.status==='development-preview'&&publication.enabled?publication:null),null,2));
 }

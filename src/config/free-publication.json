@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "mode": "free-reference-indexing",
+  "decision": "Owner approved phased free publication and separate commercial review on 2026-11-29. Operational search discovery only; not legal clearance.",
+  "indexPaths": [
+    "/bundles/",
+    "/museum/",
+    "/predictor/",
+    "/tracker/",
+    "/crop-calculator/",
+    "/fair-calculator/",
+    "/fishing/",
+    "/perfection/",
+    "/crafting/",
+    "/shipping/",
+    "/cooking/",
+    "/golden-walnuts/",
+    "/grandpa-calculator/",
+    "/skills/"
+  ],
+  "excludedPaths": [
+    "/",
+    "/farm-comparison/"
+  ],
+  "commercialApproval": false,
+  "adsEnabled": false,
+  "distributionNote": "All existing preview tools and bundles remain publicly accessible; exclusion from indexing does not remove data or establish distribution rights. Terrain pack commercial use remains unconfirmed.",
+  "scopeReview": [
+    {
+      "path": "/",
+      "basis": "Pinned derived terrain, original schematic art; hold search promotion pending terrain review",
+      "searchDisposition": "hold",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/bundles/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/museum/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/predictor/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/tracker/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/crop-calculator/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/fair-calculator/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/fishing/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/perfection/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/crafting/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/shipping/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/cooking/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/golden-walnuts/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/farm-comparison/",
+      "basis": "Pinned derived terrain, original schematic art; hold search promotion pending terrain review",
+      "searchDisposition": "hold",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/grandpa-calculator/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    },
+    {
+      "path": "/skills/",
+      "basis": "Independent implementation of reference mechanics, documented sources and retained upstream notices; no official game imagery",
+      "searchDisposition": "free-reference",
+      "commercialStatus": "unconfirmed",
+      "rightsClearance": false
+    }
+  ]
+}

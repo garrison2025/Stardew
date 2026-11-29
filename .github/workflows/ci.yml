@@ -51,6 +51,10 @@ jobs:
           if-no-files-found: error
       - run: npm run build
       - run: node scripts/audit-preview.mjs dist
+      - name: Rehearse free reference indexing without deploying
+        run: |
+          cp -a dist dist-free-index-rehearsal
+          node scripts/build-free-index.mjs dist-free-index-rehearsal
       - name: Build isolated workspace rehearsal (not deployed)
         run: node scripts/stage-workspace-isolation.mjs
       - run: npm run audit:assets -- dist

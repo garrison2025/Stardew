@@ -24,7 +24,7 @@ jobs:
           mkdir -p health-evidence
           node scripts/audit-domain.mjs > health-evidence/domain.json
           cat health-evidence/domain.json
-          if [ "$(node -p \"require('./src/config/release.json').status\")" = production-approved ]; then
+          if [ "$(node -p \"require('./src/config/release.json').status\")" = production-approved ] || [ "$(node -p "require('./src/config/free-publication.json').enabled")" = true ]; then
             node scripts/audit-live-release.mjs 2>&1 | tee health-evidence/live.txt
           else
             node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com 2>&1 | tee health-evidence/live.txt
