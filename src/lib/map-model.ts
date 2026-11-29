@@ -125,6 +125,32 @@ export function attachInterior(plan:Plan,buildingId:string,input:Interior):Plan{
 export type Plan={schema:2;map:FarmMap;season:Season;objects:Placed[]};
 export type Point={x:number;y:number};
 export function dimensions(o:Pick<Placed,'itemId'|'rotation'>){const i=itemById.get(o.itemId);if(!i)throw Error('Unknown item');return o.rotation?{w:i.h,h:i.w}:{w:i.w,h:i.h}}
+
+// Full-height original artwork, independent from collision and persisted footprint.
+// These are authored visual roof heights, not extracted official sprite dimensions.
+// Anchor the image's bottom edge to the same ground footprint for starter and new buildings.
+const ROOF_OVERHANG:Record<string,number>={
+ 'game-farmhouse':2,'game-greenhouse':1,'game-barn':2,'game-coop':2,'game-shed':2,'game-silo':3,
+ 'game-mill':3,'game-slime-hutch':2,'game-stable':2,'game-cabin':2,
+ 'game-earth-obelisk':3,'game-water-obelisk':3,'game-desert-obelisk':3,'game-island-obelisk':3,
+ 'game-gold-clock':2,'game-junimo-hut':1,
+ cottage:1,barn:1,coop:1,shed:1,greenhouse:1
+};
+export function visualDimensions(o:Pick<Placed,'itemId'|'rotation'>){
+ const base=dimensions(o),overhang=ROOF_OVERHANG[o.itemId]??0;
+ return {w:base.w,h:base.h+overhang,overhang};
+}
+const PRACTICE_BUILDING_BRUSH:Record<string,string>={cottage:'game-farmhouse',barn:'game-barn',coop:'game-coop',shed:'game-shed',greenhouse:'game-greenhouse',pond:'game-fish-pond'};
+const PRACTICE_OBJECTS=new Set(['seedling','berry','sunflower','pumpkin','sprinkler','wide-sprinkler',...Object.keys(PRACTICE_BUILDING_BRUSH)]);
+export function practiceBuilding(id:string){return Object.hasOwn(PRACTICE_BUILDING_BRUSH,id)}
+export function catalogItemAvailable(id:string,practiceTerrain:boolean,showPractice:boolean){
+ return showPractice||(!practiceBuilding(id)&&(practiceTerrain||!PRACTICE_OBJECTS.has(id)));
+}
+export function preferredBrush(id:string,practiceTerrain:boolean,showPractice:boolean){
+ if(catalogItemAvailable(id,practiceTerrain,showPractice))return id;
+ return PRACTICE_BUILDING_BRUSH[id]??({sprinkler:'basic-sprinkler','wide-sprinkler':'iridium-sprinkler'} as Record<string,string>)[id]??'crop-parsnip';
+}
+
 export function footprint(o:Placed):Point[]{const d=dimensions(o),out:Point[]=[];for(let y=o.y;y<o.y+d.h;y++)for(let x=o.x;x<o.x+d.w;x++)out.push({x,y});return out}
 export const posKey=(x:number,y:number)=>x+','+y;
 export function occupancy(objects:Placed[]){const out=new Map<string,Placed>();for(const o of objects)for(const p of footprint(o))out.set(posKey(p.x,p.y),o);return out}

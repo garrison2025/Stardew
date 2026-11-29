@@ -1,5 +1,5 @@
 // Original, independently authored procedural pixel art. No extracted game assets.
-import {dimensions,itemById,type Placed,type Season,type FarmMap,terrainAt} from './map-model.ts';
+import {visualDimensions,itemById,type Placed,type Season,type FarmMap,terrainAt} from './map-model.ts';
 export const TILE=16;
 export type Light='day'|'dusk'|'night';
 type Ctx=CanvasRenderingContext2D;
@@ -306,7 +306,7 @@ function magicalStructure(c:Ctx,id:string,w:number,h:number,color:string,season:
 const cache=new Map<string,HTMLCanvasElement>();
 export function sprite(o:Placed,season:Season):HTMLCanvasElement|null{
  if(typeof document==='undefined')return null;const i=itemById.get(o.itemId);if(!i)return null;const k=[o.itemId,o.rotation,season].join('|');const old=cache.get(k);if(old)return old;
- const d=dimensions(o),w=d.w*TILE,h=d.h*TILE,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');if(!c)return null;c.imageSmoothingEnabled=false;
+ const d=visualDimensions(o),w=d.w*TILE,h=d.h*TILE,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');if(!c)return null;c.imageSmoothingEnabled=false;
  if(starterStructure(c,o.itemId,w,h,season)){}
  else if(i.art==='magical')magicalStructure(c,o.itemId,w,h,i.color,season);
  else if(i.art==='house'||i.art==='glass')house(c,w,h,o.itemId,i.color,i.art==='glass',season);
