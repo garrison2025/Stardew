@@ -28,6 +28,15 @@ jobs:
           name: reference-version-evidence
           path: reference-evidence/
           if-no-files-found: error
+      - name: Domain readiness evidence (not a release approval)
+        run: |
+          mkdir -p domain-evidence
+          node scripts/audit-domain.mjs > domain-evidence/domain.json
+          cat domain-evidence/domain.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: custom-domain-evidence
+          path: domain-evidence/
       - run: npm run check
       - name: Unit tests and core coverage evidence
         run: |

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {inspectDomain} from '../scripts/audit-domain.mjs';
+const identity={canonicalOrigin:'https://example.org',contactEmail:'contact@example.org'};
+const sha='a'.repeat(40), html='<meta name="build-revision" content="'+sha+'">';
+const dns={resolve4:async()=>['192.0.2.1'],resolve6:async()=>{throw Object.assign(Error(),{code:'ENODATA'})},resolveNs:async()=>['ns.example.org'],resolveMx:async()=>[{exchange:'mx.example.org',priority:10}]};
+test('domain evidence requires matching revision, workspace and contact',async()=>{const fetcher=async url=>new Response(html+(url.endsWith('/tracker/')?'Choose main save file':url.endsWith('/contact/')?'mailto:contact@example.org':''));const r=await inspectDomain(identity,sha,{dns,fetcher});assert.equal(r.websiteReady,true);assert.equal(r.dns.aaaa.ok,false);assert.match(r.mailDelivery,/not tested/);assert.equal((await inspectDomain(identity,'b'.repeat(40),{dns,fetcher})).websiteReady,false)});
+test('DNS and HTTPS failures remain explicit, not approval',async()=>{const r=await inspectDomain(identity,sha,{dns,fetcher:async()=>{throw Object.assign(Error(),{name:'NetworkError'})}});assert.equal(r.websiteReady,false);assert.equal(r.https.root.error,'NetworkError')});

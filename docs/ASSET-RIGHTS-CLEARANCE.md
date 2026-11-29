@@ -25,3 +25,6 @@ No approval is inferred from silence, attribution, noncommercial use or competit
 
 ## Owner revised acceptance standard
 See COMPETITOR-ACCEPTANCE-STANDARD.md. Commercial use may rely on a documented applicable license or another defensible legal basis, rather than necessarily obtaining a permission email. Competitor public practices do not confer permission. Separate development acceptance from commercial authorization; unresolved derived material must not be treated as cleared. No approval flags changed.
+
+## 2026-11-29 follow-up
+Owner confirmed intended domain stardewvalleyfarmplanner.com and contact@stardewvalleyfarmplanner.com. Checked the relevant ConcernedApe email correspondence: the sent inquiry is present, no reply granting permission was found. Do not infer clearance or publish the full correspondence. Commercial gate remains unchanged.

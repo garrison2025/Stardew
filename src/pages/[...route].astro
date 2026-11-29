@@ -1,6 +1,7 @@
 ---
 import pages from '../config/pages.json';
 import release from '../config/release.json';
+import identity from '../config/site-identity.json';
 import toolGuides from '../config/tool-guides.json';
 import toolEvidence from '../config/tool-evidence.json';
 import seoTasks from '../config/seo-task-links.json';
@@ -96,7 +97,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   {!workspace&&workspaceUrl&&<a href={workspaceUrl}>{page.slug?'Open local workspace':'Use my farm screenshot'} <span aria-hidden="true">↗</span></a>}{prefix&&<a href={page.path}>Back to public tool <span aria-hidden="true">↗</span></a>}
  </div>
  </div>
-{workspace&&page.slug==='tracker'&&<section class="workspace-entry" aria-label="Workspace migration"><div><h2>{prefix?'Move saved farm data from the old site':'Export before moving to the new workspace'}</h2><p>Browser storage does not transfer between websites. Export a backup for each farm profile from the old site, then select or create the corresponding profile here and restore its backup. Restoring replaces records only in the selected farm; keep your exported files.</p><small>No automatic transfer or upload. Do not delete the old site or its browser data until you verify your backups.</small></div><a href={prefix?'https://stardew-local-workspace.pages.dev/tracker/':'https://stardew-67b.pages.dev/workspace/tracker/'}>{prefix?'Open old workspace to export':'Open new workspace'}</a></section>}
+{workspace&&page.slug==='tracker'&&<section class="workspace-entry" aria-label="Workspace migration"><div><h2>{prefix?'Move saved farm data from the old site':'Export before moving to the new workspace'}</h2><p>Browser storage does not transfer between websites. Export a backup for each farm profile from the old site, then select or create the corresponding profile here and restore its backup. Restoring replaces records only in the selected farm; keep your exported files.</p><small>No automatic transfer or upload. Do not delete the old site or its browser data until you verify your backups. If moving from the Pages preview to the custom domain, export there as well.</small></div><a href={prefix?'https://stardew-local-workspace.pages.dev/tracker/':'https://stardew-67b.pages.dev/workspace/tracker/'}>{prefix?'Open old workspace to export':'Open new workspace'}</a>{prefix&&<a href={identity.pagesOrigin+'/workspace/tracker/'}>Open Pages workspace for backup</a>}</section>}
 {page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the local workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}</section>}
 {page.slug===''&&<FarmPlannerPage workspace={workspace} client:load/>}
 {page.slug===''&&!workspace&&<p class="map-first-description">{page.description}</p>}

@@ -12,3 +12,5 @@ if(dir==='dist'){
  assert.match(headers,/script-src 'self' 'unsafe-inline'/);assert.match(headers,/connect-src 'self'/);
  console.log('Single deployment: all 16 same-origin workspace views, file-input separation and advertising block checked.');
 }
+
+const identity=JSON.parse(fs.readFileSync('src/config/site-identity.json','utf8'));assert.ok(fs.readFileSync(path.join(dir,'contact','index.html'),'utf8').includes('mailto:'+identity.contactEmail));assert.equal(identity.thirdPartyScriptsAllowed,false);console.log('Configured contact and no-third-party-script policy verified.');
