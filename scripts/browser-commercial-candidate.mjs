@@ -16,7 +16,7 @@ try{
  const page=await context.newPage();
  page.on('pageerror',e=>errors.push({url:page.url(),error:String(e)}));
  page.on('requestfailed',r=>{if(r.resourceType()==='script')failed.push({url:r.url(),error:r.failure()?.errorText})});
- async function open(path){const response=await page.goto(origin+path,{waitUntil:'load',timeout:30000});assert.equal(response?.status(),200,path);await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'),null,{timeout:25000});assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/)}
+ async function open(path){const response=await page.goto(origin+path,{waitUntil:'load',timeout:30000});assert.equal(response?.status(),200,path);await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'),null,{timeout:25000});await page.waitForLoadState('networkidle',{timeout:20000});assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/)}
  for(const entry of pages){for(const prefix of ['', '/workspace']){const path=prefix+entry.path;await open(path);assert.equal(await page.locator('h1').textContent(),entry.h1);if(!prefix)assert.equal(await page.locator('input[type=file]').count(),0);verified.push(path)}}
  await open('/');await page.getByRole('heading',{name:'Farm designer',exact:true}).waitFor();await page.getByText(/Orchard valley · 64 × 42 tiles · Practice map/).waitFor();
  const landscape=page.getByLabel('Quick landscape',{exact:true});assert.equal(await landscape.locator('option[value^="local-starplan-"]').count(),0);
