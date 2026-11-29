@@ -601,3 +601,45 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  .journal-directory[open]>.journal-directory-grid,.quick-help[open]>div,.map-project-menu[open]>div,.tool-finder[open],.layout-gallery[open],
  .tool-finder[open]::backdrop,.layout-gallery[open]::backdrop {animation:none!important}
 }
+
+
+/* Original line-icon family and canvas presentation. No external icon font. */
+.workbench-icon {width:16px;height:16px;flex:none;vertical-align:middle}
+.immersive-studio .map-header button:has(.workbench-icon),
+.immersive-studio .map-toolbar button:has(.workbench-icon),
+.immersive-studio .map-quickbar button:has(.workbench-icon),
+.map-project-menu summary:has(.workbench-icon) {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.immersive-studio .map-header .map-history button .workbench-icon {width:17px;height:17px}
+.immersive-studio .map-title small {font-variant-numeric:tabular-nums}
+.journal-content .map-first .map-viewport {background:#26382f}
+.journal-content .map-first .map-overlay-label {border-radius:7px;gap:6px;padding:5px 8px;font-size:11px;backdrop-filter:none}
+.map-overlay-label .workbench-icon {width:15px;height:15px}
+.map-overlay-label[data-season=spring] .workbench-icon {color:#c0dca1}
+.map-overlay-label[data-season=summer] .workbench-icon {color:#f2d084}
+.map-overlay-label[data-season=autumn] .workbench-icon {color:#f1b183}
+.map-overlay-label[data-season=winter] .workbench-icon {color:#c9e4e8}
+.journal-content .map-first .map-minimap {padding:5px;border-radius:8px;box-shadow:0 3px 10px #101d1660}
+.journal-content .map-first .map-minimap canvas {border-radius:4px}
+.journal-content .map-first .map-bottom {font-size:11px;font-variant-numeric:tabular-nums}
+.journal-content .map-first .map-bottom span:last-child {color:#526456}
+.journal-content .map-first .map-feedback [role=status] {font-weight:600;color:#405a46}
+.journal-content .map-first .map-toolbar .map-zoom span {font-variant-numeric:tabular-nums;font-weight:650}
+.journal-content .map-first .map-toolbar .map-modes button:not([aria-pressed=true]) {background:#fffdf7}
+.journal-content .map-first .catalog-heading h3 {font-size:15px}
+.journal-content .map-first .catalog-top {background:#f6f5ed;border-bottom:1px solid #dce2d5}
+.journal-content .map-first .catalog-items button small {color:#617260}
+@media(min-width:1050px) {
+ .journal-content .map-first .map-toolbar .map-batch {border-left:1px solid #dce2d5;padding-left:10px}
+ .journal-content .map-first .map-toolbar .map-zoom {margin-left:auto}
+}
+@media(max-width:700px) {
+ .journal-content .map-first .map-header .map-actions button:not(.map-history button) .workbench-icon,
+ .journal-content .map-first .map-project-menu summary .workbench-icon {display:none}
+ .journal-content .map-first .map-toolbar button:has(.workbench-icon) {flex-direction:column;gap:2px;line-height:1.1;padding:4px 2px}
+ .journal-content .map-first .map-toolbar .workbench-icon {width:17px;height:17px}
+ .journal-content .map-first .map-toolbar .map-mobile-library:has(.workbench-icon) {padding-inline:5px}
+ .journal-content .map-first .map-quickbar button:has(.workbench-icon) {gap:3px;font-size:11px}
+ .journal-content .map-first .map-quickbar button .workbench-icon {width:14px;height:14px}
+ .journal-content .map-first .map-bottom {font-size:10px}
+ .journal-content .map-first .map-minimap {padding:3px}
+}
