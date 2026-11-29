@@ -2,7 +2,7 @@ import QuestObservations from './QuestObservations';
 import MilestoneDetails from './MilestoneDetails';
 import {makePlayerRoster,decodePlayerRoster,PLAYER_ROSTER_KEY} from '../lib/player-observations';
 import {professionNames} from '../lib/save-professions';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {backpackName} from '../lib/backpack-observations';
 import {monsterGoalSummary} from '../lib/monster-goals';
 import type {SaveProgress} from '../lib/save-progress';

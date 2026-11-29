@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {simulateEconomy,farmMachines,compareFarmEconomy,type EconomySettings} from '../lib/farm-economy';
 import type {SeasonInput,Allocation} from '../lib/season-crops';
 import {decodePlan} from '../lib/map-model';

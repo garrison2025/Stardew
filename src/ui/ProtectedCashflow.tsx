@@ -1,5 +1,5 @@
 import OutdoorCashflow from './OutdoorCashflow';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {PROTECTED_CROPS} from '../lib/protected-crops';
 import {simulateProtectedCash,type CashCrop,type CashScenario} from '../lib/protected-cashflow';
 import {download} from '../lib/local';

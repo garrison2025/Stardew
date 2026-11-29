@@ -1,4 +1,4 @@
-import React,{useState,useMemo} from 'react';
+import {useState,useMemo} from 'react';
 import {PROCESS_CROPS,estimateProcessing,availableMachines,type ProcessInput,type PickupSchedule} from '../lib/processing';
 import type {Interior} from '../lib/indoor-model';
 const gold=(n:number)=>n.toLocaleString('en-US')+'g';

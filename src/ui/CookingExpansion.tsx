@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {expandedCookingPlan} from '../lib/cooking-expansion';
 import {download} from '../lib/local';
 export default function CookingExpansion({batches}:{batches:Record<string,number>}){

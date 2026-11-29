@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {OUTDOOR_CROPS,outdoorCashflow,outdoorDate,type OutdoorRow,type OutdoorScenario} from '../lib/outdoor-cashflow';
 import {download} from '../lib/local';
 const row=(id:string,plots:number):OutdoorRow=>{const c=OUTDOOR_CROPS.find(x=>x.id===id)!;return {id,plots,availableFrom:c.special==='festival'?14:1,seedCost:c.seed,seedStock:c.seed?1000000:0,rawPrice:c.price,processPrice:0,processDays:3,batchSize:1}};

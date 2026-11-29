@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useMemo,useRef} from 'react';
+import {useState,useEffect,useMemo,useRef} from 'react';
 import {interiorPresets,interiorPreset,type InteriorPresetId} from '../lib/indoor-presets';
 import {ROOMS,availableDevices,deviceById,roomOf,emptyInterior,decodeInterior,allowed,analyze,proposeMachines,type Interior,type RoomId,type Device} from '../lib/indoor-model';
 import {openLocalEditor,type LocalEditor,download} from '../lib/local';

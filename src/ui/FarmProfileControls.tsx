@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {activeFarm, createFarm, DEFAULT_FARM, farmProfiles, selectFarm, type FarmProfile} from '../lib/farm-profiles';
 
 export default function FarmProfileControls() {

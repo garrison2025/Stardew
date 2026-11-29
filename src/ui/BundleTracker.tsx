@@ -1,6 +1,6 @@
 import RemixedTracker from './RemixedTracker';
 import CatalogIcon from './CatalogIcon';
-import React,{useEffect,useMemo,useState,useRef} from 'react';
+import {useEffect,useMemo,useState,useRef} from 'react';
 import {BUNDLES,ROOMS,type RoomId,type Season,type Slot} from '../lib/bundle-data';
 import {emptyBundleState,decodeBundleState,setDonation,bundleProgress,overview,remainingSlots,type BundleState} from '../lib/bundle-progress';
 import {openLocalEditor,type LocalEditor,download} from '../lib/local';

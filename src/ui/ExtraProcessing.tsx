@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {EXTRA_PROCESS_CROPS,extraProcessing,wineAging,type ExtraProcessInput} from '../lib/extra-processing';
 import {download} from '../lib/local';
 export default function ExtraProcessing(){

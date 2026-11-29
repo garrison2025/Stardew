@@ -1,6 +1,6 @@
 import {arrangeMuseum,decodeMuseumDisplay} from '../lib/museum-display';
 import type {MuseumPosition} from '../lib/museum-position-inspection';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {MUSEUM_ITEMS,ITEM_MAP} from '../lib/museum-data';
 import {download} from '../lib/local';
 const empty=()=>Array<string|null>(105).fill(null);

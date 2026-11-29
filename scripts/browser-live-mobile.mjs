@@ -39,6 +39,11 @@ try{
     if(shouldIndex){assert.equal(robots,'index,follow');assert.doesNotMatch(response.headers()['x-robots-tag']||'',/noindex/i)}
     else assert.match(robots,/noindex/i);
     if(!isPrivate)assert.equal(await page.locator('input[type=file]').count(),0,path+' unexpected private input');
+    else{
+     await page.getByRole('heading',{name:'Local data controls',exact:true}).waitFor();
+     await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Choose main save file — loading local save tools…'].includes(el.textContent)));
+     if(entry.slug==='tracker')await page.getByLabel('Choose main save file',{exact:true}).waitFor();
+    }
     await settle();assertClean(path);verified.push(path);
     if(!isPrivate){
      const metrics=await page.evaluate(()=>{
@@ -65,7 +70,7 @@ try{
    await page.locator('.map-focus').waitFor();
    await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-focus.png'});
    await page.waitForFunction(h=>document.querySelector('.map-viewport').clientHeight>h,normalHeight);
-   const focusHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
+   const focusHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);console.log(JSON.stringify({device,normalHeight,focusHeight}));
    await page.getByRole('button',{name:'Exit focus',exact:true}).tap();
    await page.getByRole('button',{name:'Toggle object library'}).tap();
    await page.getByLabel('Search objects').fill('Seedling');
