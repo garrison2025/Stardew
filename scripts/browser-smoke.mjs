@@ -75,8 +75,9 @@ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimatio
 const houseViewport=page.locator('.map-viewport'),houseCanvas=houseViewport.locator('canvas[aria-label="Interactive original farm map"]');
 const houseBox=await houseCanvas.boundingBox(),houseScale=Number(await houseViewport.getAttribute('data-camera-scale')),houseX=Number(await houseViewport.getAttribute('data-camera-x')),houseY=Number(await houseViewport.getAttribute('data-camera-y'));
 assert.ok(houseBox&&houseScale>0);
+// Check the finished building while the pointer is still on its placement tile.
 await page.mouse.click(houseBox.x+houseX+20.5*16*houseScale,houseBox.y+houseY+32.5*16*houseScale);
-await page.mouse.move(houseBox.x-2,houseBox.y-2);
+await page.locator('[data-scene-count="5"]').waitFor();
 await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const housePixels=await houseCanvas.evaluate(c=>{
  const h=c.parentElement,s=Number(h.dataset.cameraScale),x=Number(h.dataset.cameraX),y=Number(h.dataset.cameraY),dpr=c.width/h.clientWidth,ctx=c.getContext('2d');
