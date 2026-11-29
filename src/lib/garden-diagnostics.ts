@@ -1,4 +1,4 @@
-import {posKey,occupancy,type Plan,type Placed} from './map-model.ts';
+import {itemById,posKey,occupancy,type Plan,type Placed} from './map-model.ts';
 const flowerIds=new Set(['sunflower','flower-tulip','flower-blue-jazz','flower-poppy','flower-summer-spangle','flower-fairy-rose']);
 export function beeFlowerRange(map:Plan['map'],bee:Placed){
  const out=new Set<string>();if(bee.itemId!=='bee-house')return out;

@@ -1,4 +1,4 @@
-import {blankLocalMap,placementError,dimensions,itemById,type FarmMap,type Plan,type Placed,type Season} from './map-model.ts';
+import {blankLocalMap,placementError,dimensions,itemById,SEASONS,type FarmMap,type Plan,type Placed,type Season} from './map-model.ts';
 import type {SaveProgress} from './save-progress.ts';
 export type RecordKind='building'|'object'|'terrain';
 export type MachineObservation={state:'empty'|'processing'|'ready'|'unknown';minutes:number|null};
