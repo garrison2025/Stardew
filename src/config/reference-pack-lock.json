@@ -10,7 +10,7 @@
     },
     {
       "path": "src/lib/backpack-observations.ts",
-      "gitBlob": "42e97ef1f7c873ed02a3fe31168403783a4e1c1f"
+      "gitBlob": "d0811100308b418b4adc387b8905baeb62a0f76a"
     },
     {
       "path": "src/lib/builtin-farm-preview.ts",
@@ -290,7 +290,7 @@
     },
     {
       "path": "src/lib/storage-observations.ts",
-      "gitBlob": "08eae092c1dcd97882d9e940bb71a459d56e1e7e"
+      "gitBlob": "a5b2ecd2eb424481fbd62f0ca0cd9e0f04b9af67"
     },
     {
       "path": "src/lib/story-observations.ts",
@@ -313,5 +313,5 @@
       "gitBlob": "82f03cb8e496ef429736f978a12c815418318e5a"
     }
   ],
-  "id": "ref-pc-1.6.15-20261129-r36"
+  "id": "ref-pc-1.6.15-20261129-r37"
 }
