@@ -71,8 +71,9 @@ test('reference sample and workspace backup reject invalid input before restorat
  assert.deepEqual(decodeBackup(backup({'skills-v1':{xp:[0,0,0,0,0],mastery:0}})).records['skills-v1'],{xp:[0,0,0,0,0],mastery:0});
 });
 
-test('reference pack migration accepts previous R34, R35 and R36 bindings and preserves their identity',()=>{
- assert.equal(REFERENCE_PACK_ID,'ref-pc-1.6.15-20261129-r37');
+test('reference pack migration accepts previous R34, R35, R36 and R37 bindings and preserves their identity',()=>{
+ assert.equal(REFERENCE_PACK_ID,'ref-pc-1.6.15-20261130-r42');
+ assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r37'),'ref-pc-1.6.15-20261129-r37');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r36'),'ref-pc-1.6.15-20261129-r36');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r35'),'ref-pc-1.6.15-20261129-r35');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261128-r34'),'ref-pc-1.6.15-20261128-r34');
