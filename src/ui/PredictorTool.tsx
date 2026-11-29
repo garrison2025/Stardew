@@ -41,7 +41,9 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
  const [donated,setDonated]=useState<string[]>([]),[status,setStatus]=useState('');
  const items=MUSEUM_ITEMS.filter(i=>i.sources.includes(route)&&!donated.includes(i.id));
  function change<K extends keyof GeodeInput>(key:K,value:GeodeInput[K]){
-  setInput(current=>({...current,[key]:value}));setResult([]);setError('');
+  const changedId=(key==='gameId'||key==='playerId')&&input[key]!==value;
+  if(changedId){setSavedStart(undefined);setDonated([]);setStatus('');setImportStatus('');setImportEpoch(n=>n+1);}
+  setInput(current=>({...current,...(changedId?{timesEnchanted:undefined,ticketPrizesClaimed:undefined}:{}),[key]:value}));setResult([]);setError('');
  }
  function calculate(){
   try{setResult(predictGeodes(input,route));setError('')}
