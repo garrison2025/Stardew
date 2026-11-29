@@ -2,7 +2,7 @@ import WalnutCoordinateGuide from './WalnutCoordinateGuide';
 import {readObservedSave} from '../lib/read-observed-save';
 import {mergeWalnutObservation,walnutMarker} from '../lib/walnut-observations';
 import CatalogIcon from './CatalogIcon';
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {TASKS,REGIONS,METHODS,UPGRADES,type Region,type Method} from '../lib/walnut-data';
 import {emptyWalnuts,decodeWalnuts,setFound,setPurchase,setExchange,walnutStats,type WalnutState} from '../lib/walnut-progress';
 import {openLocalEditor,type LocalEditor,download} from '../lib/local';

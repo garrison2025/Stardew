@@ -1,5 +1,5 @@
 import {cropReceivesTiller} from '../lib/crop-growth';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {cycles,eligible,rawCropPrice,type SeasonInput} from '../lib/season-crops';
 import {expectedCropHarvest,qualityProbabilities,type QualityFertilizer} from '../lib/crop-scenarios';
 const money=(n:number)=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'g';

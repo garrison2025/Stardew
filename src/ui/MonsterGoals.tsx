@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {emptyMonsterCounts,monsterGoalSummary,type MonsterCounts,type MonsterId} from '../lib/monster-goals';
 import {readObservedSave} from '../lib/read-observed-save';
 import {download} from '../lib/local';

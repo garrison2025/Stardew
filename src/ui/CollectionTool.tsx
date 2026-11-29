@@ -3,7 +3,7 @@ import {SHIPPING_CATEGORIES,shippingReference} from '../lib/shipping-reference';
 import {fishReference} from '../lib/fish-reference';
 import {matchesFishReference} from '../lib/fish-conditions';
 import CatalogIcon from './CatalogIcon';
-import React,{useEffect,useState,useMemo,useRef} from 'react';
+import {useEffect,useState,useMemo,useRef} from 'react';
 import {CATALOGS,TARGETS,emptyCollection,decodeCollection,setCollection,ingredientTotals,recipeSubstitutes,type RecipeOptions,type CatalogKind,type CollectionState} from '../lib/game-collections';
 import {openLocalEditor,type LocalEditor,download} from '../lib/local';
 import CookingExpansion from './CookingExpansion';

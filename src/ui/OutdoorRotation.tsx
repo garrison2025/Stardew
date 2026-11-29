@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {annualRotation,annualDay,type AnnualInput} from '../lib/annual-rotation';
 import {SEASON_CROPS} from '../lib/crop-data';
 import {download} from '../lib/local';

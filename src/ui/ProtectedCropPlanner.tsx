@@ -1,6 +1,6 @@
 import OutdoorRotation from './OutdoorRotation';
 import ProtectedCashflow from './ProtectedCashflow';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {PROTECTED_CROPS,protectedPlan,protectedRanking,type ProtectedInput} from '../lib/protected-crops';
 import {OWNED_CROPS} from '../lib/crop-data';
 import type {GrowthFertilizer} from '../lib/crop-growth';

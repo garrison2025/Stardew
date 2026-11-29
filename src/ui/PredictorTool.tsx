@@ -1,6 +1,6 @@
 import ExtraPredictions from './ExtraPredictions';
 import GeodeTargetPlanner from './GeodeTargetPlanner';
-import React,{useEffect,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {MUSEUM_ITEMS} from '../lib/museum-data';
 import {decodeMuseum} from '../lib/museum-progress';
 import {readLocal} from '../lib/local';

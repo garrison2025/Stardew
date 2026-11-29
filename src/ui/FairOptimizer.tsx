@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {readObservedSave} from '../lib/read-observed-save';
 import {FAIR_SAMPLES,fairReferenceCandidate} from '../lib/fair-samples';
 import {FAIR_CATEGORIES,type FairItem} from '../lib/game-rules';

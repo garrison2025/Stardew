@@ -1,5 +1,5 @@
 import CatalogIcon from './CatalogIcon';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {materialPlan,type CatalogKind,type MaterialInput,type RecipeOptions} from '../lib/game-collections';
 import {readObservedSave} from '../lib/read-observed-save';
 import {download} from '../lib/local';

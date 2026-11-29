@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CROP_PHASES,growthProfile,type GrowthSettings} from '../src/lib/crop-growth.ts';
-import {SEASON_CROPS,OWNED_CROPS,cropById} from '../src/lib/crop-data.ts';
+import {SEASON_CROPS,OWNED_CROPS} from '../src/lib/crop-data.ts';
 import {cycles,optimizeSeason,ownedSeedPlan,type SeasonInput} from '../src/lib/season-crops.ts';
 const setting:GrowthSettings={fertilizer:'none',agriculturist:false,irrigated:false,cost:0};
 const crop=(id:string)=>[...SEASON_CROPS,...OWNED_CROPS].find(c=>c.id===id)!;
