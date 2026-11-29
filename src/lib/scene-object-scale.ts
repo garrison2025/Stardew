@@ -1,0 +1,26 @@
+// Scene art geometry, in map tiles, independent of stored occupancy.
+// Original artwork only. The scenery trees are about 29–38 by 35–45 native pixels;
+// use matching tree silhouettes rather than inventory-sized atlas icons.
+import {dimensions,visualDimensions,itemById,practiceBuilding,preferredBrush,catalogItemAvailable,type Placed} from './map-model.ts';
+export function fullScaleBrush(id:string,practiceTerrain:boolean,showPractice:boolean){
+ return preferredBrush(id,practiceTerrain,practiceBuilding(id)?false:showPractice);
+}
+export function fullScaleCatalogAvailable(id:string,practiceTerrain:boolean,showPractice:boolean){
+ return !practiceBuilding(id)&&catalogItemAvailable(id,practiceTerrain,showPractice);
+}
+export function objectVisualBounds(o:Pick<Placed,'itemId'|'rotation'>){
+ const d=dimensions(o),v=visualDimensions(o),i=itemById.get(o.itemId)!;
+ let w=v.w,h=v.h;
+ // Ground anchors stay unchanged; only the drawn silhouette extends upward.
+ if(['oak','pine','observed-tree'].includes(i.id)){w=Math.max(d.w,2.25);h=Math.max(d.h,2.75)}
+ else if(i.id.startsWith('observed-bush-')){w=Math.max(d.w,1.5);h=Math.max(d.h,1.5)}
+ else if(i.category==='Equipment'){
+  if(i.art==='post'||i.art==='machine'||i.art==='bee-house'){w=Math.max(d.w,1.25);h=Math.max(d.h,1.6)}
+  else if(i.art==='sprinkler'||i.art==='chest'||i.art==='barrel'){w=Math.max(d.w,1.25);h=Math.max(d.h,1.25)}
+ }
+ return {w,h,offsetX:(d.w-w)/2,offsetY:d.h-h};
+}
+export function useSceneOriginalArt(id:string){
+ const i=itemById.get(id);
+ return i?.category==='Buildings'||i?.category==='Equipment'||i?.art==='tree'||i?.art==='pine';
+}

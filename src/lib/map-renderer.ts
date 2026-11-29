@@ -1,8 +1,9 @@
 import type {RestrictionLayer} from './data-layers';
-import {dimensions,visualDimensions,itemById,irrigation,type FarmMap,type Season,type Plan,type Placed} from './map-model';
+import {dimensions,itemById,irrigation,type FarmMap,type Season,type Plan,type Placed} from './map-model';
 import {TILE,rect,sprite,drawTerrainArt,type TerrainPalette} from './pixel-art';
 import {OUTDOOR,OUTDOOR_TILES,drawPackTile} from './art-packs';
 import {referenceScenery} from './reference-scenery';
+import {objectVisualBounds,useSceneOriginalArt} from './scene-object-scale';
 import {drawIllustratedReference} from './illustrated-reference.ts';
 export {TILE,drawLighting} from './pixel-art';
 export type {Light} from './pixel-art';
@@ -23,12 +24,12 @@ export function drawTerrain(c: CanvasRenderingContext2D, map: FarmMap, season: S
  }:palette);
 }
 export function drawItem(c:CanvasRenderingContext2D,o:Placed,season:Season,selected=false,atlas:HTMLImageElement|null=null){
- const image=sprite(o,season);if(!image)return;const d=dimensions(o),v=visualDimensions(o),x=o.x*TILE,y=o.y*TILE,w=d.w*TILE,h=d.h*TILE;c.save();c.imageSmoothingEnabled=false;const item=itemById.get(o.itemId);
+ const image=sprite(o,season);if(!image)return;const d=dimensions(o),v=objectVisualBounds(o),x=o.x*TILE,y=o.y*TILE,w=d.w*TILE,h=d.h*TILE;c.save();c.imageSmoothingEnabled=false;const item=itemById.get(o.itemId);
  if(item?.category==='Buildings'&&d.w>1&&d.h>1){
   rect(c,x+3,y+h-5,w-3,5,'#20242235');
   rect(c,x+w-3,y+7,3,h-10,'#20242222');
  }
- const tile=OUTDOOR_TILES[o.itemId];if(!atlas||!tile||((o.itemId==='oak'||o.itemId==='pine'||o.itemId==='flowerbed')&&(season==='autumn'||season==='winter'))||!drawPackTile(c,atlas,OUTDOOR,tile,x,y,w,h))c.drawImage(image,x,y-v.overhang*TILE);
+ const tile=OUTDOOR_TILES[o.itemId];if(useSceneOriginalArt(o.itemId)||!atlas||!tile||(o.itemId==='flowerbed'&&(season==='autumn'||season==='winter'))||!drawPackTile(c,atlas,OUTDOOR,tile,x,y,w,h))c.drawImage(image,x+v.offsetX*TILE,y+v.offsetY*TILE,v.w*TILE,v.h*TILE);
  if(selected){c.strokeStyle='#fff2a1';c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}c.restore();
 }
 export function drawObjects(c:CanvasRenderingContext2D,plan:Plan,selected:Set<string>,showWater:boolean,showGrid:boolean,ghost:Placed|null,valid:boolean,atlas:HTMLImageElement|null=null,protectedTiles:ReadonlySet<string>|null=null,junimoTiles?:ReadonlySet<string>,garden?:{beeTiles:ReadonlySet<string>;treeTiles:ReadonlySet<string>;conflictTiles:ReadonlySet<string>}|null){
