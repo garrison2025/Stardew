@@ -1,0 +1,40 @@
+name: Read-only public 1.6.15 save verification
+on:
+  push:
+    branches: [verify/public-walnut-save]
+permissions:
+  contents: read
+jobs:
+  public-save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --no-audit --no-fund
+      - name: Inspect public multiplayer fixture without retaining the archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(mktemp)"
+          save="$(mktemp)"
+          trap 'rm -f "$archive" "$save"' EXIT
+          curl -fLsS --retry 1 --max-time 30 'https://forums.stardewvalley.net/attachments/asdf_410770036-zip.31477/' -o "$archive"
+          member="$(unzip -Z1 "$archive" | sed -n '/\/asdf_410770036$/p' | head -n 1)"
+          if [ -z "$member" ]; then member=asdf_410770036; fi
+          unzip -p "$archive" "$member" > "$save"
+          node --experimental-strip-types --input-type=module - "$save" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {parseSave} from './src/lib/save-parser-core.ts';
+          const xml=readFileSync(process.argv[2],'utf8');
+          const result=parseSave(xml), p=result.progress;
+          assert.equal(result.version,'1.6.15');
+          assert.ok(p);
+          const scalar=(tag)=>xml.match(new RegExp('<'+tag+'>([0-9]+)</'+tag+'>'))?.[1]??null;
+          const rawFound=scalar('goldenWalnutsFound');
+          if(rawFound!==null)assert.equal(p.walnutsFound,Number(rawFound));
+          console.log(JSON.stringify({version:result.version,year:result.year,day:result.day,farmhands:result.farmhands?.length??0,rawFound,found:p.walnutsFound,wallet:p.walnutsBalance,recognizedTasks:Object.keys(p.walnutTasks?.found??{}).length,recognizedLocalContainers:p.storage?.containers??null,sharedInventories:p.storage?.sharedInventories??null,readyMachineOutputs:p.storage?.readyMachineOutputs??null,rawJunimoGlobalKey:xml.includes('<string>JunimoChests</string>')}));
+          JS
