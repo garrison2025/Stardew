@@ -1,10 +1,9 @@
 import type {SaveSnapshot} from './save-model';
 import type {GeodeInput} from './geode-prediction';
 import type {CartStart} from './cart-forecast';
-import type {PredictionSaveFields} from './save-parser-core';
 import {MAX_SAVE_BYTES} from './save-xml';
 export {parseSave} from './save-parser-core';
-type Operation='save'|'geode'|'cart'|'predictions';
+type Operation='save'|'geode'|'cart';
 function inspect<T>(operation:Operation,file:File):Promise<T>{
  if(file.size>MAX_SAVE_BYTES)return Promise.reject(Error('File exceeds 50 MiB limit.'));
  return new Promise((resolve,reject)=>{
@@ -26,5 +25,3 @@ function inspect<T>(operation:Operation,file:File):Promise<T>{
 export const readSave=(file:File)=>inspect<SaveSnapshot>('save',file);
 export const readGeodeSave=(file:File)=>inspect<GeodeInput>('geode',file);
 export const readCartSave=(file:File)=>inspect<CartStart>('cart',file);
-
-export const readPredictionSave=(file:File)=>inspect<PredictionSaveFields>('predictions',file);
