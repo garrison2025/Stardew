@@ -1,0 +1,24 @@
+import {Resolver} from 'node:dns/promises';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+export async function inspectDomain(identity, expectedRevision, deps={}){
+ const origin=new URL(identity.canonicalOrigin), host=origin.hostname;
+ const dns=deps.dns??new Resolver({timeout:2500,tries:2});
+ const fetcher=deps.fetcher??fetch;
+ const query=async (method,name)=>{try{return {ok:true,records:await dns[method](name)}}catch(e){return {ok:false,error:e.code??e.name}}};
+ const [a,aaaa,ns,mx]=await Promise.all([query('resolve4',host),query('resolve6',host),query('resolveNs',host),query('resolveMx',host)]);
+ const inspect=async path=>{try{
+  const r=await fetcher(origin.origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(12000)});
+  const html=await r.text(),revision=html.match(/<meta\s+name="build-revision"\s+content="([0-9a-f]{40})"/i)?.[1]??null;
+  return {status:r.status,revision,match:expectedRevision?revision===expectedRevision:null,robots:r.headers.get('x-robots-tag'),location:r.headers.get('location'),contact: path==='/contact/'?html.includes('mailto:'+identity.contactEmail):undefined,workspace:path==='/workspace/tracker/'?html.includes('Choose main save file'):undefined};
+ }catch(e){return {error:e.cause?.code??e.name}}};
+ const [root,workspace,contact]=await Promise.all(['/','/workspace/tracker/','/contact/'].map(inspect));
+ const websiteReady=[root,workspace].every(r=>r.status===200&&r.revision&&(!expectedRevision||r.match))&&root.revision===workspace.revision&&workspace.workspace===true&&contact.status===200&&contact.contact===true;
+ return {domain:host,expectedRevision:expectedRevision??null,dns:{a,aaaa,ns,mx},https:{root,workspace,contact},websiteReady:Boolean(websiteReady),mailDelivery:'not tested; MX records alone do not establish mailbox delivery',cloudflareBinding:'not inspected; HTTPS and revision evidence are independent of dashboard settings'};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const identity=JSON.parse(readFileSync(new URL('../src/config/site-identity.json',import.meta.url),'utf8'));
+ const sha=process.argv[2]||undefined;if(sha&&!/^[0-9a-f]{40}$/i.test(sha))throw Error('Expected full SHA');
+ const report=await inspectDomain(identity,sha);console.log(JSON.stringify(report,null,2));
+ if(process.env.REQUIRE_CUSTOM_DOMAIN==='1'&&!report.websiteReady)process.exitCode=1;
+}
