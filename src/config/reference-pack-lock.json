@@ -166,7 +166,7 @@
     },
     {
       "path": "src/lib/map-model.ts",
-      "gitBlob": "bc4fbd57614dca64f7801b5737f57dda9bea9a55"
+      "gitBlob": "7095c1c70276bca76a81b093567add38473599ef"
     },
     {
       "path": "src/lib/monster-goals.ts",
@@ -313,5 +313,5 @@
       "gitBlob": "82f03cb8e496ef429736f978a12c815418318e5a"
     }
   ],
-  "id": "ref-pc-1.6.15-20261129-r35"
+  "id": "ref-pc-1.6.15-20261129-r36"
 }
