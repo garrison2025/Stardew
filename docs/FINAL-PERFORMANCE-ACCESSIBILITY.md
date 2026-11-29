@@ -6,3 +6,9 @@ Use pinned axe-core 4.10.3 in CI only, installed outside the website output. Sca
 
 ## Measured baseline remediation (2026-11-29)
 Run 46227466988 scanned 74 page/viewport combinations: zero execution failures, 68 rule findings across 76 node occurrences. Fix measured contrast, name and focus keyboard-scrollable tables, group quick controls. Enforce zero automated violations; incomplete checks and interaction states require manual review. Live run 46227351102 passed HTTP checks but found Cloudflare beacon injection in mobile audit (requests blocked by test; not evidence of leaked saves). Apply no-transform to static responses, preserve CSP, reject beacon markup. Verify on deployment; if injection persists disable Web Analytics at project/zone level. No ads or rights gate changes.
+
+## Release operations and external evidence
+- Free release: 16 canonical public routes and 16 noindex local workspaces; no new routes or ads. A live rollback requires the owner-controlled Pages dashboard and a known-good deployment; retain a read-only verification, do not deliberately revert production during an audit. Verify revision, sitemap, headers and local-data behavior after any actual rollback.
+- Commercial release remains closed until asset/data rights scope is confirmed and advertising is isolated from local records. Do not interpret free-publication indexing as permission for advertising.
+- External search comparison is an English-language query sample, not a US-localized Google rank or AI answer citation measurement. Keep those measurements separate. FMHY resource suggestion was attempted via GitHub integration but rejected (403); no acquired backlink is claimed. Do not add promotional links to communities against their rules.
+- Actual Android/iPhone hardware and private user save verification remain separate from emulation. No actual mailbox delivery or Search Console index check requested.
