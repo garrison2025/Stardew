@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {readFixedBuildingGeometry,diagnoseBuildingOverlaps,observedOverlapCells,type BuildingGeometry} from '../lib/building-geometry-diagnostic';
 import type {SaveSnapshot,ImportIssue} from '../lib/save-model';
 import type {Plan} from '../lib/map-model';
