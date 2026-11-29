@@ -3,9 +3,11 @@ import '../styles/global.css';
 import '../styles/field-journal.css';
 import '../styles/studio-system.css';
 const {title, summary} = Astro.props;
+const revision=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||'';
+const buildRevision=/^[0-9a-f]{40}$/i.test(revision)?revision:undefined;
 ---
 <!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>{buildRevision&&<meta name="build-revision" content={buildRevision}/>}
 <title>{title} | Field &amp; Farm</title><meta name="description" content={summary}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
