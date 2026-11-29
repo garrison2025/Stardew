@@ -301,3 +301,10 @@ body{background:var(--studio-cream)}
 .collection-quick-actions button[aria-pressed=true]{background:#dcebd6;border-color:#85a47e;font-weight:700}
 
 @media(min-width:1100px){.journal-content .map-first .map-control-deck .deck-quick-items button{min-height:44px}.journal-content .map-first .map-control-deck .deck-quick-items span{font-size:10px}}
+
+/* Measured accessibility fixes */
+.journal-content.tool-page .journal-intro .journal-crumb{color:#536b5b}
+.studio-editor-bar .workspace-command-label,.studio-editor-note{color:#4c6354}
+.journal-content .map-first .map-bottom span:last-child{color:#eaf1e6}
+.catalog-top h3 small{color:#536b5b}
+.tablewrap[tabindex="0"]:focus-visible{outline:2px solid #386d4c;outline-offset:2px}
