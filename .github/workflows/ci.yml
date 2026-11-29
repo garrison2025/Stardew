@@ -71,6 +71,8 @@ jobs:
           python3 scripts/audit-search-build.py --site-dir dist --origin https://stardew-67b.pages.dev --mode preview --output search-evidence/public-preview
           python3 scripts/audit-search-build.py --site-dir dist-workspace --origin https://stardew-local-workspace.pages.dev --mode preview --output search-evidence/workspace
 
+          python3 scripts/audit-search-build.py --site-dir dist-free-index-rehearsal --origin https://stardewvalleyfarmplanner.com --mode free-index --output search-evidence/free-index-rehearsal
+
           # Exercise real production output in a disposable checkout using test-only approvals.
           rehearsal=$(mktemp -d)
           git archive HEAD | tar -x -C "$rehearsal"
