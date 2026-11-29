@@ -253,6 +253,7 @@ async function verifyMobile(browser, device, testAndroidPinch){
 
     await page.goto(privateSite.origin+'/tracker/');
     await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+    await page.getByLabel('Choose main save file',{exact:true}).waitFor();
     await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({
       name:'mobile-validation.xml',mimeType:'text/xml',
       buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>'),
@@ -298,7 +299,7 @@ try{
             await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
             if(isPrivate){
               await page.getByRole('heading',{name:'Local data controls',exact:true}).waitFor();
-              await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Loading local save tools…'].includes(el.textContent)));
+              await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Choose main save file — loading local save tools…'].includes(el.textContent)));
             }
             if(isPrivate&&entry.slug==='tracker')await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>el.textContent==='Loading local progress…'));
             if(isPrivate&&entry.slug==='perfection')await page.getByText(/Local collection counts update this estimate automatically|Some collection records could not be loaded/).waitFor();

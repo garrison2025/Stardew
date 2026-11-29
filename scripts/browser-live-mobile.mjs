@@ -63,6 +63,7 @@ try{
    const normalHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
    await page.getByRole('button',{name:'Focus',exact:true}).tap();
    await page.locator('.map-focus').waitFor();
+   await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-focus.png'});
    await page.waitForFunction(h=>document.querySelector('.map-viewport').clientHeight>h,normalHeight);
    const focusHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
    await page.getByRole('button',{name:'Exit focus',exact:true}).tap();
@@ -82,6 +83,7 @@ try{
    await settle();assertClean('planner interactions');
    await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-planner.png'});
    await page.goto(origin+'/workspace/tracker/');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+   await page.getByLabel('Choose main save file',{exact:true}).waitFor();
    await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'synthetic-mobile.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>')});
    await page.getByText('1.6.15',{exact:true}).first().waitFor();
    await settle();assertClean('tracker import');
