@@ -16,15 +16,16 @@ export default function CartForecast({workspace,savedStart}: {workspace:boolean;
  useEffect(()=>setReady(true),[]);
  useEffect(()=>{
   setInput({...(savedStart??example),gameId:savedStart?.gameId??(workspace?'':example.gameId),includeNightMarket:true});
-  setForecast([]);setError('');setStatus(savedStart?'Dates loaded from the shared local save selection.':'');
+  setForecast([]);setGuarantee('');setStockQuery('');setError('');setStatus(savedStart?'Dates loaded from the shared local save selection.':'');
  },[savedStart,workspace]);
  function change(next: Partial<CartStart>) {
+  if(next.gameId!==undefined&&next.gameId!==input.gameId){setGuarantee('');setStockQuery('');}
   setInput(value=>({...value,...next}));
   setForecast([]);
   setError('');
  }
  async function load(file: File) {
-  setBusy(true);setError('');setStatus('');setForecast([]);setInput({...example,gameId:''});
+  setBusy(true);setError('');setStatus('');setForecast([]);setGuarantee('');setStockQuery('');setInput({...example,gameId:''});
   try {
    setInput({...await (await import('../lib/save-parser')).readCartSave(file),includeNightMarket:true});
    setStatus('Save fields loaded for this session. Confirm unmodded PC 1.6.15 before calculating.');
