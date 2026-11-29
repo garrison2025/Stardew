@@ -299,7 +299,7 @@ try{
             await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
             if(isPrivate){
               await page.getByRole('heading',{name:'Local data controls',exact:true}).waitFor();
-              await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Loading local save tools…'].includes(el.textContent)));
+              await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>['Loading local farm controls…','Loading farm profiles…','Loading local backup controls…','Choose main save file — loading local save tools…'].includes(el.textContent)));
             }
             if(isPrivate&&entry.slug==='tracker')await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>el.textContent==='Loading local progress…'));
             if(isPrivate&&entry.slug==='perfection')await page.getByText(/Local collection counts update this estimate automatically|Some collection records could not be loaded/).waitFor();
