@@ -26,3 +26,10 @@ test('readable single-tile sprinkler sprites remain anchored and occupy exactly 
  const o=p(id),v=objectVisualBounds(o);assert.equal(v.w,1.1);assert.equal(v.h,1.65);assert.ok(Math.abs(v.offsetY+v.h-1)<1e-10);assert.equal(footprint(o).length,1);
  }
 });
+
+test('representative additional buildings, trees and machinery have stable full-sized bounds',()=>{
+ for(const id of ['game-coop','game-shed','game-silo','game-barn','pine','oak','machine-keg','machine-jar','machine-dehydrator','scarecrow','bee-house','quality-sprinkler']){
+  const o=p(id),d=dimensions(o),v=objectVisualBounds(o);
+  assert.ok(v.w>=d.w&&v.h>=d.h,id);assert.ok(Math.abs(v.offsetY+v.h-d.h)<1e-9,id);assert.equal(useSceneOriginalArt(id),true,id);
+ }
+});

@@ -58,6 +58,14 @@ try{
    for(const entry of pages){await open(entry.path,entry,false);await open('/workspace'+entry.path,entry,true)}
    await page.goto(origin+'/?landscape=orchard');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
    await page.getByRole('heading',{name:'Farm designer',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Show minimap',exact:true}).waitFor();
+   assert.equal(await page.locator('.environment-layer canvas').getAttribute('data-motion'),'static');
+   const normalHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
+   await page.getByRole('button',{name:'Focus',exact:true}).tap();
+   await page.locator('.map-focus').waitFor();
+   await page.waitForFunction(h=>document.querySelector('.map-viewport').clientHeight>h,normalHeight);
+   const focusHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
+   await page.getByRole('button',{name:'Exit focus',exact:true}).tap();
    await page.getByRole('button',{name:'Toggle object library'}).tap();
    await page.getByLabel('Search objects').fill('Seedling');
    await page.getByRole('button',{name:'Place Seedling',exact:true}).tap();
@@ -77,7 +85,7 @@ try{
    await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'synthetic-mobile.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>')});
    await page.getByText('1.6.15',{exact:true}).first().waitFor();
    await settle();assertClean('tracker import');
-   result.devices.push({device,routes:verified.length,paths:verified,touchPlacement:true,undo:true,zoom:true,syntheticLocalImport:true,remoteRequests:remote.length,runtimeErrors:errors.length});
+   result.devices.push({device,routes:verified.length,paths:verified,touchPlacement:true,undo:true,zoom:true,normalHeight,focusHeight,syntheticLocalImport:true,remoteRequests:remote.length,runtimeErrors:errors.length});
    console.log(JSON.stringify(result.devices.at(-1)));await context.close();
   }finally{await browser.close()}
  }

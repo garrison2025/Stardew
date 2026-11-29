@@ -109,8 +109,82 @@ try{
      await shared.locator('[data-scene-count="6"]').waitFor();
      await shared.close();
    }
+   // A second, empty practice scene tests representative non-starter sprites.
+   // A duplicated object must use the same footprint and full-size art.
+   let additional=[];
+   if(key==='public'){
+    await page.goto(origin+'/?landscape=orchard',{waitUntil:'load'});
+    await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+    await page.getByLabel('Quick landscape',{exact:true}).selectOption('local-starplan-0');
+    await page.getByRole('button',{name:'Start empty',exact:true}).click();
+    await page.getByLabel('Quick landscape',{exact:true}).selectOption('orchard');
+    await page.getByRole('button',{name:'Start empty',exact:true}).click();
+    await page.locator('[data-scene-count="0"]').waitFor();
+    const tile=async(x,y)=>{
+     await canvas.scrollIntoViewIfNeeded();await settle();
+     const pos=await canvas.evaluate((c,xy)=>{const r=c.getBoundingClientRect(),v=c.parentElement.dataset,s=Number(v.cameraScale)*16;return {x:r.x+Number(v.cameraX)+(xy[0]+.5)*s,y:r.y+Number(v.cameraY)+(xy[1]+.5)*s}},[x,y]);
+     await page.mouse.click(pos.x,pos.y);await page.mouse.move(1,1);await settle();
+    };
+    const exportPng=async()=>{
+     await page.locator('.map-project-menu summary').click();
+     const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export PNG',exact:true}).click();
+     return readFile(await (await dl).path());
+    };
+    await page.getByRole('button',{name:'Fit',exact:true}).click();
+    const before=await exportPng();
+    const specimens=[
+     ['Barn (game footprint)','game-barn',7,4,34,10,44,10],
+     ['Coop (game footprint)','game-coop',6,3,34,18,44,18],
+     ['Shed (game footprint)','game-shed',7,3,34,26,44,26],
+     ['Silo (game footprint)','game-silo',3,3,34,34,44,34],
+     ['Shade tree','oak',2,2,8,10,15,10],
+     ['Pine tree','pine',2,2,8,18,15,18],
+     ['Iridium sprinkler','iridium-sprinkler',1,1,23,24,28,24],
+     ['Keg','machine-keg',1,1,23,32,28,32],
+     ['Scarecrow','scarecrow',1,1,23,36,28,36]
+    ];
+    for(const [label,id,w,h,ax,ay,bx,by] of specimens){
+     const catalog=page.getByRole('button',{name:'Toggle object library',exact:true});
+     if(await catalog.getAttribute('aria-expanded')==='false')await catalog.click();
+     const search=page.getByLabel('Search objects',{exact:true});await search.fill(label);
+     const pick=page.getByRole('button',{name:'Place '+label,exact:true});await pick.click();
+     assert.equal(await viewport.getAttribute('data-active-brush'),id);
+     assert.equal(Number(await viewport.getAttribute('data-brush-width')),w);
+     assert.equal(Number(await viewport.getAttribute('data-brush-height')),h);
+     if(await catalog.getAttribute('aria-expanded')==='true')await catalog.click();
+     await page.getByRole('button',{name:'Fit',exact:true}).click();
+     const n=Number(await page.locator('[data-scene-count]').getAttribute('data-scene-count'));
+     await tile(ax,ay);await page.locator('[data-scene-count="'+(n+1)+'"]').waitFor();
+     await page.getByRole('button',{name:'Select',exact:true}).click();await tile(ax,ay);
+     await page.getByRole('button',{name:'Duplicate selection',exact:true}).click();await tile(bx,by);
+     await page.locator('[data-scene-count="'+(n+2)+'"]').waitFor();
+    }
+    await page.getByRole('button',{name:'Deselect',exact:true}).click().catch(()=>{});
+    const after=await exportPng();
+    await writeFile('live-mobile-evidence/additional-object-art.png',after);
+    additional=await page.evaluate(async({before,after,specimens})=>{
+     async function pixels(url){const i=new Image();i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const ctx=c.getContext('2d');ctx.drawImage(i,0,0);return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data}}
+     const a=await pixels(before),b=await pixels(after);
+     const color=(im,x,y)=>{const p=(y*im.w+x)*4;return im.p.slice(p,p+3)};
+     const eq=(x,y)=>x.every((v,i)=>v===y[i]);
+     return specimens.map(([label,id,w,h,ax,ay,bx,by])=>{
+      let both=0,matching=0;
+      // Compare native output excluding unchanged terrain; transparent pixels
+      // can differ by ground texture. Matching changed RGB proves actual art.
+      for(let y=-48;y<h*16;y++)for(let x=-3;x<w*16+3;x++){
+       const x1=ax*16+x,y1=ay*16+y,x2=bx*16+x,y2=by*16+y;
+       const u=color(b,x1,y1),v=color(b,x2,y2);
+       if(eq(u,color(a,x1,y1))||eq(v,color(a,x2,y2)))continue;
+       both++;if(eq(u,v))matching++;
+      }
+      return {id,label,footprint:[w,h],both,matching};
+     });
+    },{before:'data:image/png;base64,'+before.toString('base64'),after:'data:image/png;base64,'+after.toString('base64'),specimens});
+    for(const row of additional){assert.ok(row.matching>=25,row.id+' insufficient matching native art: '+JSON.stringify(row));assert.ok(row.matching/row.both>=.6,row.id+' duplicated art differs: '+JSON.stringify(row));}
+    await page.screenshot({path:'live-mobile-evidence/additional-object-art-screen.png'});
+   }
    assert.deepEqual(errors,[]);
-   const row={origin,path,revision,scale,farmhouse:[9,5],greenhouse:[7,6],sameSpritePixels:true,pngExport:true,publicShareRoundtrip:key==='public',comparison};evidence.push(row);console.log(JSON.stringify(row));
+   const row={origin,path,revision,scale,farmhouse:[9,5],greenhouse:[7,6],sameSpritePixels:true,pngExport:true,publicShareRoundtrip:key==='public',comparison,additional};evidence.push(row);console.log(JSON.stringify(row));
   }finally{await context.close()}
  }
 }finally{await browser.close();await writeFile('live-mobile-evidence/building-scale.json',JSON.stringify(evidence,null,2))}
