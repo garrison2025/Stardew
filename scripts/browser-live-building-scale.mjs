@@ -159,7 +159,7 @@ try{
      await page.getByRole('button',{name:'Duplicate selection',exact:true}).click();await tile(bx,by);
      await page.locator('[data-scene-count="'+(n+2)+'"]').waitFor();
     }
-    await page.getByRole('button',{name:'Deselect',exact:true}).click().catch(()=>{});
+    const deselect=page.getByRole('button',{name:'Deselect',exact:true});if(await deselect.count())await deselect.click();
     const after=await exportPng();
     await writeFile('live-mobile-evidence/additional-object-art.png',after);
     additional=await page.evaluate(async({before,after,specimens})=>{

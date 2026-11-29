@@ -186,7 +186,7 @@ await page.locator('.map-sr-only[role=status]').filter({hasText:/Tile \d+, \d+:/
 await keyboardCanvas.press('Enter');
 await page.locator('[data-scene-count="1"]').waitFor();
 await page.getByText('0 of 1 crops watered',{exact:true}).waitFor();
-await page.getByRole('button',{name:'Select',exact:true}).click();
+await keyboardCanvas.press('s');
 await keyboardCanvas.press('Enter');
 await page.getByRole('button',{name:'Duplicate selection',exact:true}).waitFor();
 await page.getByRole('button',{name:'Duplicate selection',exact:true}).click();
