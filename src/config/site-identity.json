@@ -7,7 +7,8 @@
   "customDomainStatus": "verified DNS, HTTPS, contact and exact deployment revision in run 46220440689",
   "thirdPartyScriptsAllowed": false,
   "workspaceOrigin": "https://stardewvalleyfarmplanner.com",
-  "workspaceIsolationStatus": "Owner requires future ads on the canonical apex only; private-origin migration remains ad-free and pending actual verification.",
+  "workspaceIsolationStatus": "Existing noindex Pages alias offered for opt-in private workspace use; legacy apex workspace retained for recovery; advertising disabled until safe retirement.",
   "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
-  "advertisingOrigin": "https://stardewvalleyfarmplanner.com"
+  "advertisingOrigin": "https://stardewvalleyfarmplanner.com",
+  "isolatedWorkspaceOrigin": "https://stardew-67b.pages.dev"
 }

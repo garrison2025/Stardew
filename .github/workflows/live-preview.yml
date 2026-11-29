@@ -97,7 +97,9 @@ jobs:
       - name: Mobile browser smoke on deployed HTTPS (not real hardware)
         env:
           EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
-        run: node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
+        run: |
+          node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
+          node scripts/browser-live-isolated-workspace.mjs "$EXPECTED_REVISION"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
