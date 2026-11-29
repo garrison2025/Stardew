@@ -507,3 +507,97 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  .journal-content .map-first .map-toolbar .map-mobile-library {padding-inline:4px;font-size:11px}
  .journal-content .map-first .map-header .map-actions button {padding-inline:4px}
 }
+
+
+/* Workbench structure and motion layer: all existing routes share the same
+   spacing, type scale and states. The map renderer is deliberately untouched. */
+.journal-tool-body {min-width:0}
+.journal-rail {display:none}
+.journal-content.tool-page {width:min(100%,1512px)}
+.journal-content.tool-page .journal-intro h1 {max-width:26ch}
+.journal-content.tool-page .journal-intro-copy {flex:1}
+.journal-content.tool-page .journal-tool-meta {min-height:35px;margin-bottom:10px}
+.journal-content.tool-page .journal-reading {margin-top:30px}
+.journal-reading .guide-header {max-width:72ch}
+.journal-reading .guide-steps {gap:12px}
+.journal-reading .guide-steps>div {border-radius:10px;padding:clamp(12px,2vw,20px)}
+.journal-reading .related-grid>a {border-radius:10px;gap:10px}
+.journal-content .panel {margin-bottom:16px}
+.journal-content .metric small,.journal-content .metric b {line-height:1.35}
+.journal-content .metric b {letter-spacing:-.025em}
+.journal-content button,.journal-content summary,.journal-header a,.journal-header button {touch-action:manipulation}
+.journal-content button:disabled {cursor:not-allowed}
+.journal-content button:not(:disabled):active {filter:brightness(.96)}
+.journal-content .map-first .map-actions button[aria-expanded=true] {font-weight:650}
+.journal-content .map-first .map-quickbar>label>select {border-color:#d4ddcd}
+.journal-content .map-first .map-center .map-toolbar {justify-content:space-between}
+.journal-content .map-first .map-toolbar>div {gap:5px}
+.journal-content .map-first .map-toolbar .map-modes button[aria-pressed=true] {box-shadow:inset 0 -2px 0 #1d4531}
+.journal-content .map-first .map-footer {padding:9px 12px}
+.journal-content .map-first .map-feedback [role=alert] {color:#922f28}
+.journal-content .map-first .map-selection-actions {border-top:1px solid #dce2d5}
+.journal-content .layout-gallery-grid {gap:12px}
+.journal-content .layout-gallery .layout-card {padding:10px}
+.journal-content .layout-card-picture {aspect-ratio:1.45}
+.journal-content .layout-gallery-preview {background:#f1f4eb;border:1px solid #dce4d5}
+@media(min-width:1280px) {
+ .journal-content.tool-page {display:grid;grid-template-columns:216px minmax(0,1fr);gap:clamp(22px,2.5vw,38px);align-items:start;padding-inline:clamp(20px,2.5vw,42px)}
+ .journal-rail {display:block;position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;padding:12px 9px;border:1px solid #e0e2d7;border-radius:12px;background:#fcfaf4;scrollbar-width:thin}
+ .rail-group + .rail-group {border-top:1px solid #e5e6dc;margin-top:10px;padding-top:10px}
+ .rail-group h2 {margin:0 7px 5px;color:#647062;font:650 11px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+ .rail-group a {display:flex;align-items:center;gap:8px;min-height:34px;padding:7px 8px;border-radius:6px;color:#435548;font-size:12px;font-weight:550;line-height:1.3;text-decoration:none}
+ .rail-group a svg {width:17px;height:17px;flex:none;color:#6c806d}
+ .rail-group a span {min-width:0;overflow-wrap:anywhere}
+ .rail-group a:hover {background:#edf0e7;color:#244b33}
+ .rail-group a[aria-current=page] {background:#e1eadb;color:#244b33;font-weight:700;box-shadow:inset 3px 0 #527b56}
+ .rail-group a[aria-current=page] svg {color:#365e48}
+ .rail-group a:focus-visible {outline:2px solid #557d60;outline-offset:1px}
+ .journal-content.tool-page .journal-tool-body {padding-top:2px}
+ .journal-content.tool-page .journal-intro {margin-bottom:2px}
+}
+@media(min-width:701px) {
+ .journal-content.tool-page .panel {padding:clamp(16px,2vw,26px)}
+ .journal-content.tool-page .journal-intro h1 {text-wrap:pretty}
+ .journal-content .map-first .map-toolbar {min-height:50px}
+}
+@media(max-width:700px) {
+ .journal-content.tool-page {padding-inline:12px}
+ .journal-content.tool-page .journal-intro h1 {max-width:none}
+ .journal-content.tool-page .journal-tool-meta {min-height:29px;margin-bottom:6px}
+ .journal-content.tool-page .journal-reading {margin-top:22px}
+ .journal-content.tool-page .journal-emblem {display:none}
+ .journal-content .journal-intro .journal-crumb {margin-bottom:4px}
+ .journal-content .panel {margin-bottom:12px}
+ .journal-content .map-first .map-center .map-toolbar {gap:5px}
+ .journal-content .map-first .map-toolbar>div {gap:3px}
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(250px,calc(100dvh - 500px),470px)}
+ .journal-content .map-first .map-feedback {padding:6px 9px}
+ .journal-content .map-first .map-bottom {padding:6px 9px;gap:6px}
+ .journal-content .map-first .map-footer {padding:6px 9px}
+ .journal-content .layout-gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .journal-content .layout-gallery .layout-card {padding:7px}
+ .journal-content .layout-card strong {font-size:12px}
+ .journal-content .layout-card>span:not(.layout-card-picture) {font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ /* No full-page entrance: visible content and canvas remain immediately usable. */
+ .journal-content button:not(:disabled),.journal-header button:not(:disabled),
+ .journal-header a,.journal-content a,.journal-content summary,
+ .journal-content select,.journal-content input:not([type=checkbox]):not([type=range]) {
+   transition:background-color 140ms ease-out,color 140ms ease-out,border-color 140ms ease-out,box-shadow 140ms ease-out;
+ }
+ .journal-content .related-grid>a,.journal-content .layout-gallery .layout-card {transition:background-color 160ms ease-out,border-color 160ms ease-out,box-shadow 160ms ease-out}
+ .journal-content .related-grid>a:hover,.journal-content .layout-gallery .layout-card:hover {box-shadow:0 3px 10px #28473513}
+ .journal-directory[open]>.journal-directory-grid,.quick-help[open]>div,.map-project-menu[open]>div {animation:workbench-pop 160ms cubic-bezier(.2,.75,.25,1) both}
+ .tool-finder[open],.layout-gallery[open] {animation:workbench-dialog 180ms cubic-bezier(.2,.75,.25,1) both}
+ .tool-finder[open]::backdrop,.layout-gallery[open]::backdrop {animation:workbench-backdrop 160ms ease-out both}
+ @keyframes workbench-pop {from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes workbench-dialog {from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+ @keyframes workbench-backdrop {from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce) {
+ .journal-content button,.journal-header button,.journal-header a,.journal-content a,.journal-content summary,.journal-content select,.journal-content input,
+ .journal-content .related-grid>a,.journal-content .layout-gallery .layout-card {transition:none!important}
+ .journal-directory[open]>.journal-directory-grid,.quick-help[open]>div,.map-project-menu[open]>div,.tool-finder[open],.layout-gallery[open],
+ .tool-finder[open]::backdrop,.layout-gallery[open]::backdrop {animation:none!important}
+}

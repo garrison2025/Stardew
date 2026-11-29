@@ -277,6 +277,13 @@ try{
               assert.ok(bounds.toolsTop>=bounds.mapBottom-1,'Editing tools must sit below the canvas');
               if(width>=1024)assert.ok(bounds.statusBottom>bounds.headingTop&&bounds.statusTop<bounds.headingBottom,'Planner title and status must share the desktop row');
             }
+            if(entry.slug!==''&&width>=1280){
+              const rail=page.getByRole('navigation',{name:'Tool categories'});
+              assert.ok(await rail.isVisible(),name+' desktop tool navigation');
+              assert.equal(await rail.locator('a').count(),pages.length);
+              assert.equal(await rail.locator('a[aria-current=page]').getAttribute('href'),entry.path);
+            }
+            if(entry.slug!==''&&width<1280)assert.equal(await page.getByRole('navigation',{name:'Tool categories',includeHidden:true}).isVisible(),false);
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' '+entry.path+' overflow');
           }
         }
