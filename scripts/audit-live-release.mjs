@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {assertProductionPage,canonicalFor} from './production-seo.mjs';
+import {inspectDomain} from './audit-domain.mjs';
+const revisionOf=html=>html.match(/<meta\s+name="build-revision"\s+content="([0-9a-f]{40})"/i)?.[1];
+const forbidden=/googlesyndication|adsterra|google-analytics/i;
+export async function auditRelease(identity,pages,expected,fetcher=fetch){
+ const origin=identity.canonicalOrigin;
+ assert.equal(new URL(origin).origin,origin);assert.equal(pages.length,16);
+ let revision=expected;
+ async function page(path,indexable){
+  const r=await fetcher(origin+path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
+  assert.equal(r.status,200,path+' status');const h=await r.text(),robots=r.headers.get('x-robots-tag')||'',csp=r.headers.get('content-security-policy')||'';
+  const actual=revisionOf(h);assert.ok(actual,path+' revision missing');revision??=actual;assert.equal(actual,revision,path+' mixed revision');
+  assert.match(csp,/connect-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);assert.doesNotMatch(h,forbidden);
+  if(indexable){assert.doesNotMatch(robots,/noindex|nofollow/i);assert.doesNotMatch(h,/type="file"/i);}
+  else {assert.match(h,/<meta name="robots" content="noindex,nofollow"/i);}
+  return h;
+ }
+ for(const p of pages){const html=await page(p.path,true);assertProductionPage(html,p,origin);const local=await page('/workspace'+p.path,false);assert.ok(local.includes('journal-workspace'));if(p.slug==='tracker')assert.ok(local.includes('Choose main save file'))}
+ for(const path of ['/about/','/contact/','/privacy/','/terms/'])await page(path,false);
+ const robots=await fetcher(origin+'/robots.txt');assert.equal(robots.status,200);const body=await robots.text();assert.doesNotMatch(body,/Disallow:\s*\/\s*$/m);assert.ok(body.includes('Sitemap: '+origin+'/sitemap.xml'));
+ const sitemap=await fetcher(origin+'/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),pages.map(p=>canonicalFor(p,origin)));
+ const domain=await inspectDomain(identity,revision,{fetcher});assert.equal(domain.websiteReady,true,'Contact/domain readiness failed');
+ return {origin,revision,publicPages:16,workspacePages:16,supportPages:4,sitemapUrls:16,indexDirectivesVerified:true,adsDisabled:true,domain};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const json=p=>JSON.parse(readFileSync(p,'utf8')),id=json('src/config/site-identity.json'),pages=json('src/config/pages.json');
+ const sha=process.argv[2];if(sha)assert.match(sha,/^[0-9a-f]{40}$/i);
+ console.log(JSON.stringify(await auditRelease(id,pages,sha),null,2));
+}

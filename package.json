@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build-pages.mjs",
     "build:workspace": "astro build --mode workspace",
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
@@ -22,7 +22,9 @@
     "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-include='src/lib/*.ts' --test tests/*.test.ts tests/*.test.mjs",
     "compile:local-farms": "node --experimental-strip-types scripts/compile-farm-data-layers.mjs",
     "audit:domain": "node scripts/audit-domain.mjs",
-    "build:isolation-rehearsal": "npm run build && node scripts/stage-workspace-isolation.mjs"
+    "build:isolation-rehearsal": "npm run build && node scripts/stage-workspace-isolation.mjs",
+    "build:preview": "astro build",
+    "audit:release": "node scripts/audit-live-release.mjs"
   },
   "dependencies": {
     "astro": "7.4.13",

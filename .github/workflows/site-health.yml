@@ -24,7 +24,11 @@ jobs:
           mkdir -p health-evidence
           node scripts/audit-domain.mjs > health-evidence/domain.json
           cat health-evidence/domain.json
-          node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com 2>&1 | tee health-evidence/live.txt
+          if [ "$(node -p \"require('./src/config/release.json').status\")" = production-approved ]; then
+            node scripts/audit-live-release.mjs 2>&1 | tee health-evidence/live.txt
+          else
+            node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com 2>&1 | tee health-evidence/live.txt
+          fi
           node scripts/audit-live-preview.mjs https://37d2f5dd.stardew-67b.pages.dev --revision 0da259b0f97d5cee33880bdeaf2b97ac5f494a54 2>&1 | tee health-evidence/rollback.txt
           node --input-type=module -e 'import fs from "node:fs"; const report=JSON.parse(fs.readFileSync("health-evidence/domain.json","utf8")); if(!report.websiteReady)throw Error("Domain readiness failed; inspect evidence");'
       - uses: actions/upload-artifact@v6
