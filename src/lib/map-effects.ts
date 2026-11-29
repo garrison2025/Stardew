@@ -18,8 +18,24 @@ export function paintEnvironment(c:CanvasRenderingContext2D,view:Camera,size:{w:
  if(weather!=='clear'){
  const rain=weather==='rain',count=particleCount(size.w,size.h);c.strokeStyle=rain?'#bddde9aa':'#f6fbf8b8';c.fillStyle='#f2fbf5d0';c.lineWidth=1;
  c.beginPath();for(let i=0;i<count;i++){const x=((hash(i,7)*size.w-seconds*(rain?35:12))%size.w+size.w)%size.w,y=(hash(i,9)*size.h+seconds*(rain?190:30+hash(i,10)*15))%size.h;if(rain){c.moveTo(x,y);c.lineTo(x-4,y+11)}else{const radius=1+Math.floor(hash(i,11)*2);c.fillRect(Math.round(x+Math.sin(seconds+i)*5),Math.round(y),radius,radius)}}if(rain)c.stroke();
- }else if(animateWater&&season!=='winter'){
- c.fillStyle=season==='autumn'?'#ebc46aab':'#dce99d99';for(let i=0;i<12;i++){const x=(hash(i,21)*size.w+seconds*12)%size.w,y=(hash(i,23)*size.h+Math.sin(seconds*.7+i)*13+size.h)%size.h;c.fillRect(Math.round(x),Math.round(y),2,1)}
+ }else if(animateWater){
+ // Screen-space ambient accents are limited to the visible map, not its chrome.
+ // Winter snow, autumn leaves, summer motes and spring petals are decorative.
+ const vw=right-left,vh=bottom-top,count=Math.min(26,Math.max(10,Math.floor(vw*vh/19000)));
+ const speed=season==='winter'?8:season==='autumn'?15:10;
+ for(let i=0;i<count;i++){
+  const drift=seconds*speed*(.65+hash(i,24)*.65);
+  const x=left+((hash(i,21)*vw+drift)%vw+vw)%vw;
+  const y=top+((hash(i,23)*vh+Math.sin(seconds*.65+i)*11+drift*(season==='summer'?.14:.4))%vh+vh)%vh;
+  const pulse=.55+.35*Math.sin(seconds*1.1+i);
+  c.globalAlpha=pulse;
+  c.fillStyle=season==='winter'?'#f6fbff':season==='autumn'?'#f4ca75':season==='summer'?'#fff3ad':'#ffd9e2';
+  const px=Math.round(x),py=Math.round(y);
+  c.fillRect(px,py,2,2);
+  if(season==='autumn'||season==='spring')c.fillRect(px+2,py-1,2,1);
+  if(season==='summer'){c.globalAlpha=pulse*.35;c.fillRect(px-1,py-1,4,4)}
+ }
+ c.globalAlpha=1;
  }
  c.restore()
 }
