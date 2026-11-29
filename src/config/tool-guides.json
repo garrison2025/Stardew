@@ -542,6 +542,10 @@
       [
         "Can I compare a Hill-top, Riverland or Four Corners layout?",
         "Yes. Compare their characteristics, select their terrain reference and open the farm-specific editable example. Eight farm types are included; these designs do not reproduce official artwork or dynamic obstacles."
+      ],
+      [
+        "Is the mountain farm the Hill-top Farm?",
+        "The eight standard farm choices include Hill-top Farm, not a separate Mountain Farm. If you mean the mining-oriented farm with cliffs and a quarry, select Hill-top above. The Mountain area north of town and modded farm layouts are different; this comparison does not cover those maps."
       ]
     ]
   },
