@@ -31,7 +31,7 @@ const painted = await standardCanvas.evaluate(sceneryColors);
 assert.ok(painted.field[0]>180&&painted.field[0]>painted.field[1]+28,`Expected warm field: ${painted.field}`);
 assert.ok(painted.pond[2]>painted.pond[0]+30&&painted.pond[1]>painted.pond[0]+30,`Expected teal pond: ${painted.pond}`);
 assert.ok(painted.woods.filter(([r,g])=>g>r+12).length>=3,`Expected green woods: ${painted.woods}`);
-await page.screenshot({path:'test-artifacts/standard-farm-scenery.png'});
+await page.screenshot({path:'test-artifacts/standard-farm-scenery.png'});await page.screenshot({path:'test-artifacts/illustrated-farm-spring.png'});
 await openPanel('Toggle map settings');
 const restrictionColors=page.getByLabel('Show restriction colors',{exact:true});
 assert.equal(await restrictionColors.isChecked(),false);

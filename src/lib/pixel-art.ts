@@ -19,6 +19,13 @@ function oval(c:Ctx,x:number,y:number,w:number,h:number,color:string){
 function pixel(c:Ctx,x:number,y:number,rows:string[],colors:Record<string,string>,scale=1){
  for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const col=colors[rows[j][i]];if(col)rect(c,x+i*scale,y+j*scale,scale,scale,col)}
 }
+// Original hand-authored rock silhouettes with distinct light-facing surfaces.
+const stoneShape=['..hhhh..','.hmmmml.','hmmlmmsl','hmmmmsdl','.sddsdd.','..dddd..'];
+function rock(c:Ctx,x:number,y:number,color:string,seed:number){
+ const d=shade(color,-38),s=shade(color,-17),m=shade(color,Math.round(seed*13)-5),h=shade(color,28),l=shade(color,9);
+ pixel(c,x,y,stoneShape,{d,s,m,h,l});
+}
+const blossomPalette=['#633c59','#a95d87','#d68eaf','#efb9d0','#fff0da'];
 function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:boolean,seed:number,p=palettes[season].leaf){
  oval(c,x+w*.07,y+h*.79,w*.91,h*.18,'#223c2d55');rect(c,x+w*.43,y+h*.54,w*.17,h*.38,'#60442e');rect(c,x+w*.44,y+h*.55,w*.07,h*.34,'#95704a');
  if(pine){
@@ -31,12 +38,23 @@ function foliage(c:Ctx,x:number,y:number,w:number,h:number,season:Season,pine:bo
   for(let j=0;j<10;j++){const xx=hash(j,seed,2),yy=hash(j,seed,3);if((xx-.5)**2+(yy-.4)**2<.12)rect(c,x+w*xx,y+h*yy,Math.max(1,w/12),1,p[4])}
  }
  if(!pine){
+  // Irregular clusters and individual highlights break up the circular silhouettes.
+  for(let j=0;j<24;j++){
+   const dx=hash(j,seed,81),dy=hash(j,seed,82);
+   if(((dx-.5)/.44)**2+((dy-.38)/.30)**2>1)continue;
+   const xx=x+w*dx,yy=y+h*dy,col=p[dy<.30?3:2];
+   rect(c,xx,yy,3,2,col);rect(c,xx+1,yy-1,2,1,p[3]);
+   if(j%3===0)rect(c,xx,yy,1,1,p[4]);
+  }
   // Small clusters of darker leaves give canopies depth without adding
   // any geometry to the placement model.
   for(let j=0;j<4;j++){const dx=hash(j,seed,61),dy=hash(j,seed,62);
    rect(c,x+w*(.22+dx*.52),y+h*(.48+dy*.19),Math.max(1,w*.09),1,p[1]);
   }
  }
+ // Bark and root accents are painted within the original visual silhouette.
+ rect(c,x+w*.48,y+h*.75,1,Math.max(2,h*.13),'#523c2c');
+ rect(c,x+w*.39,y+h*.91,w*.11,1,'#92704b');rect(c,x+w*.56,y+h*.90,w*.12,1,'#63472f');
  if(season==='winter'){for(let j=0;j<4;j++)rect(c,x+w*(.24+j*.12),y+h*(.17+(j%2)*.18),w*.18,2,p[4])}
 }
 function groundTone(x:number,y:number){
@@ -71,6 +89,12 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
    rect(c,px,py,T,T,shade(p.soil,Math.round(groundTone(x,y)*1.25+fine*.55+zone)));
    rect(c,fleckX,fleckY,2,1,shade(p.soil,-17));
    if(n<.28)rect(c,fleckX+1,fleckY+1,2,1,shade(p.soil,19));
+   // Small worn soil marks, pebbles and sparse shoots; these are paint only.
+   const mark=hash(x,y,83),mx=px+3+Math.floor(hash(x,y,84)*8),my=py+3+Math.floor(hash(x,y,85)*8);
+   if(mark<.10){rect(c,mx,my+2,4,1,shade(p.soil,-31));rect(c,mx+1,my,2,2,shade(p.soil,31));rect(c,mx+3,my+1,1,1,shade(p.soil,8))}
+   else if(mark<.19){rect(c,mx,my+2,4,1,shade(p.soil,-18));rect(c,mx+1,my,1,3,p.detail);rect(c,mx+2,my+1,2,1,shade(p.detail,21))}
+   else if(mark<.30){rect(c,mx,my,3,1,shade(p.soil,-11));rect(c,mx+3,my+1,1,2,shade(p.soil,-12));rect(c,mx,my+3,3,1,shade(p.soil,13))}
+   for(let j=0;j<2;j++)rect(c,px+Math.floor(hash(x,y,86+j)*15),py+Math.floor(hash(x,y,88+j)*15),1,1,shade(p.soil,j?10:-9));
   }
   if(t==='road'){rect(c,px,py,T,T,shade(p.road,Math.round(groundTone(x,y)*.55)));for(let j=0;j<5;j++)rect(c,px+Math.floor(hash(x,y,j+10)*14),py+Math.floor(hash(x,y,j+20)*14),1+(j%3===0?1:0),1,shade(p.road,j%2?12:-13))}
   if(t==='water'){
@@ -86,6 +110,8 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
     rect(c,seam,yy,1,3,shade(p.cliff,-29));
     rect(c,seam+1,yy,3,1,shade(p.cliff,17));
    }
+   // Interlocking, individually shaded stone faces replace the brick-wall look.
+   rock(c,px+1,py+1,p.cliff,n);rock(c,px+8,py+5,p.cliff,hash(x,y,90));rock(c,px+1,py+10,p.cliff,hash(x,y,91));
   }
  }
  // All four shore edges, corner joins, cliff faces and soft path margins.
@@ -117,6 +143,20 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
     if(south){rect(c,px+3,py+T-5,10,2,shallow);rect(c,px+start,py+T-5,4,1,foam)}
     if(west)rect(c,px+3,py+4,2,8,shallow);
     if(east)rect(c,px+T-5,py+4,2,8,shallow);
+    // Rocks and reeds hug the existing shore, never move the water boundary.
+    const stone=hash(x,y,92);
+    if(north&&stone<.72)rock(c,px+4,py,p.cliff,stone);
+    if(south&&stone<.55)rock(c,px+4,py+10,p.cliff,stone);
+    if(west&&stone<.48)rock(c,px,py+5,p.cliff,stone);
+    if(east&&stone<.48)rock(c,px+8,py+5,p.cliff,stone);
+    if(!north&&!south&&!west&&!east){
+     const depth=hash(Math.floor(x/3),Math.floor(y/3),93);
+     if(depth<.3)rect(c,px+2,py+2,12,12,shade(p.water,-12)+'44');
+     if(season!=='winter'&&stone<.085){
+      oval(c,px+4,py+4,7,5,'#477d46');rect(c,px+5,py+4,4,1,'#9cb65b');rect(c,px+8,py+6,3,1,p.water);
+      if(stone<.023){rect(c,px+5,py+3,3,2,'#eec3d6');rect(c,px+6,py+3,1,1,'#f7de94')}
+     }
+    }
    }
    if(t==='soil'||t==='road'){
     const texture=shade(t==='soil'?p.soil:p.road,-22);
@@ -137,7 +177,9 @@ export function drawTerrainArt(c:Ctx,map:FarmMap,season:Season,p=palettes[season
   const n=hash(x,y,5), offset=illustrated?Math.round(hash(x,y,21)*7)-3:Math.round(n*3);
   const treeWidth=22+Math.round(n*10),treeHeight=26+Math.round(hash(x,y,55)*12);
   const tint=Math.round((hash(x,y,57)-.5)*14),leaf=p.leaf.map(color=>shade(color,tint));
-  foliage(c,x*T-3+offset,y*T-8,treeWidth,treeHeight,season,n<.35,Math.floor(n*1000),leaf);
+  // Spring has a distinct blossom silhouette among evergreen and deciduous trees.
+  const flowering=illustrated&&season==='spring'&&n>=.35&&hash(x,y,94)<.19;
+  foliage(c,x*T-3+offset,y*T-8,treeWidth,treeHeight,season,n<.35,Math.floor(n*1000),flowering?blossomPalette:leaf);
  }
 }
 type CropShape='root'|'round'|'berry'|'leaf'|'stalk'|'flower'|'vine';
@@ -158,7 +200,7 @@ function crop(c:Ctx,id:string,color:string,season:Season){
  else pixel(c,2,2,['.....h......','..h..lh.....','.dhhhlhd....','..dhlhld....','.hldlhlh....','dhlhllhld...','.dhldlld....','..dldld.....','....dd......','....td......'],p);
 }
 function house(c:Ctx,w:number,h:number,id:string,color:string,glass:boolean,season:Season){
- const wall='#d4b17e',dark='#684f3b',roof=shade(color,-15),ridge=shade(color,25);
+ const wall='#d6ae77',dark='#604332',roof=shade(color,-15),ridge=shade(color,25);
  oval(c,0,h*.81,w,h*.18,'#263d2c60');rect(c,w*.08,h*.35,w*.84,h*.59,dark);rect(c,w*.11,h*.39,w*.78,h*.51,wall);
  for(let y=Math.round(h*.46);y<h*.9;y+=5){rect(c,w*.12,y,w*.76,1,'#9d774c');rect(c,w*.12,y+1,w*.76,1,'#ecd09a')}
  const silo=id==='game-silo';
@@ -171,12 +213,29 @@ function house(c:Ctx,w:number,h:number,id:string,color:string,glass:boolean,seas
   for(let xx=inset+((Math.floor(row/5)%2)*4);xx<w-inset-1;xx+=9)rect(c,xx,ry+row,1,2,shade(color,-35));
  }
  rect(c,w*.13,ry,w*.74,2,ridge);rect(c,1,ry+rh-1,w-2,3,dark);
+ // Front-facing gable with timber trim, deliberately original proportions.
+ if(id==='cottage'||id==='game-farmhouse'){
+  const peak=Math.round(w*.58),top=Math.round(h*.035),bottom=Math.round(h*.49),half=Math.round(w*.27);
+  for(let yy=top;yy<bottom;yy++){
+   const dx=Math.max(2,Math.floor(half*(yy-top)/(bottom-top)));
+   rect(c,peak-dx,yy,dx*2,1,shade(color,yy%5===0?15:-8));
+   if(dx>5){rect(c,peak-dx+1,yy,2,1,shade(color,-38));rect(c,peak+dx-3,yy,2,1,shade(color,-26))}
+  }
+  const gy=Math.round(h*.37);rect(c,peak-5,gy,10,9,'#614332');rect(c,peak-3,gy+2,6,5,'#8bc0c5');rect(c,peak,gy+2,1,5,'#e3bb7d');
+ }
  rect(c,3,ry+rh-3,w-6,1,shade(color,12));
  const barn=id.includes('barn'),coop=id.includes('coop'),shed=id.includes('shed'),doorW=w*(barn?.32:shed?.25:.17),dx=(w-doorW)/2,dy=h*.64;
  rect(c,dx-2,dy-2,doorW+4,h*.27+2,dark);rect(c,dx,dy,doorW,h*.26,barn?'#a76c49':'#79583c');if(barn||shed){rect(c,w*.5,dy,1,h*.26,'#d2a879');rect(c,dx+2,dy+3,doorW-4,1,'#d6ac7c')}
  for(const xx of [w*.19,w*.7]){const ww=Math.max(6,w*.12),yy=h*.62;rect(c,xx-1,yy-1,ww+2,10,dark);rect(c,xx,yy,ww,8,'#517c87');rect(c,xx+1,yy+1,ww-2,2,'#a3c4ba');rect(c,xx+ww/2,yy,1,8,'#e6c78e');rect(c,xx,yy+4,ww,1,'#e6c78e')}
  if(coop){rect(c,w*.12,h*.83,w*.18,3,'#b78e5f');for(let j=0;j<4;j++)rect(c,w*.12+j*2,h*.88+j,2,2,'#806044')}if(barn){rect(c,w*.43,ry+rh*.45,w*.14,Math.max(5,h*.08),dark);rect(c,w*.46,ry+rh*.47,w*.08,Math.max(3,h*.04),'#d7b680')}if(shed){rect(c,w*.12,h*.78,w*.17,h*.1,'#7a9b91');rect(c,w*.13,h*.78,w*.15,1,'#c4d5bb')}if(id==='cottage'||id==='game-farmhouse'){rect(c,w*.74,ry-3,w*.09,h*.16,'#8d6c53');rect(c,w*.72,ry-3,w*.13,3,'#c3a18a');rect(c,w*.39,h*.9,w*.23,3,'#ac946b')}
  if(glass){rect(c,w*.15,h*.16,w*.7,h*.31,'#7aafb1');for(let j=0;j<6;j++)rect(c,w*.16+j*w*.115,h*.16,1,h*.31,'#e2eee1');rect(c,w*.15,h*.3,w*.7,2,'#d7e8dd')}
+ if(id==='cottage'||id==='game-farmhouse'){
+  // Porch plank ends, door trim and shallow steps remain inside the sprite.
+  rect(c,w*.12,h*.87,w*.76,Math.max(2,h*.05),'#694931');rect(c,w*.14,h*.86,w*.72,2,'#d5a36b');
+  for(let xx=Math.round(w*.17);xx<w*.85;xx+=7)rect(c,xx,h*.89,1,Math.max(1,h*.04),'#765137');
+  for(let j=0;j<3;j++)rect(c,w*.40-j*2,h*.93+j,w*.20+j*4,1,j%2?'#d3ad79':'#987049');
+  rect(c,dx+doorW*.72,dy+h*.13,2,2,'#f0ca7b');
+ }
  if(season==='winter'){rect(c,w*.15,ry,w*.7,3,'#e9f0e6');rect(c,w*.22,ry+3,w*.5,2,'#d1e1df')}
 }
 function equipment(c:Ctx,id:string,art:string,color:string){
@@ -218,7 +277,9 @@ function starterStructure(c:Ctx,id:string,w:number,h:number,season:Season):boole
   for(let y=h*.43;y<h*.84;y+=h*.17)rect(c,w*.10,y,w*.80,2,'#d8e8d7');
   for(let x=w*.20;x<w*.82;x+=w*.18)oval(c,x,h*.58,w*.10,h*.12,'#507e55');
   rect(c,w*.43,h*.68,w*.14,h*.24,'#3b605c');rect(c,w*.47,h*.71,w*.06,h*.17,'#aed3c3');
-  rect(c,w*.07,h*.87,w*.86,h*.05,'#b3a08a');if(snow)rect(c,w*.28,h*.12,w*.44,3,'#e9f2eb');return true;
+  for(let k=0;k<3;k++){const xx=w*(.20+k*.22);rect(c,xx,h*.34,2,h*.11,'#c9eeec');rect(c,xx+2,h*.34,Math.max(2,w*.09),1,'#e0f3e8')}
+  rect(c,w*.07,h*.87,w*.86,h*.05,'#b3a08a');for(let x=Math.round(w*.10);x<w*.88;x+=7){rect(c,x,h*.89,5,1,'#796d5c');rect(c,x,h*.87,5,1,'#d5c4a6')}
+  if(snow)rect(c,w*.28,h*.12,w*.44,3,'#e9f2eb');return true;
  }
  return false;
 }

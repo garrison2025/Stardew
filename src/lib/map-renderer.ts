@@ -6,9 +6,9 @@ import {referenceScenery} from './reference-scenery';
 export {TILE,drawLighting} from './pixel-art';
 export type {Light} from './pixel-art';
 const sceneryPalettes: Record<Season, TerrainPalette> = {
- spring: {grass:['#789c51','#8bad60','#9bbc6d'],leaf:['#204837','#315e3f','#4e824a','#7ca457','#c1cf77'],soil:'#c6a374',water:'#3c8e9d',bank:'#d0b080',road:'#deca9e',cliff:'#8b806b',detail:'#5e8748'},
- summer: {grass:['#799646','#8da853','#a2b966'],leaf:['#214d36','#365f3c','#548248','#7ca64f','#b9cb6c'],soil:'#d4ae71',water:'#377f98',bank:'#c5ac76',road:'#d8c08d',cliff:'#8b7d65',detail:'#5b833b'},
- autumn: {grass:['#ad934c','#bda45e','#d0b770'],leaf:['#62432d','#955232','#b76a37','#d89c4b','#efd17b'],soil:'#c5a071',water:'#518d9e',bank:'#c9ae81',road:'#dec392',cliff:'#897665',detail:'#91763e'},
+ spring: {grass:['#679d41','#7fb74e','#9aca66'],leaf:['#244a31','#3a7138','#579a43','#84ba55','#c4da7e'],soil:'#d9aa60',water:'#3a8caa',bank:'#bd8a49',road:'#ddbd83',cliff:'#997443',detail:'#477e37'},
+ summer: {grass:['#609143','#78aa4c','#99c25f'],leaf:['#1c4937','#326b3d','#509148','#80b550','#c0d56c'],soil:'#dfb66b',water:'#327f9e',bank:'#c29956',road:'#e4c58b',cliff:'#91754d',detail:'#4a8037'},
+ autumn: {grass:['#b8a14c','#c6ac5c','#d5bc72'],leaf:['#70432c','#9e542d','#c47a36','#e2a64e','#f3d47c'],soil:'#d2a367',water:'#4e8fa6',bank:'#bf9359',road:'#e0bb83',cliff:'#93714d',detail:'#8c7334'},
  winter: {grass:['#bfd1d0','#c8dbd9','#d1dfd9'],leaf:['#284c50','#3d6868','#688487','#9ab4b1','#dfe9df'],soil:'#adb9ba',water:'#6496a4',bank:'#a9b8b3',road:'#c3cacc',cliff:'#697a7e',detail:'#829f9c'},
 };
 

@@ -27,3 +27,11 @@ test('forest edge texture adds deterministic in-tile shading without altering le
  assert.ok(calls.some(({color,box})=>color==='#244a3226'&&box[0]===48&&box[1]===48&&box[2]===2&&box[3]===16));
  assert.equal(JSON.stringify(map),before);
 });
+
+test('illustrated spring includes flowering canopy pixels while seasons and terrain rules remain independent',()=>{
+ const map=blankLocalMap(24,24);map.tiles.fill('forest');const snapshot=JSON.stringify(map);
+ const colors=new Set<string>();const recorder={fillStyle:'',fillRect(){colors.add(recorder.fillStyle)}};
+ const c=recorder as unknown as CanvasRenderingContext2D;const palette={...palettes.spring,leaf:[...palettes.spring.leaf]};
+ drawTerrainArt(c,map,'spring',palette);assert.ok(colors.has('#efb9d0'));assert.ok(colors.has('#fff0da'));assert.equal(JSON.stringify(map),snapshot);
+ colors.clear();drawTerrainArt(c,map,'summer',{...palettes.summer});assert.ok(!colors.has('#efb9d0'));assert.equal(JSON.stringify(map),snapshot);
+});
