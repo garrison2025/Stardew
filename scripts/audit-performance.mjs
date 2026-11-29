@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {readFile,stat,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
+import {MOBILE_BUDGET,performanceViolations} from './performance-budget.mjs';
 const root=resolve('dist');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const pages=JSON.parse(await readFile('src/config/pages.json','utf8'));
@@ -47,6 +48,6 @@ try{
  assert.equal(rows.length,pages.length*2);
  const summary=rows.filter(r=>r.profile==='mobile-lab').sort((a,b)=>b.hydratedMs-a.hydratedMs).slice(0,5).map(({path,hydratedMs,lcp,cls})=>({path,hydratedMs,lcp,cls}));
  await mkdir('test-artifacts',{recursive:true});
- await writeFile('test-artifacts/performance-lab.json',JSON.stringify({schema:1,revision:process.env.GITHUB_SHA||null,method:'Chromium cold local build, one run per route/profile; 4x CPU and 1.6Mbps down/0.75Mbps up/80ms latency mobile; 1s observation after hydration. LCP/CLS/long tasks are diagnostic, no field CWV or INP claim.',rows,slowestMobileHydration:summary},null,2));
- console.log('Performance report recorded; time thresholds are informational, not release approvals.');
+ const violations=performanceViolations(rows);await writeFile('test-artifacts/performance-lab.json',JSON.stringify({schema:1,budget:MOBILE_BUDGET,violations,revision:process.env.GITHUB_SHA||null,method:'Chromium cold local build, one run per route/profile; 4x CPU and 1.6Mbps down/0.75Mbps up/80ms latency mobile; 1s observation after hydration. LCP/CLS/long tasks are diagnostic, no field CWV or INP claim.',rows,slowestMobileHydration:summary},null,2));
+ console.log(JSON.stringify({mobileBudget:MOBILE_BUDGET,violations}));assert.deepEqual(violations,[],'Mobile lab performance regression (not field metrics)');
 }finally{await browser?.close();server.close()}
