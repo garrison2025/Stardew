@@ -25,6 +25,8 @@ try{
  write('src/lib/reference-scenery.ts',"import type {FarmMap} from './map-model.ts';\nexport function referenceScenery(map:FarmMap):FarmMap{return map;}\n");
  edit('src/lib/layout-presets.ts',"import {builtinFarmPlan} from './builtin-farm-preview.ts';","import {FARM_TEMPLATE_LINKS} from './farm-templates.ts';");
  edit('src/lib/layout-presets.ts',"const plan=builtinFarmPlan('local-starplan-'+p.farm,season,true);","const plan={...newPlan(FARM_TEMPLATE_LINKS[p.farm].id),season};");
+ edit('src/lib/layout-presets.ts',"Retain the starter coop and fences, add barn, silo and small irrigated field.","Practice placing a barn, silo and small irrigated field.");
+ edit('src/lib/layout-presets.ts',"Keep starter coop; add modeled livestock buildings and production markers.","Practice placing livestock buildings and production markers.");
  edit('src/ui/LayoutGallery.tsx',"import {BUILTIN_FARMS} from '../lib/builtin-farm-preview';","import {FARM_TEMPLATE_LINKS} from '../lib/farm-templates';");
  edit('src/ui/LayoutGallery.tsx',"mapId:BUILTIN_FARMS[e.farm].id,group:BUILTIN_FARMS[e.farm].name","mapId:FARM_TEMPLATE_LINKS[e.farm].id,group:FARM_TEMPLATE_LINKS[e.farm].farm+' practice'");
  edit('src/ui/MapStudio.tsx',"const starterPlan = () => builtinFarmPlan(STANDARD_FARM, 'spring', true);","const starterPlan = () => demoPlan('orchard');");

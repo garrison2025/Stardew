@@ -15,8 +15,10 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --no-audit --no-fund
       - run: node scripts/build-commercial-candidate.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser-commercial-candidate.mjs
       - uses: actions/upload-artifact@v6
-        if: success()
+        if: always()
         with:
           name: independent-terrain-candidate
           path: dist-commercial-candidate/
