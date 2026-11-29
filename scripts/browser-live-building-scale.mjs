@@ -168,26 +168,36 @@ try{
      const color=(im,x,y)=>{const p=(y*im.w+x)*4;return im.p.slice(p,p+3)};
      const eq=(x,y)=>x.every((v,i)=>v===y[i]);
      return specimens.map(([label,id,w,h,ax,ay,bx,by])=>{
-      let both=0,matching=0,controlled=0,controlledMismatch=0;
-      // Compare changed native output, separately controlling for the ground.
-      // Translucent art and shadows over different ground colors need not have
-      // identical RGB. Where both original backgrounds match, identical sprites
-      // must produce exactly the same composited pixel.
+      let both=0,union=0,matching=0,maskMismatch=0,compositeMismatch=0,maxResidual=0;
+      // The native sprite should change the same footprint pixels on both
+      // grounds. For a common foreground and opacity, composited colors obey
+      // (u-v)=(1-alpha)*(base1-base2), apart from 8-bit rounding.
+      // Compare the complete changed mask and the RGB vector, not only the
+      // rare points where two independently textured grounds happen to match.
       for(let y=-48;y<h*16;y++)for(let x=-3;x<w*16+3;x++){
        const x1=ax*16+x,y1=ay*16+y,x2=bx*16+x,y2=by*16+y;
        const u=color(b,x1,y1),v=color(b,x2,y2),base1=color(a,x1,y1),base2=color(a,x2,y2);
-       if(eq(u,base1)||eq(v,base2))continue;
-       both++;if(eq(u,v))matching++;
-       if(eq(base1,base2)){controlled++;if(!eq(u,v))controlledMismatch++;}
+       const changed=(p,q)=>p.some((c,i)=>Math.abs(c-q[i])>3);
+       const c1=changed(u,base1),c2=changed(v,base2);
+       if(!c1&&!c2)continue;
+       union++;
+       if(c1!==c2)maskMismatch++;
+       if(c1&&c2){both++;if(eq(u,v))matching++;}
+       const db=Array.from(base1,(c,i)=>c-base2[i]),du=Array.from(u,(c,i)=>c-v[i]);
+       const denom=db.reduce((n,c)=>n+c*c,0);
+       const t=denom?Math.max(0,Math.min(1,db.reduce((n,c,i)=>n+c*du[i],0)/denom)):0;
+       const residual=Math.max(...du.map((c,i)=>Math.abs(c-db[i]*t)));
+       maxResidual=Math.max(maxResidual,residual);if(residual>2)compositeMismatch++;
       }
-      return {id,label,footprint:[w,h],both,matching,controlled,controlledMismatch};
+      return {id,label,footprint:[w,h],both,union,matching,maskMismatch,compositeMismatch,maxResidual};
      });
     },{before:'data:image/png;base64,'+before.toString('base64'),after:'data:image/png;base64,'+after.toString('base64'),specimens});
     console.log(JSON.stringify({additional}));
     for(const row of additional){
      assert.ok(row.matching>=25,row.id+' insufficient matching native art: '+JSON.stringify(row));
-     assert.ok(row.controlled>=8,row.id+' insufficient equal-ground pixel coverage: '+JSON.stringify(row));
-     assert.equal(row.controlledMismatch,0,row.id+' duplicated art differs on the same ground color: '+JSON.stringify(row));
+     assert.ok(row.union>=25,row.id+' insufficient changed-pixel coverage: '+JSON.stringify(row));
+     assert.equal(row.maskMismatch,0,row.id+' duplicated silhouette differs: '+JSON.stringify(row));
+     assert.equal(row.compositeMismatch,0,row.id+' duplicated composited color differs: '+JSON.stringify(row));
     }
     await page.screenshot({path:'live-mobile-evidence/additional-object-art-screen.png'});
    }
