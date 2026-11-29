@@ -78,7 +78,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   </div>
  </div>
 </header>
-<main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
+<main id="main" tabindex="-1" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
  {page.slug!==''&&<aside class="journal-rail" aria-label="Tool navigation">
   <div class="studio-rail-heading"><span>WORKSPACE</span><small>16 free tools</small></div><nav aria-label="Tool categories">
    {groups.map(group=><section class="rail-group"><h2>{group}</h2>

@@ -355,8 +355,8 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  async function load(file:File,mapOnly:boolean){try{if(file.size>2*1024*1024)throw Error('File too large');const json=JSON.parse(await file.text());commit(mapOnly?{schema:2,map:decodeMap(json),season:plan.season,objects:[]}:decodePlan(json));setSelection(new Set());setMessage('Imported local file');setError('')}catch(e){setError(String(e))}}
  function png(){const c=document.createElement('canvas');c.width=plan.map.w*TILE;c.height=plan.map.h*TILE;const ctx=c.getContext('2d');if(!ctx)return;drawTerrain(ctx,plan.map,plan.season);imageLayer(ctx,false);if(maskVisible)drawRestrictionLayer(ctx,plan.map,restrictionLayer);drawObjects(ctx,plan,new Set(),water,grid,null,true,atlas,protectedTiles,junimoReport?.tiles,gardenReport);drawLighting(ctx,plan.map,light);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='original-farm-scene.png';a.click()}
  const practiceCatalog=showPracticeObjects||plan.map.source==='original';
- const catalog=practiceCatalog?ITEMS:ITEMS.filter(entry=>!PRACTICE_OBJECTS.has(entry.id));
- const categories=['All',...new Set(catalog.map(i=>i.category))],results=catalog.filter(i=>(category==='All'||i.category===category)&&i.name.toLowerCase().includes(query.trim().toLowerCase()));
+ const catalog=useMemo(()=>practiceCatalog?ITEMS:ITEMS.filter(entry=>!PRACTICE_OBJECTS.has(entry.id)),[practiceCatalog]);
+ const categories=useMemo(()=>['All',...new Set(catalog.map(i=>i.category))],[catalog]),results=useMemo(()=>catalog.filter(i=>(category==='All'||i.category===category)&&i.name.toLowerCase().includes(query.trim().toLowerCase())),[catalog,category,query]);
  const linkedRoomCount=sharePreview?.objects.filter(o=>o.interior!==undefined).length??0;
  const shareConfirmation=sharePreview&&<div className="map-confirm">
   {incomingShare&&<SharedMapPreview plan={sharePreview}/>}
@@ -369,8 +369,8 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  const categoryControls=<div className="map-category-nav" role="group" aria-label="Object categories">
     {browseCategories.map(name=><button key={name} aria-label={'Browse '+name} aria-controls="map-object-library" aria-pressed={catalogOpen&&category===name} onClick={event=>openCatalog(event.currentTarget,name)}>{name}</button>)}
    </div>;
- const quickItems=[...new Set([item,...recent,...catalog.filter(i=>/sprinkler|scarecrow|chest|path/i.test(i.name)).map(i=>i.id)])].filter(id=>catalog.some(i=>i.id===id)).slice(0,4);
- const quickControls=<div className="map-quickbar" aria-label="Quick planning controls">
+ const quickItems=useMemo(()=>{const available=new Set(catalog.map(i=>i.id));return [...new Set([item,...recent,...catalog.filter(i=>/sprinkler|scarecrow|chest|path/i.test(i.name)).map(i=>i.id)])].filter(id=>available.has(id)).slice(0,4)},[item,recent,catalog]);
+ const quickControls=<div className="map-quickbar" role="group" aria-label="Quick planning controls">
  <button className="quick-brush" disabled={!ready||saving} onClick={event=>openCatalog(event.currentTarget)}><ItemIcon id={item} season={plan.season} atlas={atlas}/><span><small>Current brush · /</small><strong>{current.name}</strong></span><span aria-hidden="true">⌕</span></button>
  {workspace&&<button disabled={!ready||saving||imagePending} onClick={()=>screenshotInput.current?.click()}>Use farm screenshot</button>}
  <label>Landscape<select aria-label="Quick landscape" value={plan.map.source==='original'||BUILTIN_FARMS.some(f=>f.id===plan.map.id)?plan.map.id:''} disabled={!ready||saving} onChange={e=>{if(e.target.value&&e.target.value!==plan.map.id){setPendingMap(e.target.value)}}}><option value="" disabled>Local terrain</option><optgroup label="Vanilla terrain references (preview)">{BUILTIN_FARMS.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</optgroup><optgroup label="Original practice landscapes">{MAPS.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</optgroup></select></label>

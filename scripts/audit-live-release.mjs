@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {assertProductionPage,canonicalFor} from './production-seo.mjs';
 import {inspectDomain} from './audit-domain.mjs';
 const revisionOf=html=>html.match(/<meta\s+name="build-revision"\s+content="([0-9a-f]{40})"/i)?.[1];
-const forbidden=/googlesyndication|adsterra|google-analytics/i;
+const forbidden=/googlesyndication|adsterra|google-analytics|static\.cloudflareinsights\.com|data-cf-beacon|\/cdn-cgi\/rum/i;
 export async function auditRelease(identity,pages,expected,fetcher=fetch,publication=null){
  const origin=identity.canonicalOrigin;
  assert.equal(new URL(origin).origin,origin);assert.equal(pages.length,16);
@@ -13,7 +13,7 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
   const r=await fetcher(origin+path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
   assert.equal(r.status,200,path+' status');const h=await r.text(),robots=r.headers.get('x-robots-tag')||'',csp=r.headers.get('content-security-policy')||'';
   const actual=revisionOf(h);assert.ok(actual,path+' revision missing');revision??=actual;assert.equal(actual,revision,path+' mixed revision');
-  assert.match(csp,/connect-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);assert.doesNotMatch(h,forbidden);
+  assert.match(csp,/script-src 'self'(?: 'unsafe-inline')?;/);assert.match(r.headers.get('cache-control')||'',/\bno-transform\b/i,path+' edge transformations must be disabled');assert.match(csp,/connect-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);assert.doesNotMatch(h,forbidden);
   if(indexable){assert.doesNotMatch(robots,/noindex|nofollow/i);assert.doesNotMatch(h,/type="file"/i);}
   else {assert.match(h,/<meta name="robots" content="noindex,nofollow"/i);}
   return h;
@@ -25,7 +25,7 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
  const sitemap=await fetcher(origin+'/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),indexed.map(p=>canonicalFor(p,origin)));
  // Verify the same deployed revision on the retained Pages alias without redirecting or migrating local records.
  const alias=await fetcher(identity.pagesOrigin+indexed[0].path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
- assert.equal(alias.status,200,'Pages alias status');assert.equal(revisionOf(await alias.text()),revision,'Pages alias revision');assert.match(alias.headers.get('x-robots-tag')||'',/\bnoindex\b/i,'Pages alias must not be indexed');
+ assert.equal(alias.status,200,'Pages alias status');const aliasHtml=await alias.text();assert.equal(revisionOf(aliasHtml),revision,'Pages alias revision');assert.doesNotMatch(aliasHtml,forbidden);assert.match(alias.headers.get('x-robots-tag')||'',/\bnoindex\b/i,'Pages alias must not be indexed');
  const domain=await inspectDomain(identity,revision,{fetcher});assert.equal(domain.websiteReady,true,'Contact/domain readiness failed');
  return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,pagesAliasNoindexVerified:true,adsDisabled:true,domain};
 }
