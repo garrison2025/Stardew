@@ -47,6 +47,14 @@ try{
     if(page.slug==='tracker')assert.ok(local.includes('Choose main save file'));
     assert.doesNotMatch(html,/type="file"/i);
   }
+  // The actual Pages entry point must fail closed, and the standard dist must be
+  // the indexable output when an approved main build is deliberately rehearsed.
+  const pagesBuild=spawnSync(process.execPath,['scripts/build-pages.mjs'],{cwd:root,encoding:'utf8',env:{...process.env,CF_PAGES:'1',CF_PAGES_BRANCH:'main'}});
+  assert.equal(pagesBuild.status,0,pagesBuild.stderr||pagesBuild.stdout);
+  const identity=await readJson(join(root,'src/config/site-identity.json'));
+  const deployed=await readFile(join(root,'dist','sitemap.xml'),'utf8');
+  assert.deepEqual([...deployed.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),pages.map(p=>identity.canonicalOrigin+p.path));
+  const home=await readFile(join(root,'dist','index.html'),'utf8');assertProductionPage(home,pages[0],identity.canonicalOrigin);
   console.log('Production rehearsal: unapproved build rejected; all 16 built pages, sitemap, robots and nonindexable workspace routes verified on a single example origin.');
 }finally{
   await rm(root,{recursive:true,force:true});

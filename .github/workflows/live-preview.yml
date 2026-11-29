@@ -34,6 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p live-evidence
+          RELEASE_MODE=$(node -p "require('./src/config/release.json').status")
+          if [ "$RELEASE_MODE" = production-approved ]; then PUBLIC_ORIGIN=$(node -p "require('./src/config/site-identity.json').canonicalOrigin"); export PUBLIC_ORIGIN; fi
           args=("$PUBLIC_ORIGIN")
           if [ -n "$EXPECTED_REVISION" ]; then args+=(--revision "$EXPECTED_REVISION"); fi
           if [ "$EVENT_NAME" = push ]; then
@@ -61,7 +63,11 @@ jobs:
               sleep 20
             done
           fi
-          node scripts/audit-live-preview.mjs "${args[@]}" 2>&1 | tee live-evidence/audit.txt
+          if [ "$RELEASE_MODE" = production-approved ]; then
+            node scripts/audit-live-release.mjs "$EXPECTED_REVISION" 2>&1 | tee live-evidence/audit.txt
+          else
+            node scripts/audit-live-preview.mjs "${args[@]}" 2>&1 | tee live-evidence/audit.txt
+          fi
       - name: Custom domain and mail DNS evidence (read-only)
         if: always()
         env:

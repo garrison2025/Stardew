@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync,rmSync,cpSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {approvedOrigins} from './production-seo.mjs';
+// GitHub/local builds and Cloudflare branch previews never become indexable.
+// On Cloudflare main, use the reviewed release config, never an env-only bypass.
+export function pagesBuildMode(release,env){
+ if(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&release.status==='production-approved')return 'production';
+ return 'preview';
+}
+export function runPagesBuild(env=process.env){
+ const json=p=>JSON.parse(readFileSync(p,'utf8'));
+ const release=json('src/config/release.json'),pages=json('src/config/pages.json'),identity=json('src/config/site-identity.json');
+ const mode=pagesBuildMode(release,env);
+ if(mode==='production')approvedOrigins(release,pages,identity.canonicalOrigin);
+ const child=spawnSync(process.platform==='win32'?'npm.cmd':'npm',['run',mode==='production'?'build:production':'build:preview'],{stdio:'inherit',env:{...env,PUBLIC_SITE_ORIGIN:identity.canonicalOrigin,PUBLIC_WORKSPACE_ORIGIN:identity.canonicalOrigin,PUBLIC_APPROVED_RELEASE:'0'}});
+ assert.equal(child.status,0,'Pages '+mode+' build failed');
+ if(mode==='production'){rmSync('dist',{recursive:true,force:true});cpSync('dist-production','dist',{recursive:true});}
+ console.log('Pages output dist: '+mode+'; ads disabled, original data preserved.');
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)runPagesBuild();
