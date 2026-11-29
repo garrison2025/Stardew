@@ -21,18 +21,27 @@ import FarmPlannerPage from '../ui/FarmPlannerPage';
 import '../styles/global.css';
 import '../styles/planner.css';
 import '../styles/field-journal.css';
-export function getStaticPaths(){return pages.map(page=>({params:{route:page.slug||undefined},props:{page}}))}
-const {page}=Astro.props;
+export function getStaticPaths(){
+ const legacy=import.meta.env.MODE==='workspace';
+ const roots=pages.map(page=>({params:{route:page.slug||undefined},props:{page,workspace:legacy,prefix:''}}));
+ // The guarded production rehearsal still tests the historical split-origin
+ // contract. The deployable preview integrates all local tools on one host.
+ if(legacy||import.meta.env.PUBLIC_APPROVED_RELEASE==='1')return roots;
+ return [...roots,...pages.map(page=>({params:{route:['workspace',page.slug].filter(Boolean).join('/')},props:{page,workspace:true,prefix:'/workspace'}}))];
+}
+const {page,workspace,prefix}=Astro.props;
+const toolPath=(path:string)=>prefix+path;
 const guide=toolGuides[page.slug as keyof typeof toolGuides];
 const evidence=toolEvidence.tools[page.slug as keyof typeof toolEvidence.tools];
 const nextTasks=seoTasks[page.slug as keyof typeof seoTasks];
 const catalogue=['crafting','cooking','shipping','fishing'].includes(page.slug)?CATALOGS[page.slug as CatalogKind]:undefined;
-const workspace=import.meta.env.MODE==='workspace';
 const approvedPublic=!workspace&&import.meta.env.PUBLIC_APPROVED_RELEASE==='1'&&release.status==='production-approved'&&release.rightsApproved&&release.dataApproved&&release.fixturesApproved&&release.serpApproved&&page.releaseStatus==='approved'&&page.indexable;
 function validOrigin(value:unknown){if(typeof value!=='string'||!value)return undefined;try{const u=new URL(value);return u.protocol==='https:'&&u.pathname==='/'&&!u.search&&!u.hash&&!u.username&&!u.password?u.origin:undefined}catch{return undefined}}
 const publicOrigin=validOrigin(import.meta.env.PUBLIC_SITE_ORIGIN);
 const workspaceOrigin=validOrigin(import.meta.env.PUBLIC_WORKSPACE_ORIGIN);
-const workspaceUrl=!workspace&&workspaceOrigin&&workspaceOrigin!==publicOrigin?new URL(page.path,workspaceOrigin).href:undefined;
+const workspaceUrl=workspace?undefined:import.meta.env.PUBLIC_APPROVED_RELEASE==='1'?(workspaceOrigin&&workspaceOrigin!==publicOrigin?new URL(page.path,workspaceOrigin).href:undefined):'/workspace'+page.path;
+const pageTitle=prefix?page.title+' · Local workspace':page.title;
+const pageDescription=prefix?page.description+' Local workspace: save progress on this device.':page.description;
 const revision=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||'';
 const buildRevision=/^[0-9a-f]{40}$/i.test(revision)?revision:undefined;
 const groups=['Plan','Calculate','Progress','Collect'];
@@ -45,7 +54,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <html lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{page.title}</title><meta name="description" content={page.description}/>
+<title>{pageTitle}</title><meta name="description" content={pageDescription}/>
 <meta name="robots" content="noindex,nofollow"/>{buildRevision&&<meta name="build-revision" content={buildRevision}/>}
 <meta name="theme-color" content="#FDFBF5"/>
 <meta property="og:title" content={page.title}/><meta property="og:description" content={page.description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Field &amp; Farm"/><meta property="og:locale" content="en_US"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content={page.title}/><meta name="twitter:description" content={page.description}/>
@@ -56,13 +65,13 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <div class:list={['journal-shell',page.slug===''?'journal-home':'',workspace?'journal-workspace':'']}>
 <header class="journal-header">
  <div class="journal-nav">
-  <a class="journal-brand" href="/"><span class="journal-brandmark" aria-hidden="true">✿</span><span>Field <i>&amp;</i> Farm</span></a>
+  <a class="journal-brand" href={toolPath("/")}><span class="journal-brandmark" aria-hidden="true">✿</span><span>Field <i>&amp;</i> Farm</span></a>
   <nav aria-label="Main tools">
-   {pages.filter(p=>['','crop-calculator','tracker'].includes(p.slug)).map(p=><a href={p.path} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}
+   {pages.filter(p=>['','crop-calculator','tracker'].includes(p.slug)).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}
   </nav>
   <div class="journal-actions">
    <details class="journal-directory"><summary>All tools <span aria-hidden="true">⌄</span></summary>
-    <nav class="journal-directory-grid" aria-label="All tools">{groups.map(group=><div><strong>{group}</strong>{pages.filter(p=>p.group===group).map(p=><a href={p.path} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}</div>)}</nav>
+    <nav class="journal-directory-grid" aria-label="All tools">{groups.map(group=><div><strong>{group}</strong>{pages.filter(p=>p.group===group).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}</div>)}</nav>
    </details>
    <button class="tool-finder-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="tool-finder" data-tool-finder-open aria-label="Find a tool"><span aria-hidden="true" class="journal-search-icon"></span><span>Find a tool</span><kbd aria-hidden="true">Ctrl K</kbd></button>
   </div>
@@ -72,7 +81,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  {page.slug!==''&&<aside class="journal-rail" aria-label="Tool navigation">
   <nav aria-label="Tool categories">
    {groups.map(group=><section class="rail-group"><h2>{group}</h2>
-    {pages.filter(p=>p.group===group).map(p=><a href={p.path} aria-current={p.path===page.path?'page':undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg><span>{short(p)}</span></a>)}
+    {pages.filter(p=>p.group===group).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg><span>{short(p)}</span></a>)}
    </section>)}
   </nav>
  </aside>}
@@ -80,18 +89,19 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  <div class:list={[page.slug===''&&!workspace&&'map-first-heading']}>
  <header class:list={['journal-intro', 'journal-'+page.group.toLowerCase()]}>
   <div class="journal-intro-copy">
-   {page.slug!==''&&<p class="journal-crumb"><a href="/">Tools</a><span aria-hidden="true">/</span>{short(page)}</p>}
+   {page.slug!==''&&<p class="journal-crumb"><a href={toolPath("/")}>Tools</a><span aria-hidden="true">/</span>{short(page)}</p>}
    <h1>{page.h1}</h1>
    {(page.slug!==''||workspace)&&<p>{page.description}</p>}
   </div>
   <div class="journal-emblem" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={selectedIcon}/></svg></div>
  </header>
  <div class="journal-tool-meta">
-  <span><i aria-hidden="true"></i>{workspace?'Private workspace':approvedPublic?'Public toolkit':'Development preview'}</span>
-  {!workspace&&workspaceUrl&&<a href={workspaceUrl}>{page.slug?'Open private workspace':'Use my farm screenshot'} <span aria-hidden="true">↗</span></a>}
+  <span><i aria-hidden="true"></i>{workspace?'Local workspace':approvedPublic?'Public toolkit':'Development preview'}</span>
+  {!workspace&&workspaceUrl&&<a href={workspaceUrl}>{page.slug?'Open local workspace':'Use my farm screenshot'} <span aria-hidden="true">↗</span></a>}{prefix&&<a href={page.path}>Back to public tool <span aria-hidden="true">↗</span></a>}
  </div>
  </div>
-{page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the separate private workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}</section>}
+{workspace&&page.slug==='tracker'&&<section class="workspace-entry" aria-label="Workspace migration"><div><h2>{prefix?'Move saved farm data from the old site':'Export before moving to the new workspace'}</h2><p>Browser storage does not transfer between websites. Export a backup for each farm profile from the old site, then select or create the corresponding profile here and restore its backup. Restoring replaces records only in the selected farm; keep your exported files.</p><small>No automatic transfer or upload. Do not delete the old site or its browser data until you verify your backups.</small></div><a href={prefix?'https://stardew-local-workspace.pages.dev/tracker/':'https://stardew-67b.pages.dev/workspace/tracker/'}>{prefix?'Open old workspace to export':'Open new workspace'}</a></section>}
+{page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the local workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}</section>}
 {page.slug===''&&<FarmPlannerPage workspace={workspace} client:load/>}
 {page.slug===''&&!workspace&&<p class="map-first-description">{page.description}</p>}
 {page.slug==='crop-calculator'&&<CropRoute workspace={workspace} client:load/>}
@@ -115,8 +125,8 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   <p>{evidence.limitations}</p>
   <p>Game references: {evidence.sources.map(({label,url},index)=><>{index>0&&' · '}<a href={url}>{label}</a></>)}. Tool reference: Stardew Valley {toolEvidence.referenceVersion}.</p>
 </div><div class="tool-faq"><h3>Frequently asked questions</h3>{guide.faq.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div><details class="version-details"><summary>Game version &amp; preview limitations</summary><p>1.6: {release.adapters['1.6']}. 1.7: {release.adapters['1.7']}. {approvedPublic?'See the tool-specific supported version and limitations.':'Approved data and independent test fixtures are required before production release.'}</p></details></section>
-<section class="guide" aria-labelledby="next-task-heading"><div class="guide-header"><h2 id="next-task-heading">What to do next</h2></div><div class="guide-steps">{nextTasks.map(([heading,body,href])=><div><h3><a href={href}>{heading}</a></h3><p>{body}</p></div>)}</div></section>
-<section class="related"><h2>Related tools</h2><div class="related-grid">{(related.length?related:pages.filter(p=>p.group===page.group&&p.slug!==page.slug)).map(p=><a href={p.path}><span class="related-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg></span><div><strong>{short(p)}</strong><small>{p.description}</small></div><span aria-hidden="true">↗</span></a>)}</div></section>
+<section class="guide" aria-labelledby="next-task-heading"><div class="guide-header"><h2 id="next-task-heading">What to do next</h2></div><div class="guide-steps">{nextTasks.map(([heading,body,href])=><div><h3><a href={toolPath(href)}>{heading}</a></h3><p>{body}</p></div>)}</div></section>
+<section class="related"><h2>Related tools</h2><div class="related-grid">{(related.length?related:pages.filter(p=>p.group===page.group&&p.slug!==page.slug)).map(p=><a href={toolPath(p.path)}><span class="related-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg></span><div><strong>{short(p)}</strong><small>{p.description}</small></div><span aria-hidden="true">↗</span></a>)}</div></section>
 <footer><div>Field &amp; Farm · Independent fan-tool development project.</div><p>Stardew Valley belongs to ConcernedApe. This independent fan-tool is not affiliated with or endorsed by ConcernedApe. No original game artwork or third-party advertising scripts. <a href="/art/credits.html">Artwork credits</a> · <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
 </div></div></main></div>
 <dialog id="tool-finder" class="tool-finder" aria-labelledby="tool-finder-heading">
@@ -129,7 +139,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   <p class="tool-finder-status" role="status"></p>
   <ul class="tool-finder-results">
     {pages.map(p=><li data-search={`${p.h1} ${p.path.replaceAll('-', ' ')} ${p.group} ${p.description} ${p.primaryKeyword} ${p.secondaryKeywords.join(" ")}`} data-search-aliases={p.searchAliases.join("|")}>
-      <a href={p.path} aria-current={p.path===page.path?'page':undefined}>
+      <a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>
         <span><strong>{short(p)}</strong><small>{p.description}</small></span>
         <span class="tool-finder-group">{p.group}</span>
       </a>
