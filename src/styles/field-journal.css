@@ -643,3 +643,11 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  .journal-content .map-first .map-bottom {font-size:10px}
  .journal-content .map-first .map-minimap {padding:3px}
 }
+
+/* Preserve mutually exclusive library buttons despite shared icon styles. */
+@media(min-width:701px) {
+ .journal-content .map-first .map-toolbar .map-mobile-library {display:none}
+}
+@media(max-width:700px) {
+ .journal-content .map-first .map-header .map-desktop-library {display:none}
+}
