@@ -25,6 +25,14 @@ const child=(el:SaveElement|undefined,name:string)=>el?.children.find(e=>e.local
 const text=(el:SaveElement|undefined,name:string)=>child(el,name)?.textContent.trim()??'';
 const xsi=(el:SaveElement,key:string)=>el.getAttributeNS('http://www.w3.org/2001/XMLSchema-instance',key)??el.getAttribute('xsi:'+key);
 const num=(v:string)=>/^\d+$/.test(v)?Number(v):NaN;
+export function readSavedObjectStack(el:SaveElement,objectField=false):BackpackStack|null{
+ const rawId=text(el,'itemId'),id=rawId.replace(/^\(O\)/,'');
+ const low=text(el,'stack'),high=text(el,'Stack'),count=num(low||high),q=num(text(el,'quality'));
+ const typed=xsi(el,'type');
+ // Item lists need the concrete Object type. A machine's heldObject field is typed as Object.
+ if(!(typed==='Object'||(objectField&&!typed))||!known.has(id)||!rawId||text(el,'bigCraftable')==='true'||text(el,'isRecipe')==='true'||text(el,'specialItem')==='true'||!integer(count,1,999999)||!quality(q)||(low&&high&&low!==high))return null;
+ return {id,quality:q,quantity:count};
+}
 export function readBackpack(player:SaveElement|undefined):Backpack|undefined{
  const root=child(player,'items');
  if(!root||xsi(root,'nil')==='true'||root.children.length>96)return undefined;
@@ -32,10 +40,9 @@ export function readBackpack(player:SaveElement|undefined):Backpack|undefined{
  for(const el of root.children){
   if(el.localName!=='Item')return undefined;
   if(xsi(el,'nil')==='true')continue;
-  const rawId=text(el,'itemId'),id=rawId.replace(/^\(O\)/,'');
-  const low=text(el,'stack'),high=text(el,'Stack'),count=num(low||high),q=num(text(el,'quality'));
-  // Exclude tools, big craftables, mod/unknown IDs, special and recipe objects, malformed stacks.
-  if(xsi(el,'type')!=='Object'||!known.has(id)||!rawId||text(el,'bigCraftable')==='true'||text(el,'isRecipe')==='true'||text(el,'specialItem')==='true'||!integer(count,1,999999)||!quality(q)||(low&&high&&low!==high)){unmapped++;continue}
+  const stack=readSavedObjectStack(el);
+  if(!stack){unmapped++;continue}
+  const {id,quality:q,quantity:count}=stack;
   const k=id+':'+q,next=(records.get(k)?.quantity??0)+count;
   if(!integer(next,1,1000000)){unmapped++;continue}
   records.set(k,{id,quality:q,quantity:next});
