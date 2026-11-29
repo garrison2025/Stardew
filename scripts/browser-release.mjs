@@ -267,6 +267,16 @@ try{
             if(isPrivate&&entry.slug==='perfection')await page.getByText(/Local collection counts update this estimate automatically|Some collection records could not be loaded/).waitFor();
             assert.equal(await page.locator('h1').count(),1);
             assert.equal(await page.locator('h1').textContent(),entry.h1);
+            if(!isPrivate&&entry.path==='/'){
+              const bounds=await page.evaluate(()=>{
+                const box=selector=>document.querySelector(selector).getBoundingClientRect();
+                const heading=box('.map-first-heading h1'), status=box('.map-first-heading .journal-tool-meta');
+                const map=box('.map-first .map-viewport'), tools=box('.map-first .map-toolbar');
+                return {headingTop:heading.top,headingBottom:heading.bottom,statusTop:status.top,statusBottom:status.bottom,mapBottom:map.bottom,toolsTop:tools.top};
+              });
+              assert.ok(bounds.toolsTop>=bounds.mapBottom-1,'Editing tools must sit below the canvas');
+              if(width>=1024)assert.ok(bounds.statusBottom>bounds.headingTop&&bounds.statusTop<bounds.headingBottom,'Planner title and status must share the desktop row');
+            }
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' '+entry.path+' overflow');
           }
         }

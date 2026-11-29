@@ -47,7 +47,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{page.title}</title><meta name="description" content={page.description}/>
 <meta name="robots" content="noindex,nofollow"/>{buildRevision&&<meta name="build-revision" content={buildRevision}/>}
-<meta name="theme-color" content="#fff9ef"/>
+<meta name="theme-color" content="#1e2c25"/>
 <meta property="og:title" content={page.title}/><meta property="og:description" content={page.description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Field &amp; Farm"/><meta property="og:locale" content="en_US"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content={page.title}/><meta name="twitter:description" content={page.description}/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 </head>
@@ -69,6 +69,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  </div>
 </header>
 <main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
+ <div class:list={[page.slug===''&&!workspace&&'map-first-heading']}>
  <header class:list={['journal-intro', 'journal-'+page.group.toLowerCase()]}>
   <div class="journal-intro-copy">
    {page.slug!==''&&<p class="journal-crumb"><a href="/">Tools</a><span aria-hidden="true">/</span>{short(page)}</p>}
@@ -80,6 +81,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  <div class="journal-tool-meta">
   <span><i aria-hidden="true"></i>{workspace?'Private workspace':approvedPublic?'Public toolkit':'Development preview'}</span>
   {!workspace&&workspaceUrl&&<a href={workspaceUrl}>{page.slug?'Open private workspace':'Use my farm screenshot'} <span aria-hidden="true">↗</span></a>}
+ </div>
  </div>
 {page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the separate private workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}</section>}
 {page.slug===''&&<FarmPlannerPage workspace={workspace} client:load/>}
