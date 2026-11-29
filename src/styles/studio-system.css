@@ -202,3 +202,72 @@ body{background:var(--studio-cream)}
  .journal-content .map-first .map-control-deck>.map-category-nav{display:none}
  .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport{height:clamp(310px,46dvh,480px);min-height:310px}
 }
+
+/* Unified content grid: the outer reading surface shares the actual tool's
+   edges. Constrain individual prose, never the whole page section. */
+.journal-content .journal-reading {
+ width:100%;max-width:none;min-width:0;margin:clamp(20px,3vw,36px) 0 0;
+}
+.journal-content .studio-reading-heading {
+ display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,48px);
+ padding:18px 0 16px;margin:0;border-top:1px solid #d3ded0;
+}
+.studio-reading-heading .studio-reading-label{flex:1 1 auto;min-width:0}
+.journal-content .studio-reading-heading .map-first-description{
+ flex:0 1 66ch;max-width:66ch;font-size:13px;font-weight:400;line-height:1.65;
+ color:#506659;margin:0;text-align:left;
+}
+.journal-content .journal-reading .guide,
+.journal-content .journal-reading .related{
+ margin:0 0 22px;padding:clamp(14px,2vw,26px);
+ background:var(--studio-paper);border:1px solid var(--studio-border);border-radius:14px;
+ min-width:0;box-shadow:0 2px 8px #183e2908;
+}
+.journal-content .studio-primary-guide{
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+ gap:clamp(12px,1.6vw,22px);align-items:start;
+}
+.studio-primary-guide>.guide-header,.studio-primary-guide>.guide-steps,
+.studio-primary-guide>.version-details{grid-column:1/-1}
+.journal-content .studio-primary-guide>.guide-header{max-width:none;margin:0}
+.studio-primary-guide>.guide-header>p{max-width:74ch;margin:6px 0 0;line-height:1.65}
+.journal-content .journal-reading .guide-steps{gap:12px}
+.journal-content .journal-reading .guide-steps>div{
+ min-width:0;padding:16px;border:1px solid #dce4d8;border-radius:10px;background:#f3f6ef;
+}
+.journal-content .journal-reading .guide-steps h3{font-size:15px;line-height:1.4}
+.journal-content .journal-reading .guide-steps p{font-size:13px;line-height:1.65;max-width:68ch}
+.journal-content .studio-primary-guide>.tool-example,
+.journal-content .studio-primary-guide>.tool-faq{
+ min-width:0;padding:16px;border:1px solid #dce4d8;border-radius:10px;background:#f6f8f1;
+ margin:0;
+}
+.journal-content .studio-primary-guide>.tool-example{grid-column:1;align-self:stretch}
+.journal-content .studio-primary-guide>.tool-faq{grid-column:2;align-self:stretch}
+.journal-content .studio-primary-guide>.tool-example p{max-width:70ch;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.journal-content .studio-primary-guide .tool-faq details{background:var(--studio-paper);margin:7px 0 0}
+.journal-content .studio-primary-guide .tool-faq summary{font-size:13px;line-height:1.5}
+.journal-content .studio-primary-guide .tool-faq p{max-width:70ch}
+.journal-content .studio-primary-guide .version-details{margin:0;background:#f6f8f1}
+.journal-content .studio-primary-guide .version-details p{max-width:74ch}
+.journal-content .studio-next-guide>.guide-header{max-width:none;margin-bottom:12px}
+.journal-content .studio-next-guide>.guide-steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.journal-content .journal-reading .related-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.journal-content .journal-reading .related-grid>a{min-width:0;align-items:flex-start;padding:16px}
+.journal-content .journal-reading .related-grid small{font-size:12px;line-height:1.6}
+.journal-content .journal-reading footer{margin:0;padding:18px 0 24px;line-height:1.65}
+.journal-content .journal-reading footer p{max-width:110ch}
+@media(max-width:900px){
+ .journal-content .studio-primary-guide{grid-template-columns:minmax(0,1fr)}
+ .journal-content .studio-primary-guide>.tool-example,.journal-content .studio-primary-guide>.tool-faq{grid-column:1}
+ .journal-content .studio-reading-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .journal-content .studio-reading-heading .map-first-description{flex:auto}
+}
+@media(max-width:650px){
+ .journal-content .journal-reading{margin-top:20px}
+ .journal-content .studio-reading-heading{padding:14px 0 12px}
+ .journal-content .journal-reading .guide,.journal-content .journal-reading .related{padding:12px;margin-bottom:14px;border-radius:12px}
+ .journal-content .studio-primary-guide{gap:12px}
+ .journal-content .studio-primary-guide>.tool-example,.journal-content .studio-primary-guide>.tool-faq{padding:12px}
+ .journal-content .journal-reading .guide-steps>div,.journal-content .journal-reading .related-grid>a{padding:12px}
+}

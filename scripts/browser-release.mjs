@@ -279,6 +279,18 @@ try{
             if(isPrivate&&entry.slug==='perfection')await page.getByText(/Local collection counts update this estimate automatically|Some collection records could not be loaded/).waitFor();
             assert.equal(await page.locator('h1').count(),1);
             assert.equal(await page.locator('h1').textContent(),entry.h1);
+            const readingLayout=await page.evaluate(()=>{
+              const box=sel=>document.querySelector(sel).getBoundingClientRect();
+              const body=box('.journal-tool-body'), reading=box('.journal-reading'), guide=box('.studio-primary-guide');
+              const example=box('.studio-primary-guide .tool-example'),faq=box('.studio-primary-guide .tool-faq');
+              const next=box('.studio-next-guide'),related=box('.journal-reading .related');
+              return {bodyLeft:body.left,bodyRight:body.right,readingLeft:reading.left,readingRight:reading.right,guideLeft:guide.left,guideRight:guide.right,nextLeft:next.left,nextRight:next.right,relatedLeft:related.left,relatedRight:related.right,exampleTop:example.top,exampleBottom:example.bottom,exampleRight:example.right,faqTop:faq.top,faqLeft:faq.left};
+            });
+            for(const section of ['reading','guide','next','related']){
+              assert.ok(Math.abs(readingLayout[section+'Left']-readingLayout.bodyLeft)<=2 && Math.abs(readingLayout[section+'Right']-readingLayout.bodyRight)<=2,name+' '+width+' '+entry.path+' '+section+' must share the tool content edges');
+            }
+            if(width>900){assert.ok(Math.abs(readingLayout.exampleTop-readingLayout.faqTop)<=2&&readingLayout.exampleRight<=readingLayout.faqLeft+1,name+' wide guide must use two aligned columns');}
+            else assert.ok(readingLayout.exampleBottom<=readingLayout.faqTop+1,name+' compact guide must stack without overlap');
             if(!isPrivate&&entry.path==='/'){
               const bounds=await page.evaluate(()=>{
                 const box=selector=>document.querySelector(selector).getBoundingClientRect();
