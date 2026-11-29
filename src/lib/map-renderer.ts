@@ -3,10 +3,11 @@ import {dimensions,itemById,irrigation,type FarmMap,type Season,type Plan,type P
 import {TILE,rect,sprite,drawTerrainArt,type TerrainPalette} from './pixel-art';
 import {OUTDOOR,OUTDOOR_TILES,drawPackTile} from './art-packs';
 import {referenceScenery} from './reference-scenery';
+import {drawIllustratedReference} from './illustrated-reference.ts';
 export {TILE,drawLighting} from './pixel-art';
 export type {Light} from './pixel-art';
 const sceneryPalettes: Record<Season, TerrainPalette> = {
- spring: {grass:['#679d41','#7fb74e','#9aca66'],leaf:['#244a31','#3a7138','#579a43','#84ba55','#c4da7e'],soil:'#d9aa60',water:'#3a8caa',bank:'#bd8a49',road:'#ddbd83',cliff:'#997443',detail:'#477e37'},
+ spring: {grass:['#4a943e','#69b34e','#92ca66'],leaf:['#244a31','#3a7138','#579a43','#84ba55','#c4da7e'],soil:'#e1ad57',water:'#3a8caa',bank:'#bd8a49',road:'#ddbd83',cliff:'#95703b',detail:'#477e37'},
  summer: {grass:['#609143','#78aa4c','#99c25f'],leaf:['#1c4937','#326b3d','#509148','#80b550','#c0d56c'],soil:'#dfb66b',water:'#327f9e',bank:'#c29956',road:'#e4c58b',cliff:'#91754d',detail:'#4a8037'},
  autumn: {grass:['#b8a14c','#c6ac5c','#d5bc72'],leaf:['#70432c','#9e542d','#c47a36','#e2a64e','#f3d47c'],soil:'#d2a367',water:'#4e8fa6',bank:'#bf9359',road:'#e0bb83',cliff:'#93714d',detail:'#8c7334'},
  winter: {grass:['#bfd1d0','#c8dbd9','#d1dfd9'],leaf:['#284c50','#3d6868','#688487','#9ab4b1','#dfe9df'],soil:'#adb9ba',water:'#6496a4',bank:'#a9b8b3',road:'#c3cacc',cliff:'#697a7e',detail:'#829f9c'},
@@ -17,7 +18,7 @@ export function drawTerrain(c: CanvasRenderingContext2D, map: FarmMap, season: S
  if(painted===map){drawTerrainArt(c,map,season);return;}
  const palette=sceneryPalettes[season];
  const coastal=map.id==='local-starplan-6'&&season!=='winter';
- drawTerrainArt(c,painted,season,coastal?{
+ drawIllustratedReference(c,painted,season,coastal?{
   ...palette,road:'#e5c78f',soil:'#a56e48',water:'#378f97',bank:'#efdba2',
  }:palette);
 }
