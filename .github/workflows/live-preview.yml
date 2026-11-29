@@ -82,3 +82,24 @@ jobs:
         with:
           name: live-preview-verification
           path: live-evidence/
+
+  mobile:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Mobile browser smoke on deployed HTTPS (not real hardware)
+        env:
+          EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
+        run: node scripts/browser-live-mobile.mjs "$EXPECTED_REVISION"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: deployed-mobile-browser-evidence
+          path: live-mobile-evidence/
