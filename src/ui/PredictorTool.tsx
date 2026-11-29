@@ -1,4 +1,5 @@
 import ExtraPredictions from './ExtraPredictions';
+import ForgeAndRewards from './ForgeAndRewards';
 import GeodeTargetPlanner from './GeodeTargetPlanner';
 import {useEffect,useState} from 'react';
 import {MUSEUM_ITEMS} from '../lib/museum-data';
@@ -13,9 +14,10 @@ const empty:GeodeInput={...demo,gameId:'',playerId:''};
 export default function PredictorTool({workspace}:{workspace:boolean}){
  const [route,setRoute]=useState<GeodeType>('Geode'),[input,setInput]=useState(workspace?empty:demo),[result,setResult]=useState<ReturnType<typeof predictGeodes>>([]),[error,setError]=useState('');
  const [savedStart,setSavedStart]=useState<CartStart>();
+ const [importEpoch,setImportEpoch]=useState(0);
  const [ready,setReady]=useState(false), [importing,setImporting]=useState(false), [importStatus,setImportStatus]=useState('');
  async function prefill(file: File) {
-  setImporting(true);
+  setImporting(true);setImportEpoch(n=>n+1);setInput(empty);setSavedStart(undefined);setDonated([]);setStatus('');
   setImportStatus('');
   setResult([]);
   setError('');
@@ -67,4 +69,4 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
  {error&&<p role="alert" className="error">{error}</p>}
  {result.length>0&&<div className="tablewrap" tabIndex={0} role="region" aria-label="Container opening outcomes scrollable table"><table><caption>Alternate outcomes for opening the selected container at each index</caption><thead><tr><th>Opening</th><th>Item</th><th>Quantity</th></tr></thead><tbody>{result.map(r=><tr key={r.opening}><td>{r.opening}</td><td>{r.name}</td><td>{r.quantity}</td></tr>)}</tbody></table></div>}
  <details className="rule-card"><summary>Does luck affect geode contents?</summary><p>Daily luck and temporary luck bonuses do not change the contents of ordinary, Frozen, Magma or Omni Geodes. Luck can influence how often geodes are found; finding and opening are different mechanics. This is why the opening model has no luck slider.</p><p>Read the reference rules for <a href="https://stardewvalleywiki.com/Geode">geodes</a> and <a href="https://stardewvalleywiki.com/Luck">luck</a>. This does not establish the correctness of every predicted opening.</p></details>
- <h3>Geode collection planning</h3><p>Find which undonated museum entries have a recorded source in a selected geode or trove. These are possible sources, not probabilities, opening order or guaranteed outcomes.</p>{workspace&&<button onClick={()=>void load()}>Load saved museum donations</button>}<p role="status">{status}</p><div className="metrics"><div className="metric"><small>Undonated matching entries</small><b>{items.length}</b></div></div><div className="rules-grid">{items.map(i=><article className="rule-card" key={i.id}><strong>{i.name}</strong><small>{i.hint}</small></article>)}</div><a href="/museum/">Open museum collection tracker</a></section><GeodeTargetPlanner key={JSON.stringify([input,donated])} input={input} donated={donated}/><ExtraPredictions key={JSON.stringify(input)} input={input}/><CartForecast workspace={workspace} savedStart={savedStart}/><EventCalendar workspace={workspace} savedStart={savedStart}/></>}
+ <h3>Geode collection planning</h3><p>Find which undonated museum entries have a recorded source in a selected geode or trove. These are possible sources, not probabilities, opening order or guaranteed outcomes.</p>{workspace&&<button onClick={()=>void load()}>Load saved museum donations</button>}<p role="status">{status}</p><div className="metrics"><div className="metric"><small>Undonated matching entries</small><b>{items.length}</b></div></div><div className="rules-grid">{items.map(i=><article className="rule-card" key={i.id}><strong>{i.name}</strong><small>{i.hint}</small></article>)}</div><a href="../museum/">Open museum collection tracker</a></section><GeodeTargetPlanner key={JSON.stringify([input,donated,importEpoch])} input={input} donated={donated}/><fieldset disabled={importing} className="prediction-scenarios" aria-label="Additional prediction models"><ExtraPredictions key={JSON.stringify([input,importEpoch])} input={input}/><ForgeAndRewards key={JSON.stringify([input.gameId,input.playerId,input.legacy,importEpoch])} input={input}/><CartForecast key={'cart:'+importEpoch} workspace={workspace} savedStart={savedStart}/><EventCalendar key={'calendar:'+importEpoch} workspace={workspace} savedStart={savedStart}/></fieldset></>}

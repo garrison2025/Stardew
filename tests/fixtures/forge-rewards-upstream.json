@@ -1,0 +1,4381 @@
+{
+  "source": "f84c2b30a32a04c3485ddabfba2be57cb0cde596",
+  "rng": "1c2b41217246103c66ac5db8a7623055328dcfad",
+  "hash": "113912c3b12c6569ef4964b37debf832cc3757c9",
+  "scope": "Captured by executing original predictEnchantments, predictPrizeTicket and predictBookseller with DOM-only stubs and original CSRandom/XXH",
+  "cases": [
+    {
+      "gameId": "123456789",
+      "playerId": "987654321",
+      "legacy": false,
+      "enchant": [
+        {
+          "opening": 1,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 2,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 3,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 4,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 5,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 6,
+          "choices": [
+            [
+              "Bug Killer",
+              "Artful",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 7,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 8,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 9,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 10,
+          "choices": [
+            [
+              "Bug Killer",
+              "Artful",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 11,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 12,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 13,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 14,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 15,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 16,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 17,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 18,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 19,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 20,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        }
+      ],
+      "prize": [
+        {
+          "opening": 1,
+          "name": "Raccoon Seeds",
+          "quantity": 12
+        },
+        {
+          "opening": 2,
+          "name": "Peach Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 3,
+          "name": "Mixed Seeds",
+          "quantity": 10
+        },
+        {
+          "opening": 4,
+          "name": "Mystery Box",
+          "quantity": 3
+        },
+        {
+          "opening": 5,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 6,
+          "name": "Blue Pinstripe Bed",
+          "quantity": 1
+        },
+        {
+          "opening": 7,
+          "name": "Quality Sprinkler",
+          "quantity": 4
+        },
+        {
+          "opening": 8,
+          "name": "Apple Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 9,
+          "name": "Friendship 101",
+          "quantity": 1
+        },
+        {
+          "opening": 10,
+          "name": "Cherry Bomb",
+          "quantity": 20
+        },
+        {
+          "opening": 11,
+          "name": "Sports Cap",
+          "quantity": 1
+        },
+        {
+          "opening": 12,
+          "name": "Fish Smoker",
+          "quantity": 1
+        },
+        {
+          "opening": 13,
+          "name": "Artifact Trove",
+          "quantity": 4
+        },
+        {
+          "opening": 14,
+          "name": "House Plant (1)",
+          "quantity": 1
+        },
+        {
+          "opening": 15,
+          "name": "Stardew Valley Almanac",
+          "quantity": 1
+        },
+        {
+          "opening": 16,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 17,
+          "name": "Cow Decal",
+          "quantity": 1
+        },
+        {
+          "opening": 18,
+          "name": "Omni Geode",
+          "quantity": 8
+        },
+        {
+          "opening": 19,
+          "name": "Bee House",
+          "quantity": 4
+        },
+        {
+          "opening": 20,
+          "name": "Diamond",
+          "quantity": 5
+        },
+        {
+          "opening": 21,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 22,
+          "name": "Magic Rock Candy",
+          "quantity": 1
+        },
+        {
+          "opening": 23,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 24,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 25,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 26,
+          "name": "Fancy House Plant (3)",
+          "quantity": 1
+        },
+        {
+          "opening": 27,
+          "name": "Mega Bomb",
+          "quantity": 8
+        },
+        {
+          "opening": 28,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 29,
+          "name": "Fairy Dust",
+          "quantity": 1
+        },
+        {
+          "opening": 30,
+          "name": "Spicy Eel",
+          "quantity": 5
+        },
+        {
+          "opening": 31,
+          "name": "House Plant (2)",
+          "quantity": 1
+        },
+        {
+          "opening": 32,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 33,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 34,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 35,
+          "name": "Fancy House Plant (2)",
+          "quantity": 1
+        },
+        {
+          "opening": 36,
+          "name": "Bomb",
+          "quantity": 15
+        },
+        {
+          "opening": 37,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 38,
+          "name": "Fairy Dust",
+          "quantity": 1
+        },
+        {
+          "opening": 39,
+          "name": "Spicy Eel",
+          "quantity": 5
+        },
+        {
+          "opening": 40,
+          "name": "House Plant (2)",
+          "quantity": 1
+        }
+      ],
+      "books": [
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 18,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 27,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 24,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 18,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 27,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 9,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 24,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 21,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Mapping Cave Systems",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "Mapping Cave Systems",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Mapping Cave Systems",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 27,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "The Art O' Crabbing",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "The Art O' Crabbing",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Jewels Of The Sea",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Jack Be Nimble, Jack Be Thick",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 19,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "The Art O' Crabbing",
+                "price": 20000
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "gameId": "765432109",
+      "playerId": "-123456789012345",
+      "legacy": true,
+      "enchant": [
+        {
+          "opening": 1,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 2,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 3,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 4,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 5,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 6,
+          "choices": [
+            [
+              "Vampiric",
+              "Crusader",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Archaeologist",
+              "Efficient",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 7,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 8,
+          "choices": [
+            [
+              "Vampiric",
+              "Crusader",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Archaeologist",
+              "Efficient",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 9,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 10,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 11,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 12,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 13,
+          "choices": [
+            [
+              "Bug Killer",
+              "Artful",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 14,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 15,
+          "choices": [
+            [
+              "Bug Killer",
+              "Artful",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 16,
+          "choices": [
+            [
+              "Crusader",
+              "Haymaker",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 17,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 18,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 19,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 20,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        }
+      ],
+      "prize": [
+        {
+          "opening": 1,
+          "name": "Raccoon Seeds",
+          "quantity": 12
+        },
+        {
+          "opening": 2,
+          "name": "Orange Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 3,
+          "name": "Mixed Flower Seeds",
+          "quantity": 15
+        },
+        {
+          "opening": 4,
+          "name": "Mystery Box",
+          "quantity": 3
+        },
+        {
+          "opening": 5,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 6,
+          "name": "Blue Pinstripe Bed",
+          "quantity": 1
+        },
+        {
+          "opening": 7,
+          "name": "Mushroom Log",
+          "quantity": 4
+        },
+        {
+          "opening": 8,
+          "name": "Pomegranate Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 9,
+          "name": "Friendship 101",
+          "quantity": 1
+        },
+        {
+          "opening": 10,
+          "name": "Mega Bomb",
+          "quantity": 6
+        },
+        {
+          "opening": 11,
+          "name": "Sports Cap",
+          "quantity": 1
+        },
+        {
+          "opening": 12,
+          "name": "Dehydrator",
+          "quantity": 1
+        },
+        {
+          "opening": 13,
+          "name": "Mystery Box",
+          "quantity": 4
+        },
+        {
+          "opening": 14,
+          "name": "House Plant (3)",
+          "quantity": 1
+        },
+        {
+          "opening": 15,
+          "name": "Combat Quarterly",
+          "quantity": 1
+        },
+        {
+          "opening": 16,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 17,
+          "name": "Cow Decal",
+          "quantity": 1
+        },
+        {
+          "opening": 18,
+          "name": "Omni Geode",
+          "quantity": 8
+        },
+        {
+          "opening": 19,
+          "name": "Keg",
+          "quantity": 4
+        },
+        {
+          "opening": 20,
+          "name": "Diamond",
+          "quantity": 5
+        },
+        {
+          "opening": 21,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 22,
+          "name": "Magic Rock Candy",
+          "quantity": 1
+        },
+        {
+          "opening": 23,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 24,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 25,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 26,
+          "name": "Fancy House Plant (1)",
+          "quantity": 1
+        },
+        {
+          "opening": 27,
+          "name": "Bomb",
+          "quantity": 15
+        },
+        {
+          "opening": 28,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 29,
+          "name": "Fairy Dust",
+          "quantity": 2
+        },
+        {
+          "opening": 30,
+          "name": "Artifact Trove",
+          "quantity": 5
+        },
+        {
+          "opening": 31,
+          "name": "House Plant (3)",
+          "quantity": 1
+        },
+        {
+          "opening": 32,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 33,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 34,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 35,
+          "name": "Pig Painting",
+          "quantity": 1
+        },
+        {
+          "opening": 36,
+          "name": "Mega Bomb",
+          "quantity": 8
+        },
+        {
+          "opening": 37,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 38,
+          "name": "Fairy Dust",
+          "quantity": 2
+        },
+        {
+          "opening": 39,
+          "name": "Triple Shot Espresso",
+          "quantity": 5
+        },
+        {
+          "opening": 40,
+          "name": "House Plant (2)",
+          "quantity": 1
+        }
+      ],
+      "books": [
+        [
+          {
+            "day": 21,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 9,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 18,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "offers": [
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 19,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 9,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 8,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 11,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 11,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "Dwarvish Safety Manual",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 21,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Woody's Secret",
+                "price": 20000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 18,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Jewels Of The Sea",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 27,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "The Art O' Crabbing",
+                "price": 20000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Jewels Of The Sea",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "The Alleyway Buffet",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Woody's Secret",
+                "price": 20000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 19,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "Dwarvish Safety Manual",
+                "price": 20000
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "gameId": "987654321",
+      "playerId": "76543210987654321",
+      "legacy": false,
+      "enchant": [
+        {
+          "opening": 1,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 2,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 3,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 4,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 5,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 6,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 7,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 8,
+          "choices": [
+            [
+              "Vampiric",
+              "Crusader",
+              "Bug Killer"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Shaving",
+              "Swift"
+            ],
+            [
+              "Archaeologist",
+              "Efficient",
+              "Generous"
+            ],
+            [
+              "Bottomless",
+              "Efficient",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Auto Hook",
+              "Efficient"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Fisher"
+            ]
+          ]
+        },
+        {
+          "opening": 9,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 10,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 11,
+          "choices": [
+            [
+              "Crusader",
+              "Vampiric",
+              "Haymaker"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Archaeologist",
+              "Swift"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Preserving",
+              "Efficient",
+              "Auto Hook"
+            ],
+            [
+              "Archaeologist",
+              "Fisher",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 12,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 13,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 14,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 15,
+          "choices": [
+            [
+              "Bug Killer",
+              "Vampiric",
+              "Artful"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Powerful",
+              "Efficient"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Master",
+              "Preserving"
+            ],
+            [
+              "Generous",
+              "Reaching",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 16,
+          "choices": [
+            [
+              "Artful",
+              "Bug Killer",
+              "Vampiric"
+            ],
+            [
+              "Powerful",
+              "Efficient",
+              "Swift"
+            ],
+            [
+              "Powerful",
+              "Shaving",
+              "Efficient"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ],
+            [
+              "Reaching",
+              "Bottomless",
+              "Efficient"
+            ],
+            [
+              "Master",
+              "Auto Hook",
+              "Preserving"
+            ],
+            [
+              "Reaching",
+              "Generous",
+              "Archaeologist"
+            ]
+          ]
+        },
+        {
+          "opening": 17,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 18,
+          "choices": [
+            [
+              "Vampiric",
+              "Bug Killer",
+              "Crusader"
+            ],
+            [
+              "Efficient",
+              "Powerful",
+              "Swift"
+            ],
+            [
+              "Shaving",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Archaeologist",
+              "Generous",
+              "Efficient"
+            ],
+            [
+              "Bottomless",
+              "Reaching",
+              "Efficient"
+            ],
+            [
+              "Auto Hook",
+              "Preserving",
+              "Master"
+            ],
+            [
+              "Generous",
+              "Archaeologist",
+              "Reaching"
+            ]
+          ]
+        },
+        {
+          "opening": 19,
+          "choices": [
+            [
+              "Crusader",
+              "Haymaker",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Efficient",
+              "Swift",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        },
+        {
+          "opening": 20,
+          "choices": [
+            [
+              "Haymaker",
+              "Crusader",
+              "Vampiric"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Powerful"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Shaving"
+            ],
+            [
+              "Swift",
+              "Efficient",
+              "Archaeologist"
+            ],
+            [
+              "Efficient",
+              "Bottomless",
+              "Reaching"
+            ],
+            [
+              "Efficient",
+              "Preserving",
+              "Auto Hook"
+            ],
+            [
+              "Fisher",
+              "Archaeologist",
+              "Generous"
+            ]
+          ]
+        }
+      ],
+      "prize": [
+        {
+          "opening": 1,
+          "name": "Raccoon Seeds",
+          "quantity": 12
+        },
+        {
+          "opening": 2,
+          "name": "Peach Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 3,
+          "name": "Mixed Seeds",
+          "quantity": 10
+        },
+        {
+          "opening": 4,
+          "name": "Mystery Box",
+          "quantity": 3
+        },
+        {
+          "opening": 5,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 6,
+          "name": "Blue Pinstripe Bed",
+          "quantity": 1
+        },
+        {
+          "opening": 7,
+          "name": "Quality Sprinkler",
+          "quantity": 4
+        },
+        {
+          "opening": 8,
+          "name": "Apple Sapling",
+          "quantity": 1
+        },
+        {
+          "opening": 9,
+          "name": "Friendship 101",
+          "quantity": 1
+        },
+        {
+          "opening": 10,
+          "name": "Cherry Bomb",
+          "quantity": 20
+        },
+        {
+          "opening": 11,
+          "name": "Sports Cap",
+          "quantity": 1
+        },
+        {
+          "opening": 12,
+          "name": "Fish Smoker",
+          "quantity": 1
+        },
+        {
+          "opening": 13,
+          "name": "Artifact Trove",
+          "quantity": 4
+        },
+        {
+          "opening": 14,
+          "name": "House Plant (1)",
+          "quantity": 1
+        },
+        {
+          "opening": 15,
+          "name": "Bait And Bobber",
+          "quantity": 1
+        },
+        {
+          "opening": 16,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 17,
+          "name": "Cow Decal",
+          "quantity": 1
+        },
+        {
+          "opening": 18,
+          "name": "Omni Geode",
+          "quantity": 8
+        },
+        {
+          "opening": 19,
+          "name": "Bee House",
+          "quantity": 4
+        },
+        {
+          "opening": 20,
+          "name": "Diamond",
+          "quantity": 5
+        },
+        {
+          "opening": 21,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 22,
+          "name": "Magic Rock Candy",
+          "quantity": 1
+        },
+        {
+          "opening": 23,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 24,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 25,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 26,
+          "name": "Fancy House Plant (2)",
+          "quantity": 1
+        },
+        {
+          "opening": 27,
+          "name": "Bomb",
+          "quantity": 15
+        },
+        {
+          "opening": 28,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 29,
+          "name": "Fairy Dust",
+          "quantity": 1
+        },
+        {
+          "opening": 30,
+          "name": "Spicy Eel",
+          "quantity": 5
+        },
+        {
+          "opening": 31,
+          "name": "House Plant (1)",
+          "quantity": 1
+        },
+        {
+          "opening": 32,
+          "name": "Stardrop Tea",
+          "quantity": 1
+        },
+        {
+          "opening": 33,
+          "name": "Treasure Chest",
+          "quantity": 1
+        },
+        {
+          "opening": 34,
+          "name": "Iridium Sprinkler",
+          "quantity": 1
+        },
+        {
+          "opening": 35,
+          "name": "Fancy House Plant (2)",
+          "quantity": 1
+        },
+        {
+          "opening": 36,
+          "name": "Bomb",
+          "quantity": 15
+        },
+        {
+          "opening": 37,
+          "name": "Mystery Box",
+          "quantity": 5
+        },
+        {
+          "opening": 38,
+          "name": "Fairy Dust",
+          "quantity": 1
+        },
+        {
+          "opening": 39,
+          "name": "Triple Shot Espresso",
+          "quantity": 5
+        },
+        {
+          "opening": 40,
+          "name": "House Plant (2)",
+          "quantity": 1
+        }
+      ],
+      "books": [
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 11,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 21,
+            "offers": [
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 8,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          },
+          {
+            "day": 19,
+            "offers": [
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 8000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "The Alleyway Buffet",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 10000
+              },
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 5000
+              },
+              {
+                "name": "Jack Be Nimble, Jack Be Thick",
+                "price": 20000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "The Art O' Crabbing",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 25,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 8000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Woody's Secret",
+                "price": 20000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 8,
+            "offers": [
+              {
+                "name": "Mining Monthly",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 8000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 5000
+              },
+              {
+                "name": "Friendship 101",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 22,
+            "offers": [
+              {
+                "name": "Bait And Bobber",
+                "price": 5000
+              },
+              {
+                "name": "Dwarvish Safety Manual",
+                "price": 20000
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "day": 12,
+            "offers": [
+              {
+                "name": "Stardew Valley Almanac",
+                "price": 10000
+              },
+              {
+                "name": "Combat Quarterly",
+                "price": 5000
+              },
+              {
+                "name": "Jewels Of The Sea",
+                "price": 20000
+              }
+            ]
+          },
+          {
+            "day": 24,
+            "offers": [
+              {
+                "name": "Book Of Stars",
+                "price": 15000
+              },
+              {
+                "name": "Woodcutter's Weekly",
+                "price": 10000
+              },
+              {
+                "name": "Bait And Bobber",
+                "price": 8000
+              },
+              {
+                "name": "Mining Monthly",
+                "price": 5000
+              },
+              {
+                "name": "Friendship 101",
+                "price": 20000
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

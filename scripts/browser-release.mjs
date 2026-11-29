@@ -99,6 +99,7 @@ async function verifyWorkspaceMigration(browser){
     assert.ok(restoredBook.revision>sourceBook.revision);
     assert.deepEqual({...restoredBook,revision:sourceBook.revision},sourceBook);
     assert.deepEqual(after.records['collection-v1:cooking'],savedCollection);
+    await target.getByLabel('Restore workspace backup',{exact:true}).setInputFiles(before.path);await target.getByText('Backup validated. Nothing has been changed.',{exact:true}).waitFor();await target.getByRole('button',{name:'Compare backup with current farm',exact:true}).click();await target.getByText('Verified: all saved records match this backup in Migration test farm.',{exact:false}).waitFor();
     await target.goto(destination.origin+'/tracker/');
     await target.locator('.rule-card').getByRole('link',{name:'Cooking',exact:true}).click();
     await target.waitForURL(destination.origin+'/cooking/');

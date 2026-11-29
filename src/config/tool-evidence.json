@@ -33,7 +33,7 @@
       ]
     },
     "predictor": {
-      "limitations": "Offer and event predictions depend on the input seed, the opening count or the game date. Exact results for every save are unverified.",
+      "limitations": "Offer and event predictions depend on the input seed, the opening count or the game date. Exact results for every save are unverified. Forge history exclusions, Bookseller duplicate handling and fixed stock remain conditional; new reference results are cross-checked against pinned upstream outputs.",
       "sources": [
         {
           "label": "Geode opening rules",
@@ -42,6 +42,10 @@
         {
           "label": "Traveling Cart reference",
           "url": "https://stardewvalleywiki.com/Traveling_Cart"
+        },
+        {
+          "label": "Stardew Predictor reference algorithm",
+          "url": "https://github.com/MouseyPounds/stardew-predictor/blob/master/stardew-predictor.js"
         }
       ]
     },

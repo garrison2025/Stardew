@@ -128,7 +128,7 @@
     "steps": [
       [
         "Choose a prediction model",
-        "Start with geode alternatives, Golden Coconuts, Mystery Boxes, special mine floors, Traveling Cart stock or the event calendar."
+        "Start with geode alternatives, Golden Coconuts, Mystery Boxes, mine floors, Traveling Cart, event calendar, Forge enchantments, Prize Tickets or Bookseller visits."
       ],
       [
         "Set the appropriate inputs",
@@ -172,6 +172,10 @@
       [
         "How does the Stardew Valley geode predictor work?",
         "Compare alternative outcomes for the next opening under the reference random model. The Stardew geode predictor uses the relevant game seed and opening count; the private workspace accepts your own IDs locally. Results are not guaranteed for unsupported events."
+      ],
+      [
+        "Can I predict enchantments, Prize Tickets and the Bookseller?",
+        "Yes. The separate reference panels use the relevant counters or season. Forge shows three alternatives per tool; Prize Tickets include repeating rewards; Bookseller shows two dates and seeded offers. Compared with pinned upstream outputs, not certified against every actual save."
       ]
     ]
   },
