@@ -125,6 +125,10 @@
       "gitBlob": "0af28219b4f1a571193e5b8f60463aec41b4a8cb"
     },
     {
+      "path": "src/lib/forge-rewards.ts",
+      "gitBlob": "9a5299986e40203bc6984941cfece1b30f5c6779"
+    },
+    {
       "path": "src/lib/game-collections.ts",
       "gitBlob": "b2e907e7ff76eaff248de2e7b19e6e39dec58a27"
     },
@@ -138,7 +142,7 @@
     },
     {
       "path": "src/lib/geode-prediction.ts",
-      "gitBlob": "d5af4011cdb2be534083d1ed715222aa806c8b59"
+      "gitBlob": "5bc4a4961883224877b9e1e05a268918de32eb09"
     },
     {
       "path": "src/lib/geode-targets.ts",
@@ -206,7 +210,7 @@
     },
     {
       "path": "src/lib/private-saved-counts.ts",
-      "gitBlob": "840778d67b343730203e6f7dcc78811b4cdaee03"
+      "gitBlob": "5adab4d14c0d453937a54e1d83aef739a2494ffe"
     },
     {
       "path": "src/lib/processing.ts",
@@ -254,7 +258,7 @@
     },
     {
       "path": "src/lib/save-parser-core.ts",
-      "gitBlob": "a845aeda4ca31f0ea21c872f880723db7b0ef19a"
+      "gitBlob": "bdbff035480f752da6d1b2b246a8234abff552de"
     },
     {
       "path": "src/lib/save-professions.ts",
@@ -313,5 +317,5 @@
       "gitBlob": "82f03cb8e496ef429736f978a12c815418318e5a"
     }
   ],
-  "id": "ref-pc-1.6.15-20261129-r37"
+  "id": "ref-pc-1.6.15-20261130-r42"
 }

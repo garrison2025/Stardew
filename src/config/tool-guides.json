@@ -176,6 +176,10 @@
       [
         "Can I predict enchantments, Prize Tickets and the Bookseller?",
         "Yes. The separate reference panels use the relevant counters or season. Forge shows three alternatives per tool; Prize Tickets include repeating rewards; Bookseller shows two dates and seeded offers. Compared with pinned upstream outputs, not certified against every actual save."
+      ],
+      [
+        "Can I prefill Forge and Prize Ticket counters from a save?",
+        "Yes, the private PC 1.6.15 save prefill reads recognized timesEnchanted and ticketPrizesClaimed counters and the calendar year, season and day. Missing or unsupported counters remain blank; zero is retained only when observed or entered manually."
       ]
     ]
   },

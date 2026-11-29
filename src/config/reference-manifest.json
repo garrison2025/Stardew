@@ -83,7 +83,8 @@
         "src/lib/cart-stock.ts",
         "src/lib/cart-stock-reference.ts",
         "src/lib/geode-targets.ts",
-        "src/lib/extra-predictions.ts"
+        "src/lib/extra-predictions.ts",
+        "src/lib/forge-rewards.ts"
       ],
       "sources": [
         "https://stardewvalleywiki.com/Traveling_Cart",
@@ -95,7 +96,7 @@
         "https://stardewvalleywiki.com/Golden_Coconut"
       ],
       "sourceRights": "pending",
-      "scope": "PC 1.6.15 numerical reference; exact save-day and game fixtures pending; cross-container alternative and stock-bounded greedy target planning; coconut, three mystery box scenarios and mine floor candidates"
+      "scope": "PC 1.6.15 numerical reference; exact save-day and game fixtures pending; cross-container alternative and stock-bounded greedy target planning; coconut, three mystery box scenarios and mine floor candidates; Forge, Prize Tickets and Bookseller matched to pinned upstream blob f84c2b30a32a04c3485ddabfba2be57cb0cde596; observed counters and calendar prefill"
     },
     {
       "path": "/tracker/",
