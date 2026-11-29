@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "scope": "Competitor-aligned evidence triage; no legal approval inferred",
+  "candidateTerrain": "excluded in independently built candidate only",
+  "advertisingApproved": false,
+  "rows": [
+    {
+      "path": "/",
+      "classification": "mixed",
+      "functionalBasis": "Original map renderer and mechanics; player-supplied terrain import.",
+      "remainingScope": "Starplan masks, starter coordinates and greenhouse patches excluded by candidate build; game-dependent names, building data and other map exceptions still need review.",
+      "files": [
+        "src/lib/map-model.ts",
+        "src/lib/farm-templates.ts",
+        "src/lib/farm-details.ts",
+        "src/lib/layout-presets.ts",
+        "src/lib/indoor-model.ts",
+        "src/lib/indoor-presets.ts",
+        "src/lib/irrigation-optimizer.ts",
+        "src/lib/screenshot-grids.ts",
+        "src/lib/data-layers.ts",
+        "src/lib/builtin-farm-preview.ts",
+        "src/lib/compact-farm-identity.ts",
+        "src/lib/farm-access.ts",
+        "src/lib/junimo-coverage.ts",
+        "src/lib/garden-diagnostics.ts",
+        "src/lib/observed-farm-preview.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Farm_Maps",
+        "https://stardewvalleywiki.com/Carpenter%27s_Shop",
+        "https://stardewvalleywiki.com/Sprinkler",
+        "https://github.com/Pathoschild/StardewMods/tree/f804f7135d3f7c3aa663be9f78187cee0fe2f997/DataLayers",
+        "https://github.com/StephenFluin/starplan/tree/7ee52554a2e48f47a9d99e256830d7b1b2e5954f/public/assets/restrictions",
+        "https://stardew.gs/buildings/",
+        "https://stardewvalleywiki.com/Junimo_Hut",
+        "https://stardewvalleywiki.com/Bee_House",
+        "https://stardewvalleywiki.com/Fruit_Trees",
+        "https://stardewvalleywiki.com/Modding:Recipe_data"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/bundles/",
+      "classification": "compilation",
+      "functionalBasis": "Independent bundle matching and progress logic.",
+      "remainingScope": "Standard bundle definitions and item combinations are a game-dependent collection; do not equate functional fields with a blanket license.",
+      "files": [
+        "src/lib/bundle-data.ts",
+        "src/lib/bundle-observations.ts",
+        "src/lib/save-bundles.ts",
+        "src/lib/bundle-progress.ts",
+        "src/lib/remixed-bundles.ts",
+        "src/lib/standard-bundle-observations.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Bundles",
+        "https://stardewvalleywiki.com/Modding:Bundles"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/museum/",
+      "classification": "compilation",
+      "functionalBasis": "Independent donation tracking, practice grid and local save observations.",
+      "remainingScope": "Named donation catalogue and item grouping remain a game-dependent collection.",
+      "files": [
+        "src/lib/museum-data.ts",
+        "src/lib/museum-progress.ts",
+        "src/lib/museum-display.ts",
+        "src/lib/museum-position-inspection.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Museum",
+        "https://stardewvalleywiki.com/Artifacts",
+        "https://stardewvalleywiki.com/Minerals"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/predictor/",
+      "classification": "mixed",
+      "functionalBasis": "Independent calculations with MouseyPounds MIT reference and retained notice.",
+      "remainingScope": "Ordered cart item pool and other extracted game data need separate scope review; algorithm notice is not game data permission.",
+      "files": [
+        "src/lib/geode-prediction.ts",
+        "src/lib/event-calendar.ts",
+        "src/lib/cart-forecast.ts",
+        "src/lib/cart-stock.ts",
+        "src/lib/cart-stock-reference.ts",
+        "src/lib/geode-targets.ts",
+        "src/lib/extra-predictions.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Traveling_Cart",
+        "https://stardewvalleywiki.com/Geode",
+        "https://stardewvalleywiki.com/Desert_Festival",
+        "https://stardewvalleywiki.com/Night_Market",
+        "https://stardewvalleywiki.com/Luck",
+        "https://github.com/MouseyPounds/stardew-predictor/blob/master/stardew-predictor.js",
+        "https://stardewvalleywiki.com/Golden_Coconut"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/tracker/",
+      "classification": "mixed",
+      "functionalBasis": "Independent structural save parser; user-provided files processed locally.",
+      "remainingScope": "Event ID and heart-level records from pinned MIT project, quest and item identifiers require underlying game-IP assessment; no dialogue needed.",
+      "files": [
+        "src/lib/save-model.ts",
+        "src/lib/save-parser-core.ts",
+        "src/lib/save-collection-ids.ts",
+        "src/lib/save-progress.ts",
+        "src/lib/save-observations.ts",
+        "src/lib/save-merge.ts",
+        "src/lib/save-milestones.ts",
+        "src/lib/save-professions.ts",
+        "src/lib/save-stats.ts",
+        "src/lib/backpack-observations.ts",
+        "src/lib/storage-observations.ts",
+        "src/lib/player-observations.ts",
+        "src/lib/save-quests.ts",
+        "src/lib/story-observations.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Saves",
+        "https://stardewvalleywiki.com/Modding:Console_commands",
+        "https://stardewvalleywiki.com/Modding:Stats",
+        "https://stardew.gs/buildings/",
+        "https://stardewvalleywiki.com/Modding:Recipe_data",
+        "https://stardewvalleywiki.com/Modding:Achievement_data",
+        "https://stardewvalleywiki.com/Quests",
+        "https://github.com/chiefpansancolt/stardew-valley-data/tree/028b2966fee9111df26af96fd655d129e1cc0510",
+        "https://stardewvalleywiki.com/Secret_Notes",
+        "https://stardewvalleywiki.com/Journal_Scraps",
+        "https://stardewvalleywiki.com/Modding:Special_orders"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/crop-calculator/",
+      "classification": "functional",
+      "functionalBasis": "Independent arithmetic and limited transcribed numeric price, growth and yield fields; crop-data.ts identifies its method.",
+      "remainingScope": "Review provenance of the aggregate numerical tables and game-specific names; no expressive descriptions or artwork needed for computation.",
+      "files": [
+        "src/lib/crop-data.ts",
+        "src/lib/crop-growth.ts",
+        "src/lib/crop-scenarios.ts",
+        "src/lib/season-crops.ts",
+        "src/lib/processing.ts",
+        "src/lib/extra-processing.ts",
+        "src/lib/annual-rotation.ts",
+        "src/lib/outdoor-cashflow.ts",
+        "src/lib/protected-cashflow.ts",
+        "src/lib/protected-crops.ts",
+        "src/lib/farm-economy.ts",
+        "src/lib/economy-recipes.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Crops",
+        "https://stardewvalleywiki.com/Dehydrator",
+        "https://stardewvalleywiki.com/Mill",
+        "https://stardewvalleywiki.com/Cask",
+        "https://stardewvalleywiki.com/Keg",
+        "https://stardewvalleywiki.com/Preserves_Jar"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/fair-calculator/",
+      "classification": "functional",
+      "functionalBasis": "Independent score formula, thresholds and editable prices/categories in game-rules.ts.",
+      "remainingScope": "Separate optional named item reference catalogue from manual scoring rules.",
+      "files": [
+        "src/lib/game-rules.ts",
+        "src/lib/fair-optimize.ts",
+        "src/lib/fair-samples.ts",
+        "src/lib/fair-stock.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Stardew_Valley_Fair",
+        "https://stardewvalleywiki.com/Modding:Items"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/fishing/",
+      "classification": "compilation",
+      "functionalBasis": "Independent season/location filters and catch-condition logic.",
+      "remainingScope": "Named fish catalogue and location/condition compilation require provenance review.",
+      "files": [
+        "src/lib/game-collections.ts",
+        "src/lib/fish-conditions.ts",
+        "src/lib/fish-reference.ts",
+        "src/lib/fish-routes.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Fish"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/perfection/",
+      "classification": "mixed",
+      "functionalBasis": "Independent weighted-score calculation and local observations.",
+      "remainingScope": "Named goal and collection lists are separate from the score formula.",
+      "files": [
+        "src/lib/game-rules.ts",
+        "src/lib/monster-goals.ts",
+        "src/lib/private-saved-counts.ts",
+        "src/lib/player-observations.ts",
+        "src/lib/team-perfection.ts",
+        "src/lib/perfection-checklist.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Perfection",
+        "https://stardewvalleywiki.com/Adventurer%27s_Guild"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/crafting/",
+      "classification": "compilation",
+      "functionalBasis": "Independent quantity and ingredient calculator.",
+      "remainingScope": "Recipe catalogue and unlock lists are game-derived; material counts are functional but aggregate rights remain unconfirmed.",
+      "files": [
+        "src/lib/game-collections.ts",
+        "src/lib/recipe-unlocks.ts",
+        "src/lib/backpack-observations.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Crafting",
+        "https://stardewvalleywiki.com/Crab_Pot"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/shipping/",
+      "classification": "compilation",
+      "functionalBasis": "Independent progress calculation.",
+      "remainingScope": "Named shipping catalogue and acquisition descriptions require separate review.",
+      "files": [
+        "src/lib/game-collections.ts",
+        "src/lib/shipping-reference.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Shipping"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/cooking/",
+      "classification": "compilation",
+      "functionalBasis": "Independent ingredient totals and alternatives.",
+      "remainingScope": "Complete recipe and unlock catalogue remains game-dependent; no original recipe descriptions required.",
+      "files": [
+        "src/lib/game-collections.ts",
+        "src/lib/recipe-unlocks.ts",
+        "src/lib/cooking-expansion.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Cooking"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/golden-walnuts/",
+      "classification": "mixed",
+      "functionalBasis": "Independent counts, grouping and short navigation labels.",
+      "remainingScope": "Task coordinates, puzzle and quest hints may reflect protected game expression; retain only necessary functional fields under documented basis.",
+      "files": [
+        "src/lib/walnut-data.ts",
+        "src/lib/walnut-observations.ts",
+        "src/lib/walnut-progress.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Golden_Walnut"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/farm-comparison/",
+      "classification": "mixed",
+      "functionalBasis": "Independent practice maps and comparative numeric estimates.",
+      "remainingScope": "Pinned geometry and exact starter capacities excluded in candidate; published aggregate estimates and labels remain reviewable.",
+      "files": [
+        "src/lib/game-rules.ts",
+        "src/lib/farm-details.ts",
+        "src/lib/farm-templates.ts",
+        "src/lib/farm-reference-capacity.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Farm_Maps"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/grandpa-calculator/",
+      "classification": "functional",
+      "functionalBasis": "Independent score formula and numerical thresholds in game-rules.ts.",
+      "remainingScope": "Limit game names and achievement labels to what is necessary for compatibility.",
+      "files": [
+        "src/lib/game-rules.ts",
+        "src/lib/save-milestones.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Grandpa"
+      ],
+      "commercialStatus": "not-cleared"
+    },
+    {
+      "path": "/skills/",
+      "classification": "functional",
+      "functionalBasis": "Independent numeric XP and mastery calculations.",
+      "remainingScope": "Profession names and game-specific identifiers separate from numeric formulas.",
+      "files": [
+        "src/lib/game-rules.ts",
+        "src/lib/save-professions.ts",
+        "src/lib/player-observations.ts"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Skills",
+        "https://stardewvalleywiki.com/Modding:Console_commands"
+      ],
+      "commercialStatus": "not-cleared"
+    }
+  ],
+  "shared": {
+    "originalArt": "independent artwork and CC0 Kenney assets; retain credit evidence",
+    "mitNotices": [
+      "public/licenses/mouseypounds.txt",
+      "public/licenses/stardew-checkup.txt",
+      "public/licenses/stardew-valley-data.txt"
+    ],
+    "brand": "Independent Field & Farm identity; trademark/domain review remains separate",
+    "sourcePolicy": "No copied Wiki prose, official imagery or game dialogue; source references are not a permission grant."
+  }
+}

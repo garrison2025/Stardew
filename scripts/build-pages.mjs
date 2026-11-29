@@ -3,6 +3,7 @@ import {readFileSync,rmSync,cpSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {approvedOrigins} from './production-seo.mjs';
+import {addOwnershipVerification} from './adsense-ownership.mjs';
 // GitHub/local builds and Cloudflare branch previews never become indexable.
 // On Cloudflare main, use the reviewed release config, never an env-only bypass.
 export function pagesBuildMode(release,env,identity,publication){
@@ -20,7 +21,7 @@ export function runPagesBuild(env=process.env){
  if(mode==='production')approvedOrigins(release,pages,identity.canonicalOrigin);
  const child=spawnSync(process.platform==='win32'?'npm.cmd':'npm',['run',mode==='production'?'build:production':'build:preview'],{stdio:'inherit',env:{...env,PUBLIC_SITE_ORIGIN:identity.canonicalOrigin,PUBLIC_WORKSPACE_ORIGIN:identity.canonicalOrigin,PUBLIC_APPROVED_RELEASE:'0',PUBLIC_FREE_REFERENCE_RELEASE:mode==='free-index'?'1':'0'}});
  assert.equal(child.status,0,'Pages '+mode+' build failed');
- if(mode==='free-index'){const indexed=spawnSync(process.execPath,['scripts/build-free-index.mjs'],{stdio:'inherit',env});assert.equal(indexed.status,0,'Free reference indexing failed');}
+ if(mode==='free-index'){const indexed=spawnSync(process.execPath,['scripts/build-free-index.mjs'],{stdio:'inherit',env});assert.equal(indexed.status,0,'Free reference indexing failed');const ownership=addOwnershipVerification('dist',env.ADSENSE_PUBLISHER_ID,mode,identity,release);console.log(JSON.stringify(ownership));}
  if(mode==='production'){rmSync('dist',{recursive:true,force:true});cpSync('dist-production','dist',{recursive:true});}
  console.log('Pages output dist: '+mode+'; ads disabled, original data preserved.');
 }
