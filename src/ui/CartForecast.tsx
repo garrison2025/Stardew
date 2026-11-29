@@ -5,7 +5,7 @@ import {download} from '../lib/local';
 
 const example: CartStart = {gameId: '123456789', year: 1, season: 'autumn', day: 1, legacy: false, includeNightMarket: true};
 
-export default function CartForecast({workspace}: {workspace: boolean}) {
+export default function CartForecast({workspace,savedStart}: {workspace:boolean;savedStart?:CartStart}) {
  const [input,setInput] = useState({...example,gameId:workspace?'':example.gameId});
  const [forecast,setForecast] = useState<ReturnType<typeof forecastCartStock>>([]);
  const [guarantee,setGuarantee]=useState(''),[stockQuery,setStockQuery]=useState('');
@@ -14,6 +14,10 @@ export default function CartForecast({workspace}: {workspace: boolean}) {
  const [busy,setBusy] = useState(false);
  const [ready,setReady] = useState(false);
  useEffect(()=>setReady(true),[]);
+ useEffect(()=>{
+  setInput({...(savedStart??example),gameId:savedStart?.gameId??(workspace?'':example.gameId),includeNightMarket:true});
+  setForecast([]);setError('');setStatus(savedStart?'Dates loaded from the shared local save selection.':'');
+ },[savedStart,workspace]);
  function change(next: Partial<CartStart>) {
   setInput(value=>({...value,...next}));
   setForecast([]);
