@@ -317,6 +317,7 @@ body{background:var(--studio-cream)}
  .immersive-studio .map-viewport .map-brush-label{max-width:calc(100% - 16px);font-size:11px}
  .immersive-studio .map-viewport .map-minimap button{min-width:36px;min-height:32px}
  .immersive-studio .map-viewport .mini-show{min-height:36px}
- .immersive-studio.map-focus .map-viewport{height:clamp(350px,72dvh,720px);max-height:none;aspect-ratio:auto}
+ .journal-home .map-first-page .map-first.map-focus .map-viewport,
+ .journal-content .workspace-map.map-focus .map-viewport{height:clamp(350px,72dvh,720px);min-height:clamp(350px,72dvh,720px);max-height:none;aspect-ratio:auto;flex:0 0 auto}
  .immersive-studio .map-selection-actions button{min-height:44px}
 }

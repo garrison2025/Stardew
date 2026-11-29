@@ -131,7 +131,7 @@ try{
      return readFile(await (await dl).path());
     };
     await page.getByRole('button',{name:'Fit',exact:true}).click();
-    const before=await exportPng();
+    const before=await exportPng();await writeFile('live-mobile-evidence/additional-object-art-before.png',before);
     const specimens=[
      ['Barn (game footprint)','game-barn',7,4,34,10,44,10],
      ['Coop (game footprint)','game-coop',6,3,34,18,44,18],
@@ -168,19 +168,27 @@ try{
      const color=(im,x,y)=>{const p=(y*im.w+x)*4;return im.p.slice(p,p+3)};
      const eq=(x,y)=>x.every((v,i)=>v===y[i]);
      return specimens.map(([label,id,w,h,ax,ay,bx,by])=>{
-      let both=0,matching=0;
-      // Compare native output excluding unchanged terrain; transparent pixels
-      // can differ by ground texture. Matching changed RGB proves actual art.
+      let both=0,matching=0,controlled=0,controlledMismatch=0;
+      // Compare changed native output, separately controlling for the ground.
+      // Translucent art and shadows over different ground colors need not have
+      // identical RGB. Where both original backgrounds match, identical sprites
+      // must produce exactly the same composited pixel.
       for(let y=-48;y<h*16;y++)for(let x=-3;x<w*16+3;x++){
        const x1=ax*16+x,y1=ay*16+y,x2=bx*16+x,y2=by*16+y;
-       const u=color(b,x1,y1),v=color(b,x2,y2);
-       if(eq(u,color(a,x1,y1))||eq(v,color(a,x2,y2)))continue;
+       const u=color(b,x1,y1),v=color(b,x2,y2),base1=color(a,x1,y1),base2=color(a,x2,y2);
+       if(eq(u,base1)||eq(v,base2))continue;
        both++;if(eq(u,v))matching++;
+       if(eq(base1,base2)){controlled++;if(!eq(u,v))controlledMismatch++;}
       }
-      return {id,label,footprint:[w,h],both,matching};
+      return {id,label,footprint:[w,h],both,matching,controlled,controlledMismatch};
      });
     },{before:'data:image/png;base64,'+before.toString('base64'),after:'data:image/png;base64,'+after.toString('base64'),specimens});
-    for(const row of additional){assert.ok(row.matching>=25,row.id+' insufficient matching native art: '+JSON.stringify(row));assert.ok(row.matching/row.both>=.6,row.id+' duplicated art differs: '+JSON.stringify(row));}
+    console.log(JSON.stringify({additional}));
+    for(const row of additional){
+     assert.ok(row.matching>=25,row.id+' insufficient matching native art: '+JSON.stringify(row));
+     assert.ok(row.controlled>=8,row.id+' insufficient equal-ground pixel coverage: '+JSON.stringify(row));
+     assert.equal(row.controlledMismatch,0,row.id+' duplicated art differs on the same ground color: '+JSON.stringify(row));
+    }
     await page.screenshot({path:'live-mobile-evidence/additional-object-art-screen.png'});
    }
    assert.deepEqual(errors,[]);

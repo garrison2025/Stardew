@@ -63,6 +63,7 @@ try{
    const normalHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
    await page.getByRole('button',{name:'Focus',exact:true}).tap();
    await page.locator('.map-focus').waitFor();
+   await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-focus.png'});
    await page.waitForFunction(h=>document.querySelector('.map-viewport').clientHeight>h,normalHeight);
    const focusHeight=await page.locator('.map-viewport').evaluate(c=>c.clientHeight);
    await page.getByRole('button',{name:'Exit focus',exact:true}).tap();
