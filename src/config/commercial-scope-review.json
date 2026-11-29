@@ -335,5 +335,26 @@
     ],
     "brand": "Independent Field & Farm identity; trademark/domain review remains separate",
     "sourcePolicy": "No copied Wiki prose, official imagery or game dialogue; source references are not a permission grant."
-  }
+  },
+  "sourcePolicy": "Use independent logic, original artwork, minimum compatibility identifiers and functional numeric fields; no Wiki prose, official artwork or game dialogue. Retain source notices. Source URLs and competitor practice are not blanket grants.",
+  "evidenceDate": "2026-11-29",
+  "reviewBasis": [
+    "https://www.copyright.gov/help/faq/faq-protect.html",
+    "https://www.copyright.gov/register/tx-databases.html",
+    "https://www.stardewvalley.net/terms/",
+    "https://stardewvalleywiki.com/Stardew_Valley_Wiki:Copyrights"
+  ],
+  "inspectedExamples": [
+    "src/lib/crop-data.ts",
+    "src/lib/game-rules.ts",
+    "src/lib/game-collections.ts",
+    "src/lib/recipe-unlocks.ts",
+    "src/lib/fish-reference.ts",
+    "src/lib/shipping-reference.ts",
+    "src/lib/farm-details.ts",
+    "src/lib/walnut-data.ts",
+    "src/lib/story-observations.ts",
+    "src/lib/save-quests.ts",
+    "src/lib/cart-stock-reference.ts"
+  ]
 }
