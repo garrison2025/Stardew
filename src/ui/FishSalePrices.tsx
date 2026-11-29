@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {fishRoute} from '../lib/fish-routes';
 import {fishReference,fishPrice} from '../lib/fish-reference';
 const professions=[{label:'No price bonus',factor:100},{label:'Fisher (+25%)',factor:125},{label:'Angler (+50%)',factor:150}] as const;

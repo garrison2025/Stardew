@@ -308,3 +308,15 @@ body{background:var(--studio-cream)}
 .journal-content .map-first .map-bottom span:last-child{color:#eaf1e6}
 .catalog-top h3 small{color:#536b5b}
 .tablewrap[tabindex="0"]:focus-visible{outline:2px solid #386d4c;outline-offset:2px}
+
+/* R39 mobile: make the map the primary workspace without hiding editing actions. */
+@media(max-width:700px){
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport{height:clamp(330px,56dvh,480px);min-height:330px}
+ .journal-content .map-first .map-center .map-control-deck>.map-toolbar{gap:3px;padding:3px}
+ .immersive-studio .map-viewport .map-overlay-label{left:6px;top:5px;padding:3px 6px;font-size:10px}
+ .immersive-studio .map-viewport .map-brush-label{max-width:calc(100% - 16px);font-size:11px}
+ .immersive-studio .map-viewport .map-minimap button{min-width:36px;min-height:32px}
+ .immersive-studio .map-viewport .mini-show{min-height:36px}
+ .immersive-studio.map-focus .map-viewport{height:clamp(350px,72dvh,720px);max-height:none;aspect-ratio:auto}
+ .immersive-studio .map-selection-actions button{min-height:44px}
+}

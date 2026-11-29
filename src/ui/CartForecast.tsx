@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {CART_SEASONS,type CartStart,type CartSeason} from '../lib/cart-forecast';
 import {forecastCartStock} from '../lib/cart-stock';
 import {download} from '../lib/local';

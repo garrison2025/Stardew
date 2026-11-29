@@ -1,4 +1,3 @@
-import React from 'react';
 import {observedBundleStatus} from '../lib/bundle-observations';
 import {CATALOGS} from '../lib/game-collections';
 import {MUSEUM_ITEMS} from '../lib/museum-data';

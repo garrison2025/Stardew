@@ -43,6 +43,10 @@
       [
         "How do I plan crop blocks?",
         "Select a crop marker, choose a sprinkler and turn on the irrigation and scarecrow overlays. The reference layouts include modeled watered and protected crop blocks. Check actual terrain, crop eligibility and access in the game."
+      ],
+      [
+        "How can I use the Stardew Valley farm layout planner?",
+        "Choose a farm reference, place buildings and crops, and check sprinkler coverage. Select an existing object to duplicate a group or pick the same brush. Use Focus on a phone to enlarge the map, and export PNG or an editable layout code."
       ]
     ]
   },
@@ -78,6 +82,10 @@
       [
         "Can I track remixed bundles from a save?",
         "Merge a supported main save, then load observed definitions in the remixed tracker and confirm the copy. An exact standard definition can independently add positive donations to the standard checklist; unknown and false observations never clear manual progress."
+      ],
+      [
+        "What does the Stardew Valley bundle checklist track?",
+        "Review Stardew Valley Community Center bundles room by room. The Stardew bundle checklist distinguishes required quantities, quality and donated slots; remixed requirements must be verified separately."
       ]
     ]
   },
@@ -109,6 +117,10 @@
       [
         "Can I arrange museum donations and inspect a saved display?",
         "Group all 95 reference items on an independent practice sheet. In the private workspace, import an exported sheet or inspect positive saved donation tile coordinates. No game room geometry, valid empty display slots or save modifications are inferred."
+      ],
+      [
+        "How do I finish the Stardew Valley museum collection?",
+        "Use the Stardew Valley museum checklist to filter undonated artifacts and minerals. The Stardew museum layout is an editable practice sheet rather than a replica of the in-game room."
       ]
     ]
   },
@@ -156,6 +168,10 @@
       [
         "Can I predict Golden Coconuts, Mystery Boxes and mine floors?",
         "Yes, using the separate reference sections. Golden Coconuts share the geode count; Mystery Boxes use a distinct counter but openings also advance the geode count. Three mystery box scenarios use fixed book and mastery assumptions; skill-dependent rewards are conditional. Dinosaur floors are potential candidates, not guaranteed maps."
+      ],
+      [
+        "How does the Stardew Valley geode predictor work?",
+        "Compare alternative outcomes for the next opening under the reference random model. The Stardew geode predictor uses the relevant game seed and opening count; the private workspace accepts your own IDs locally. Results are not guaranteed for unsupported events."
       ]
     ]
   },
@@ -185,10 +201,6 @@
         "Yes. The private workspace keeps named farm profiles in separate local databases. Switch profiles before importing another farm; identifiable saves cannot merge into a differently bound profile. Save or export edits first. Farmhands are separate observations, not a shared perfection calculation."
       ],
       [
-        "How many steps have I taken in Stardew Valley?",
-        "Open the private workspace and choose the main save. Read Steps taken in the observed fields. The value is read from the player's stepsTaken statistic; absent or duplicate records stay unknown."
-      ],
-      [
         "Can I inspect chest and fridge inventory in my save?",
         "Review positive backpack and recognized storage quantities separately in the private workspace. The 1.6.15 reference reader also looks for the single vanilla Junimo inventory and supported machine products marked ready. Other linked inventories and unobserved quantities remain outside the totals."
       ],
@@ -199,6 +211,10 @@
       [
         "Can I track special orders, achievements and secret notes?",
         "Open the private save workspace, inspect a supported main save and review recognized positive order, achievement, note and story IDs. Merge to load the latest observations in the perfection view. The public reference checklists do not read private progress. Active-order objective counts are snapshots, not guaranteed current eligibility."
+      ],
+      [
+        "How many steps have I taken in Stardew Valley?",
+        "Open the Stardew tracker in the separate local workspace and inspect the main SaveGame file. Steps taken is displayed when recognized; a missing field is unknown, not zero."
       ]
     ]
   },
@@ -250,6 +266,10 @@
       [
         "Can I compare several processing devices and wine aging in one season?",
         "Yes. The daily economy uses shared raw stock, available kegs, jars, dehydrators, user-confirmed mill throughput and accessible casks. Set the processing tail and wine quality target. The fixed planting schedule and greedy dispatch are not a global optimum."
+      ],
+      [
+        "How do I compare Stardew Valley crop profits?",
+        "Use the Stardew Valley profit calculator to compare net revenue after seed costs, the planting day and available land. The Stardew crop planner also separates raw sales from modeled processing returns."
       ]
     ]
   },
@@ -281,6 +301,10 @@
       [
         "What items help win the Stardew Valley Fair?",
         "The reference candidate library offers one example per recognized category. Six different categories maximize the variety bonus; nine occupied slots and strong item scores can reach the 90-point first-place threshold. Confirm actual price, quality and quantity."
+      ],
+      [
+        "How do I use the Stardew Valley Grange Display calculator?",
+        "Enter the actual sale values, quality and categories of your items. The Grange Display calculator compares feasible nine-slot selections, then lets you apply and inspect the suggested score."
       ]
     ]
   },
@@ -316,6 +340,10 @@
       [
         "Are alternate fish locations included?",
         "Each collection card has a detailed reference with location, time, season and weather where listed. Special bait, fishing level and location unlocks can affect results; the main-route filter is not an exhaustive catchability engine."
+      ],
+      [
+        "How can I compare Stardew fish prices?",
+        "Choose a fish, quality and applicable fishing profession to calculate unit and total prices. Use the separate collection filters for season, location and catch conditions."
       ]
     ]
   },
@@ -359,6 +387,10 @@
       [
         "How are alternative Stardrop records treated?",
         "The level-100 mine chest-consumed marker can confirm that reference source without double-counting the mail flag. A maximum-stamina completion flag is displayed separately; it does not identify every source or override the conservative score."
+      ],
+      [
+        "How does the Stardew Valley perfection tracker estimate 100%?",
+        "The Stardew perfection checklist combines weighted goals, distinguishes observed minimums from manual counts and shows an uncertainty range. The multiplayer calculation uses the highest individual category counts and shared goals once."
       ]
     ]
   },
@@ -394,6 +426,10 @@
       [
         "How does Trapper change the Crab Pot recipe?",
         "With Trapper selected, each planned Crab Pot uses 25 Wood and 2 Copper Bars instead of 40 Wood and 3 Iron Bars."
+      ],
+      [
+        "Where can I find Stardew Valley crafting recipes?",
+        "Filter the 149 standard recipes by unlock method or item name. Plan batches, compare direct ingredient requirements with owned materials and mark only items actually crafted."
       ]
     ]
   },
@@ -425,6 +461,10 @@
       [
         "How do I find missing shipping items?",
         "Filter incomplete entries by category or common acquisition season, then export the missing list with source hints. Owning or selling to a shop does not confirm shipping."
+      ],
+      [
+        "How can I use the Stardew Valley shipping list?",
+        "Filter the 154 Full Shipment reference entries by category or missing progress. Record Stardew Valley items shipped through the appropriate game action, not simply acquired or sold to a shop."
       ]
     ]
   },
@@ -464,6 +504,10 @@
       [
         "Can I use large eggs, goat milk or existing dishes?",
         "Choose a concrete accepted egg, milk or selected fish for direct grouped ingredients. Intermediate stock is deducted once in the separate expansion view. Unresolved groups remain manual."
+      ],
+      [
+        "Does this cover Stardew cooking recipes?",
+        "Search the 81 standard meals by ingredient or name, check unlock hints and plan direct or expanded ingredient requirements. Mark dishes only after cooking them."
       ]
     ]
   },
@@ -503,6 +547,10 @@
       [
         "Does the map show all actual walnut locations?",
         "Known tile markers are plotted on independent coordinate grids by game map. Other tasks have location and puzzle guidance; the plot is not a terrain or navigation map. Lifetime and golden-parrot markers are separate from individual completed tasks."
+      ],
+      [
+        "What is the difference between collected and spendable Golden Walnuts?",
+        "The checklist tracks lifetime progress toward 130, while the upgrade ledger subtracts spending. Known tile markers and puzzle hints are reference aids; ambiguous save evidence stays unknown."
       ]
     ]
   },
@@ -546,6 +594,10 @@
       [
         "Is the mountain farm the Hill-top Farm?",
         "The eight standard farm choices include Hill-top Farm, not a separate Mountain Farm. If you mean the mining-oriented farm with cliffs and a quarry, select Hill-top above. The Mountain area north of town and modded farm layouts are different; this comparison does not cover those maps."
+      ],
+      [
+        "How do I compare Stardew Valley farm maps?",
+        "Compare eight reference layouts, including the Stardew Valley Standard Farm, by accessible, buildable and tillable flags. Open a matching starter plan to try placement; these maps use independent artwork and do not recreate every game obstacle."
       ]
     ]
   },
@@ -573,6 +625,10 @@
       [
         "Can I load a save?",
         "In the private workspace you can explicitly load recognized earnings and skill XP-derived levels; remaining achievements are manual."
+      ],
+      [
+        "How do I calculate Grandpa’s evaluation in Stardew Valley?",
+        "Enter lifetime earnings, levels, friendship and confirmed achievements. The calculator shows the reference point total and how far it is from the four-candle threshold of 12."
       ]
     ]
   },
@@ -608,6 +664,10 @@
       [
         "Can I see my actual saved professions?",
         "A recognized main-player profession ID list can display recorded vanilla choices. Other farmhands' recognized choices are shown separately in the save inspection. Unknown records stay unknown."
+      ],
+      [
+        "How do I check skill progress and professions?",
+        "Enter XP or read recognized saved values in the private workspace. Compare the five skill levels and profession branches, and track mastery separately."
       ]
     ]
   }
