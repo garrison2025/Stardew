@@ -287,6 +287,20 @@ try{
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' '+entry.path+' overflow');
           }
         }
+        // Verify the actual CSS motion policy without relying on wall-clock timings.
+        if(!isPrivate){
+          const menu=page.locator('.journal-directory');
+          const menuPanel=menu.locator('.journal-directory-grid');
+          await page.emulateMedia({reducedMotion:'no-preference'});
+          await menu.locator('summary').click();
+          assert.equal(await menuPanel.evaluate(el=>getComputedStyle(el).animationName),'workbench-pop',name+' menu entrance');
+          await menu.locator('summary').click();
+          await page.emulateMedia({reducedMotion:'reduce'});
+          await menu.locator('summary').click();
+          assert.equal(await menuPanel.evaluate(el=>getComputedStyle(el).animationName),'none',name+' reduced motion');
+          await menu.locator('summary').click();
+          await page.emulateMedia({reducedMotion:null});
+        }
         await page.goto(site.origin+'/tracker/');
         await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
         if(isPrivate)await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>el.textContent==='Loading local progress…'));
