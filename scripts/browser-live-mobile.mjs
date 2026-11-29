@@ -82,6 +82,7 @@ try{
    await settle();assertClean('planner interactions');
    await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-planner.png'});
    await page.goto(origin+'/workspace/tracker/');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+   await page.getByLabel('Choose main save file',{exact:true}).waitFor();
    await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'synthetic-mobile.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>')});
    await page.getByText('1.6.15',{exact:true}).first().waitFor();
    await settle();assertClean('tracker import');

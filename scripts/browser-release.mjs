@@ -253,6 +253,7 @@ async function verifyMobile(browser, device, testAndroidPinch){
 
     await page.goto(privateSite.origin+'/tracker/');
     await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+    await page.getByLabel('Choose main save file',{exact:true}).waitFor();
     await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({
       name:'mobile-validation.xml',mimeType:'text/xml',
       buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>'),
