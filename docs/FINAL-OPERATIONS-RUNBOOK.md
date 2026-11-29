@@ -15,3 +15,6 @@ The retained-project build guard also checks the Cloudflare-provided CF_PAGES_UR
 
 ## Phased free indexing
 `free-publication.json` records 14 eligible non-map routes for operational discovery and holds the two map routes. Existing development and commercial gates remain false. Main retained Pages build selects free-index mode, while feature and legacy deployments remain noindex. Verify actual apex sitemap and exact revisions before submitting it. This does not remove map assets or grant rights. Commercial distribution and ad isolation are separate later review items. No new domain.
+
+## 2026-11-29 closeout follow-up
+PR119 merged at d0ad4fa702ad19420deb232d037bde44986530cb after successful full CI 46222297222. Live verification remains separate. Owner excluded Search Console index verification and actual mailbox delivery testing from current work; retain contact page and technical sitemap validation. Add Cloudflare absolute hostname noindex rules for Pages aliases (https://developers.cloudflare.com/pages/configuration/headers/), preserving access for local backup migration. Verify matching deployed revision and noindex on the alias. Do not delete old projects or clear browser records without verified backups. Keep ads disabled until rights and real origin isolation are established. No approval inferred.

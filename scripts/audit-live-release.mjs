@@ -23,8 +23,11 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
  for(const path of ['/about/','/contact/','/privacy/','/terms/','/licenses/'])await page(path,false);
  const robots=await fetcher(origin+'/robots.txt');assert.equal(robots.status,200);const body=await robots.text();assert.doesNotMatch(body,/Disallow:\s*\/\s*$/m);assert.ok(body.includes('Sitemap: '+origin+'/sitemap.xml'));
  const sitemap=await fetcher(origin+'/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),indexed.map(p=>canonicalFor(p,origin)));
+ // Verify the same deployed revision on the retained Pages alias without redirecting or migrating local records.
+ const alias=await fetcher(identity.pagesOrigin+indexed[0].path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
+ assert.equal(alias.status,200,'Pages alias status');assert.equal(revisionOf(await alias.text()),revision,'Pages alias revision');assert.match(alias.headers.get('x-robots-tag')||'',/\bnoindex\b/i,'Pages alias must not be indexed');
  const domain=await inspectDomain(identity,revision,{fetcher});assert.equal(domain.websiteReady,true,'Contact/domain readiness failed');
- return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,adsDisabled:true,domain};
+ return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,pagesAliasNoindexVerified:true,adsDisabled:true,domain};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const json=p=>JSON.parse(readFileSync(p,'utf8')),id=json('src/config/site-identity.json'),pages=json('src/config/pages.json');

@@ -37,3 +37,6 @@ export function assertProductionPage(html,page,origin){
  assert.ok(!/aggregateRating|reviewRating/.test(ld[0][1]),page.path+' unsupported rating');
  return canonical;
 }
+
+// Cloudflare Pages absolute-host rules prevent duplicate search destinations.
+export function pagesAliasNoindexHeaders(){return '\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n'}
