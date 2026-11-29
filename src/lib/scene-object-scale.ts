@@ -16,7 +16,8 @@ export function objectVisualBounds(o:Pick<Placed,'itemId'|'rotation'>){
  else if(i.id.startsWith('observed-bush-')){w=Math.max(d.w,1.5);h=Math.max(d.h,1.5)}
  else if(i.category==='Equipment'){
   if(i.art==='post'||i.art==='machine'||i.art==='bee-house'){w=Math.max(d.w,1.25);h=Math.max(d.h,1.6)}
-  else if(i.art==='sprinkler'||i.art==='chest'||i.art==='barrel'){w=Math.max(d.w,1.25);h=Math.max(d.h,1.25)}
+  else if(i.art==='sprinkler'){w=Math.max(d.w,1.1);h=Math.max(d.h,1.65)}
+  else if(i.art==='chest'||i.art==='barrel'){w=Math.max(d.w,1.15);h=Math.max(d.h,1.5)}
  }
  return {w,h,offsetX:(d.w-w)/2,offsetY:d.h-h};
 }

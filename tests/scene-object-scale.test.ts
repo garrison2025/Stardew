@@ -20,3 +20,9 @@ test('scene objects use map-size silhouettes anchored to their existing ground f
  assert.deepEqual(objectVisualBounds(p('stone-path')),{w:1,h:1,offsetX:0,offsetY:0});
  assert.deepEqual(objectVisualBounds(p('crop-parsnip')),{w:1,h:1,offsetX:0,offsetY:0});
 });
+
+test('readable single-tile sprinkler sprites remain anchored and occupy exactly one ground tile',()=>{
+ for(const id of ['basic-sprinkler','quality-sprinkler','iridium-sprinkler','nozzle-iridium']){
+ const o=p(id),v=objectVisualBounds(o);assert.equal(v.w,1.1);assert.equal(v.h,1.65);assert.ok(Math.abs(v.offsetY+v.h-1)<1e-10);assert.equal(footprint(o).length,1);
+ }
+});
