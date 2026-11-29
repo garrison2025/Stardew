@@ -1,7 +1,7 @@
 const directory=document.querySelector('.journal-directory');const directoryToggle=directory?.querySelector('summary');
 if(directory&&directoryToggle){
  document.addEventListener('pointerdown',event=>{if(directory.open&&!directory.contains(event.target))directory.open=false});
- directory.addEventListener('focusout',event=>{if(!directory.contains(event.relatedTarget))directory.open=false});
+ directory.addEventListener('focusout',event=>{if(directory.open&&!directory.contains(event.relatedTarget)){queueMicrotask(()=>{if(directory.open&&!directory.contains(document.activeElement))directory.open=false})}});
  directory.addEventListener('keydown',event=>{if(event.key==='Escape'&&directory.open){event.preventDefault();directory.open=false;directoryToggle.focus()}});
 }
 const finder = document.getElementById('tool-finder');

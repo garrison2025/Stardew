@@ -22,6 +22,7 @@ import FarmPlannerPage from '../ui/FarmPlannerPage';
 import '../styles/global.css';
 import '../styles/planner.css';
 import '../styles/field-journal.css';
+import '../styles/studio-system.css';
 export function getStaticPaths(){
  const legacy=import.meta.env.MODE==='workspace';
  const roots=pages.map(page=>({params:{route:page.slug||undefined},props:{page,workspace:legacy,prefix:''}}));
@@ -62,7 +63,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 <div class:list={['journal-shell',page.slug===''?'journal-home':'',workspace?'journal-workspace':'']}>
 <header class="journal-header">
  <div class="journal-nav">
-  <a class="journal-brand" href={toolPath("/")}><span class="journal-brandmark" aria-hidden="true">✿</span><span>Field <i>&amp;</i> Farm</span></a>
+  <a class="journal-brand" href={toolPath("/")}><span class="journal-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" shape-rendering="crispEdges"><path fill="#f4d28a" d="M3 16h18v2H3zm2 4h14v2H5z"/><path fill="#a9d19b" d="M11 8h2v8h-2zM5 4h4v2h2v5H7V9H5zm10 1h4v5h-2v2h-4V8h2z"/></svg></span><span class="studio-brand-name"><span>Field <i>&amp;</i> Farm</span><small>FARM DESIGN STUDIO</small></span></a>
   <nav aria-label="Main tools">
    {pages.filter(p=>['','crop-calculator','tracker'].includes(p.slug)).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}
   </nav>
@@ -76,7 +77,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 </header>
 <main id="main" class:list={['journal-content',page.slug===''?'planner-page':'tool-page',page.slug===''&&!workspace&&'map-first-page']}>
  {page.slug!==''&&<aside class="journal-rail" aria-label="Tool navigation">
-  <nav aria-label="Tool categories">
+  <div class="studio-rail-heading"><span>WORKSPACE</span><small>16 free tools</small></div><nav aria-label="Tool categories">
    {groups.map(group=><section class="rail-group"><h2>{group}</h2>
     {pages.filter(p=>p.group===group).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg><span>{short(p)}</span></a>)}
    </section>)}
@@ -116,7 +117,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
 {page.slug==='farm-comparison'&&<FarmCompareRoute workspace={workspace} client:load/>}
 {page.slug==='skills'&&<SkillsRoute workspace={workspace} client:load/>}
 {page.slug==='perfection'&&<PerfectionRoute workspace={workspace} client:load/>}
-<div class="journal-reading">{catalogue&&<section class="guide"><details><summary>Complete reference catalogue ({catalogue.length} entries)</summary><p>All item names are searchable in the interactive planner above. This compact reference list does not record progress.</p><ul>{catalogue.map(item=><li><strong>{item.name}</strong>{item.ingredients?.length?` — ${item.ingredients.map(i=>`${i.quantity} × ${i.name}`).join(" · ")}`:""}{item.hint?` — ${item.hint}`:""}</li>)}</ul></details></section>}<section class="guide"><div class="guide-header"><h2>{page.guideTitle}</h2><p>{page.guideText}</p></div><div class="guide-steps">{guide.steps.map(([heading,body])=><div><h3>{heading}</h3><p>{body}</p></div>)}</div><div class="tool-example" id="worked-example">
+<div class="journal-reading"><div class="studio-reading-heading"><span>FIELD NOTES</span><p>Guides, examples &amp; related tools</p></div>{catalogue&&<section class="guide"><details><summary>Complete reference catalogue ({catalogue.length} entries)</summary><p>All item names are searchable in the interactive planner above. This compact reference list does not record progress.</p><ul>{catalogue.map(item=><li><strong>{item.name}</strong>{item.ingredients?.length?` — ${item.ingredients.map(i=>`${i.quantity} × ${i.name}`).join(" · ")}`:""}{item.hint?` — ${item.hint}`:""}</li>)}</ul></details></section>}<section class="guide"><div class="guide-header"><h2>{page.guideTitle}</h2><p>{page.guideText}</p></div><div class="guide-steps">{guide.steps.map(([heading,body])=><div><h3>{heading}</h3><p>{body}</p></div>)}</div><div class="tool-example" id="worked-example">
   <h3>Worked example</h3>
   <p>{guide.example}</p>
   <p>{evidence.limitations}</p>
