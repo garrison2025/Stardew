@@ -44,6 +44,8 @@ try{
  const downloading=source.waitForEvent('download');await source.getByRole('button',{name:'Export saved projects',exact:true}).click();
  const backup=await (await downloading).path();const old=JSON.parse(await readFile(backup,'utf8'));
  assert.deepEqual(old.records['collection-v1:cooking'].done,['Fried Egg']);
+ const archiveDownload=source.waitForEvent('download');await source.getByRole('button',{name:'Export all farm profiles',exact:true}).click();
+ const archivePath=await (await archiveDownload).path();const archive=JSON.parse(await readFile(archivePath,'utf8'));assert.equal(archive.format,'field-farm-profile-archive');assert.deepEqual(archive.profiles[0].backup.records['collection-v1:cooking'].done,['Fried Egg']);
  activated=true;
  const target=await context.newPage();
  const response=await target.goto(apex+'/workspace/tracker/?migration=1');
@@ -55,8 +57,9 @@ try{
  await target.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
  await target.locator('[data-tool-finder-open]').click();
  await target.locator('#tool-finder[open]').waitFor();await target.keyboard.press('Escape');result.workspaceToolFinder=true;
- await target.getByLabel('Restore workspace backup',{exact:true}).setInputFiles(backup);
- await target.getByText('Backup validated. Nothing has been changed.',{exact:true}).waitFor();
+ await target.getByLabel('Restore workspace backup',{exact:true}).setInputFiles(archivePath);
+ await target.getByText('Farm archive validated. Select a source profile; nothing has been changed.',{exact:true}).waitFor();
+ await target.getByLabel('Choose source farm',{exact:true}).selectOption('default');result.profileArchiveValidated=true;
  target.once('dialog',d=>d.accept());
  await Promise.all([target.waitForEvent('load'),target.getByRole('button',{name:'Replace with validated backup',exact:true}).click()]);
  await target.goto(workspace+'/workspace/cooking/');
