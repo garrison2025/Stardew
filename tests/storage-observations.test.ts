@@ -39,3 +39,25 @@ test('Meadowlands uses its literal saved farm ID rather than the runtime additio
   const xml=root(body).replace('<player>','<whichFarm>'+id+'</whichFarm><player>');assert.equal(parseSave(xml).farmType,expected);
  }
 });
+
+test('one canonical Junimo inventory is counted once, even with multiple connected chests',()=>{
+ const linked=big.replace('<specialChestType>BigChest</specialChestType>','<GlobalInventoryId>JunimoChests</GlobalInventoryId>');
+ const ground='<GameLocation><name>Farm</name><objects>'+obj(linked)+obj(linked)+'</objects></GameLocation>';
+ const shared='<item><key><string>JunimoChests</string></key><value><ArrayOfItem>'+items.replace(/^<items>|<\/items>$/g,'')+'</ArrayOfItem></value></item>';
+ const candidate=root(ground).replace('</SaveGame>','<globalInventories>'+shared+'</globalInventories></SaveGame>');
+ const storage=parseSave(candidate).progress!.storage!;
+ assert.equal(storage.sharedInventories,1);
+ assert.equal(storage.containers,0);
+ assert.equal(storage.skippedContainers,2);
+ assert.deepEqual({...storageMaterials(storage,['Milk'])},{Milk:3});
+ assert.equal(parseSave(candidate.replace(shared,shared+shared)).progress!.storage!.stacks.length,0);
+ assert.equal(parseSave(candidate.replace('1.6.15','1.6.8')).progress!.storage!.stacks.length,0);
+});
+test('ready products are counted in recognized machines, excluding in-progress and unknown machines',()=>{
+ const machine=(id:string,ready:boolean,minutes:number)=>'<Object><itemId>'+id+'</itemId><bigCraftable>true</bigCraftable><readyForHarvest>'+ready+'</readyForHarvest><minutesUntilReady>'+minutes+'</minutesUntilReady><heldObject><itemId>424</itemId><quality>2</quality><stack>2</stack></heldObject></Object>';
+ const ground='<GameLocation><name>Farm</name><objects>'+obj(machine('16',true,0))+obj(machine('16',false,25))+obj(machine('9979',true,0))+'</objects></GameLocation>';
+ const storage=parseSave(root(ground)).progress!.storage!;
+ assert.equal(storage.readyMachineOutputs,1);
+ assert.deepEqual(storage.stacks,[{id:'424',quality:2,quantity:2}]);
+ assert.deepEqual({...storageMaterials(storage,['Cheese'])},{Cheese:2});
+});

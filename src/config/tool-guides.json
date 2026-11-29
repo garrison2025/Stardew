@@ -190,7 +190,7 @@
       ],
       [
         "Can I inspect chest and fridge inventory in my save?",
-        "Recognized positive backpack and ordinary chest/fridge quantities in supported saved locations can be reviewed separately in the private workspace. Linked/global containers, machine contents and complete farm inventory are not guaranteed; missing observations do not prove zero stock."
+        "Review positive backpack and recognized storage quantities separately in the private workspace. The 1.6.15 reference reader also looks for the single vanilla Junimo inventory and supported machine products marked ready. Other linked inventories and unobserved quantities remain outside the totals."
       ],
       [
         "Can I import my farm layout from a save?",

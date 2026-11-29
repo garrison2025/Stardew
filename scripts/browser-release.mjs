@@ -190,6 +190,27 @@ async function verifyMobile(browser, device, testAndroidPinch){
     const y=box.y+Number(await viewport.getAttribute('data-camera-y'))+19.5*16*scale;
     await page.touchscreen.tap(x,y);
     await counter.and(page.locator('[data-scene-count="'+(initial+1)+'"]')).waitFor();
+    async function tapTile(tx,ty){
+      await viewport.scrollIntoViewIfNeeded();
+      const at=await viewport.evaluate((el,point)=>{
+        const rect=el.getBoundingClientRect(),v=el.dataset,s=Number(v.cameraScale)*16;
+        return {x:rect.x+Number(v.cameraX)+(point.tx+.5)*s,y:rect.y+Number(v.cameraY)+(point.ty+.5)*s};
+      },{tx,ty});
+      await page.touchscreen.tap(at.x,at.y);
+    }
+    await page.getByRole('button',{name:'Select',exact:true}).tap();
+    await tapTile(10,19);
+    await page.getByRole('button',{name:'Move selection',exact:true}).tap();
+    await tapTile(11,19);
+    const confirmMove=page.getByRole('group',{name:'Confirm move',exact:true});
+    await confirmMove.getByText('Preview at tile 12, 20',{exact:true}).waitFor();
+    await confirmMove.getByRole('button',{name:'Cancel move',exact:true}).tap();
+    await confirmMove.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Move selection',exact:true}).tap();
+    await tapTile(11,19);
+    await confirmMove.getByRole('button',{name:'Confirm move',exact:true}).tap();
+    await confirmMove.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Undo',exact:true}).tap();
     await page.getByRole('button',{name:'Undo',exact:true}).tap();
     await counter.and(page.locator('[data-scene-count="'+initial+'"]')).waitFor();
     const beforeZoom=Number(await viewport.getAttribute('data-camera-scale'));
