@@ -127,7 +127,9 @@ const mobileCatalog=page.getByRole('button',{name:'Toggle object library',exact:
 assert.equal(await mobileCatalog.getAttribute('aria-expanded'),'false');
 const mobileCanvasBox=await page.locator('.map-viewport').boundingBox();
 const mobileToolbarBox=await page.locator('.map-first .map-toolbar').boundingBox();
-assert.ok(mobileCanvasBox&&mobileToolbarBox&&mobileToolbarBox.y>=mobileCanvasBox.y+mobileCanvasBox.height-1);
+assert.ok(mobileCanvasBox&&mobileToolbarBox&&mobileToolbarBox.y+mobileToolbarBox.height<=mobileCanvasBox.y+1,'Mobile editing tools must be above the map');
+assert.ok(await page.getByRole('group',{name:'Farm editors',exact:true}).isVisible());
+assert.ok(await page.locator('.map-first .map-toolbar button:visible').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=43.5)),'Mobile dock touch targets must remain at least 44px high');
 await page.screenshot({path:'test-artifacts/scene-mobile-default.png'});
 assert.equal(await page.locator('#map-object-library .catalog-items canvas').count(),0);
 assert.equal(await page.locator('#map-settings .landscape-thumb').count(),0);

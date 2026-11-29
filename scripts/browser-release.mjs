@@ -266,7 +266,7 @@ try{
           return route.continue();
         });
         const page=await context.newPage();
-        page.on('pageerror',err=>errors.push(page.url()+' · '+String(err)));
+        page.on('pageerror',err=>errors.push(page.url()+' · '+String(err)+(err.stack?'\n'+err.stack:'')));
         page.on('requestfailed',req=>{if(req.resourceType()==='script')failedRequests.push(req.url()+' · '+req.failure()?.errorText)});
         for(const width of [360,390,768,1024,1440]){
           await page.setViewportSize({width,height:900});
