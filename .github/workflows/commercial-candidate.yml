@@ -1,0 +1,22 @@
+name: Independent terrain candidate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/build-commercial-candidate.mjs
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: independent-terrain-candidate
+          path: dist-commercial-candidate/

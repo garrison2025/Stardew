@@ -8,3 +8,6 @@ dist-workspace/
 # Never commit private game evidence
 private-fixtures/
 local-fixtures/
+
+.commercial-stage-*/
+dist-commercial-candidate/
