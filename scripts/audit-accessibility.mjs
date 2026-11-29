@@ -42,3 +42,5 @@ try{
 }
 assert.equal(rows.length,paths.length*2,'Every requested page and viewport must be scanned');assert.deepEqual(failures,[],'Structural keyboard / audit execution failures');
 const violations=rows.reduce((n,r)=>n+r.violations.length,0);console.log(JSON.stringify({scanned:rows.length,ruleFindings:violations,disposition:violations?'Baseline findings need triage; no accessibility clearance.':'No automatic violations in tested states; not certification.'}));
+
+assert.equal(violations,0,'Automated WCAG violations must be fixed; inspect accessibility-evidence/report.json');
