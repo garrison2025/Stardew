@@ -284,9 +284,10 @@ try{
                 const box=selector=>document.querySelector(selector).getBoundingClientRect();
                 const heading=box('.map-first-heading h1'), status=box('.map-first-heading .journal-tool-meta');
                 const map=box('.map-first .map-viewport'), tools=box('.map-first .map-toolbar');
-                return {headingTop:heading.top,headingBottom:heading.bottom,statusTop:status.top,statusBottom:status.bottom,mapBottom:map.bottom,toolsTop:tools.top};
+                return {headingTop:heading.top,headingBottom:heading.bottom,statusTop:status.top,statusBottom:status.bottom,mapTop:map.top,mapLeft:map.left,mapBottom:map.bottom,toolsTop:tools.top,toolsBottom:tools.bottom,toolsRight:tools.right};
               });
-              assert.ok(bounds.toolsTop>=bounds.mapBottom-1,'Editing tools must sit below the canvas');
+              if(width>=1100){assert.ok(bounds.toolsRight<=bounds.mapLeft+1,'Desktop editing dock must be to the left of the canvas');assert.ok(Math.abs(bounds.toolsTop-bounds.mapTop)<2,'Desktop dock must align with map');}else assert.ok(bounds.toolsBottom<=bounds.mapTop+1,'Editing tools must be accessible above the canvas');
+              assert.ok(await page.getByRole('group',{name:'Farm editors',exact:true}).isVisible(),'Editor switching is visible before editing');
               if(width>=1024)assert.ok(bounds.statusBottom>bounds.headingTop&&bounds.statusTop<bounds.headingBottom,'Planner title and status must share the desktop row');
             }
             if(entry.slug!==''&&width>=1280){
