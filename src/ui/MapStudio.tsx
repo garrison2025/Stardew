@@ -150,7 +150,13 @@ export default function MapStudio({workspace}:{workspace:boolean}){
  useEffect(()=>{stopOptimizer();setProposal(null)},[plan,optimizerType,optimizerLimit,optimizerBudget,optimizerCost,optimizerStock,optimizerSelected,optimizerRegion,optimizerBounds,selection]);
  const activeProposal=proposal?.base===plan?proposal.result:null;
  function optimize(){stopOptimizer();setProposal(null);setError('');try{const w=new Worker(new URL('../lib/irrigation-worker.ts',import.meta.url),{type:'module'});optimizerWorker.current=w;setOptimizing(true);const base=plan,options:IrrigationOptions={budget:optimizerBudget,unitCost:optimizerCost,stock:optimizerStock,...(optimizerSelected?{selectedIds:[...selection]}:{}),...(optimizerRegion?{region:optimizerBounds}:{})};w.onmessage=(e:MessageEvent<{ok:boolean;result?:IrrigationProposal;error?:string}>)=>{if(optimizerWorker.current!==w)return;stopOptimizer();if(e.data.ok&&e.data.result){setProposal({base,result:e.data.result});setWater(true)}else setError(e.data.error??'Irrigation calculation failed')};w.onerror=()=>{if(optimizerWorker.current===w){stopOptimizer();setError('Local irrigation worker failed')}};optimizerTimer.current=setTimeout(()=>{if(optimizerWorker.current===w){stopOptimizer();setError('Local irrigation search timed out. Narrow the region.')}},5000);w.postMessage({plan,item:optimizerType,limit:optimizerLimit,options})}catch(e){stopOptimizer();setError(String(e))}}
- const ghost:Placed|null=hover&&mode==='place'?{id:'ghost',itemId:item,x:hover.x,y:hover.y,rotation}:null;
+ const hoveredObject=hover?occupied.get(posKey(hover.x,hover.y)):undefined;
+ // A building under its own brush is already rendered at full size.
+ const brushOverMatchingBuilding=hover&&hoveredObject&&current.category==='Buildings'
+  &&hoveredObject.itemId===item&&hoveredObject.rotation===rotation
+  &&hoveredObject.x===hover.x&&hoveredObject.y===hover.y;
+ const ghost:Placed|null=hover&&mode==='place'&&!brushOverMatchingBuilding
+  ?{id:'ghost',itemId:item,x:hover.x,y:hover.y,rotation}:null;
  const invalid=ghost?placementError(plan.map,plan.objects,ghost):null;
  let calibrationError='';if(backdrop)try{validateCalibration(cal,plan.map,imageSize)}catch(e){calibrationError=String(e)}
  function imageLayer(c:CanvasRenderingContext2D,includeMask:boolean){if(!backdrop||!showImage||calibrationError)return;c.save();c.globalAlpha=cal.opacity;c.drawImage(backdrop,cal.x,cal.y,plan.map.w*cal.tileWidth,plan.map.h*cal.tileHeight,0,0,plan.map.w*TILE,plan.map.h*TILE);c.restore();if(includeMask&&maskVisible){c.fillStyle='#d9586755';for(let y=0;y<plan.map.h;y++)for(let x=0;x<plan.map.w;x++)if(['water','cliff','forest'].includes(plan.map.tiles[y*plan.map.w+x]))c.fillRect(x*TILE,y*TILE,TILE,TILE)}}
