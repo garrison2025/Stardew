@@ -161,7 +161,7 @@ def main():
         pages, read_config("tool-guides.json"), read_config("tool-evidence.json"),
         read_config("reference-manifest.json"), read_config("release.json"),
     )
-    write_report(args.output, "geo-contract.json", contract)
+    # The GEO scanner requires production canonicals. Held routes retain noindex\n    # and are fully checked in the separate 16-route production rehearsal.\n    if args.mode == "free-index":\n        contract["routes"] = [route for route in contract["routes"] if route["route"] in paths]\n    write_report(args.output, "geo-contract.json", contract)
     geo = audit_geo(args.site_dir, contract, args.origin)
     write_report(args.output, "geo.json", geo)
     print(f"{args.mode}: GEO {geo['status']} across {len(contract['routes'])} core routes")
