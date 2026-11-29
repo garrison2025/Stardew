@@ -48,3 +48,11 @@ Mixed recipe and broad mountain farm intents stay conservative. The selected mob
 | /skills/ | stardew valley skills | 10 | mixed, skills and profession guide |
 
 Keep 16 paths, no doorway pages. Keep 174 implemented, 3 partial, 2 mixed, 3 excluded; do not promote mobile-specific tasks without physical-device evidence. Predictor and broad recipe/skills/fish terms need clear scope rather than new pages. True US Google desktop/mobile results and actual rank not verified; retain serpApproved=false pending owner review of acceptance scope.
+
+## Targeted ambiguity recheck — 2026-11-29
+Public English search results, not US Google organic positions or a device-specific SERP. Queries intentionally combine related terms to examine intent; no claim they are exact Appendix B phrases. Original historical metrics unchanged.
+- `stardew valley farm planner mobile interactive layout planner`: https://v3.stardew.info/ (mobile menu support), https://stardewvalleyplanner.art/ (touch toolbar), https://stardew.build/ (interactive layout). Physical device verification remains pending.
+- `stardew valley mountain farm map hill top farm layout`: https://stardewvalleywiki.com/Farm_Maps and https://www.stardewvalley.tools/farm-types identify Hill-top among eight standard farms. Add an explicit disambiguation FAQ on existing farm comparison page. Keep ambiguous query partial; no new route or ranking claim.
+- `stardew valley cooking recipes checklist tracker`: https://stardew.app/cooking (tracker), https://stardew.gs/recipes/ (combined cooking and crafting), https://playtested.guide/stardew-valley/guides/cooking-recipes/ (guide and checklist). Mixed recipe terms remain mixed; maintain separate cooking/crafting destinations.
+- `stardew valley seed predictor geode mystery box mine levels planner`: https://mouseypounds.github.io/stardew-predictor/ and https://www.stardewvalley.tools/predictor confirm reference tool intent; implemented models remain limited to documented inputs and tested outputs.
+Do not change keyword counts or serpApproved. No paid search, no TinyFish. Search Console index verification and actual mailbox delivery testing excluded at owner request.
