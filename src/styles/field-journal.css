@@ -797,7 +797,7 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .journal-content .rule-card {min-width:0}
 @media (max-width:700px){
  .journal-home:not(.journal-workspace) .map-first-heading {padding:6px 9px}
- .journal-home:not(.journal-workspace) .map-first-heading .journal-tool-meta a {min-height:34px}
+ .journal-home:not(.journal-workspace) .map-first-heading .journal-tool-meta a {min-height:44px}
  .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport {height:clamp(300px,calc(100dvh - 380px),500px)}
  .journal-content .map-first .map-quickbar {gap:3px;padding:4px 6px}
  .journal-content .map-first .map-quickbar label {font-size:11px}

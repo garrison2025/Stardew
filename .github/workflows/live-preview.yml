@@ -64,9 +64,11 @@ jobs:
           node scripts/audit-live-preview.mjs "${args[@]}" 2>&1 | tee live-evidence/audit.txt
       - name: Custom domain and mail DNS evidence (read-only)
         if: always()
+        env:
+          DOMAIN_EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || inputs.revision }}
         run: |
           mkdir -p live-evidence
-          npm run audit:domain -- "${{ github.event_name == 'push' && github.sha || inputs.revision }}" > live-evidence/custom-domain.json
+          node scripts/audit-domain.mjs "$DOMAIN_EXPECTED_REVISION" > live-evidence/custom-domain.json
           cat live-evidence/custom-domain.json
       - uses: actions/upload-artifact@v6
         if: always()
