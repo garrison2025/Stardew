@@ -1,7 +1,7 @@
 // Staged Pages Advanced Mode worker. Only installed by explicit isolation rehearsal.
 const apex='stardewvalleyfarmplanner.com',privateHost='workspace.stardewvalleyfarmplanner.com';
 const privatePath=p=>p==='/workspace'||p.startsWith('/workspace/');
-const assets=p=>p.startsWith('/_astro/')||p.startsWith('/art/')||p.startsWith('/licenses/')||p==='/favicon.svg'||p==='/robots.txt';
+const assets=p=>p.startsWith('/_astro/')||p.startsWith('/art/')||p.startsWith('/licenses/')||p==='/favicon.svg'||p==='/robots.txt'||p==='/tool-finder.js';
 const security={
  'Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; worker-src 'self' blob:",
  'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','X-Robots-Tag':'noindex, nofollow','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Resource-Policy':'same-origin'
