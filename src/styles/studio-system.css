@@ -34,7 +34,7 @@ body{background:var(--studio-cream)}
 .journal-content .studio-editor-bar .planner-switch button{font-size:12px;min-height:34px;font-weight:650}
 .journal-content .studio-editor-bar .planner-switch button[aria-pressed=true]{background:#fffef8;box-shadow:0 1px 4px #193c2920;color:#254c34}
 .studio-editor-note{color:#5e7765;font-size:12px;font-weight:600}
-.journal-content .immersive-studio.map-first{border:1px solid #cbd7c8;border-radius:15px;box-shadow:0 12px 30px #224b3020;overflow:hidden}
+.journal-content .immersive-studio.map-first{border:1px solid #cbd7c8;border-radius:15px;box-shadow:0 12px 30px #224b3020}
 .journal-home .map-first-page .map-first .map-header{padding:8px 10px;background:var(--studio-paper);border-bottom:1px solid #d9e0d6}
 .journal-content .map-first .map-title h2{color:#214631;font-weight:780;font-size:16px}
 .journal-content .map-first .map-title small{color:#587060;font-size:11px}
@@ -137,4 +137,18 @@ body{background:var(--studio-cream)}
 @media(prefers-reduced-motion:no-preference){
  .journal-content .map-first .map-toolbar button,.journal-header .journal-nav>nav a,.journal-content .rail-group a{transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
  .journal-content .studio-editor-bar .planner-switch button{transition:background-color 150ms ease,color 150ms ease}
+}
+
+@media(max-width:700px){
+ /* Two compact rows: primary modes, then batch actions and zoom. Labels
+    remain available to assistive technology, and every button keeps 44px height. */
+ .journal-content .map-first .map-center>.map-toolbar{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+ .journal-content .map-first .map-toolbar .map-mobile-library{grid-column:span 1;padding-inline:2px;min-width:0;font-size:9px}
+ .journal-content .map-first .map-toolbar .map-modes{grid-column:span 7}
+ .journal-content .map-first .map-toolbar .map-batch{grid-column:span 3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .journal-content .map-first .map-toolbar .map-batch button{min-width:0;padding:4px 2px;position:relative}
+ .journal-content .map-first .map-toolbar .map-batch button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .journal-content .map-first .map-toolbar .map-zoom{grid-column:span 5;display:grid;grid-template-columns:minmax(36px,1fr) minmax(30px,1fr) minmax(36px,1fr) minmax(36px,1fr);gap:3px}
+ .journal-content .map-first .map-toolbar .map-zoom button{min-width:0;padding:4px 2px}
+ .journal-content .map-first .map-toolbar .map-zoom span{min-width:0}
 }
