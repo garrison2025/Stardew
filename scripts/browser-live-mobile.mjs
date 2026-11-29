@@ -14,13 +14,17 @@ try{
   const browser=await engine.launch({headless:true});
   try{
    const context=await browser.newContext({...devices[device],acceptDownloads:true,serviceWorkers:'block'});
-   const remote=[],errors=[],failed=[];
+   const remote=[],errors=[],failed=[],badResponses=[];
    context.on('request',req=>{const u=new URL(req.url());if(['http:','https:','ws:','wss:'].includes(u.protocol)&&u.origin!==origin)remote.push(req.url())});
    await context.route('**/*',route=>{const u=new URL(route.request().url());return ['http:','https:'].includes(u.protocol)&&u.origin!==origin?route.abort():route.continue()});
    const page=await context.newPage();
-   page.on('pageerror',e=>errors.push(String(e)));
-   page.on('requestfailed',r=>{if(r.resourceType()==='script')failed.push(r.url()+' '+r.failure()?.errorText)});
+   page.on('pageerror',e=>{const record={path:new URL(page.url()).pathname,error:String(e),stack:e.stack||''};errors.push(record);console.error(JSON.stringify({device,pageError:record}))});
+   page.on('requestfailed',r=>{if(r.resourceType()==='script'){const record={path:new URL(page.url()).pathname,url:r.url(),error:r.failure()?.errorText};failed.push(record);console.error(JSON.stringify({device,failedScript:record}))}});
+   page.on('response',r=>{if(r.request().resourceType()==='script'&&r.status()>=400){const record={path:new URL(page.url()).pathname,url:r.url(),status:r.status()};badResponses.push(record);console.error(JSON.stringify({device,badScriptResponse:record}))}});
    const verified=[];
+   // Drain lazy modules and rendering work before leaving each page. Do not ignore rejected imports.
+   async function settle(){await page.waitForLoadState('networkidle',{timeout:20000});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));}
+   function assertClean(path){assert.deepEqual(remote,[],device+' '+path+' unexpected cross-origin requests');assert.deepEqual(errors,[],device+' '+path+' runtime errors');assert.deepEqual(failed,[],device+' '+path+' failed scripts');assert.deepEqual(badResponses,[],device+' '+path+' bad script response');}
    async function open(path,entry,isPrivate){
     const response=await page.goto(origin+path,{waitUntil:'load',timeout:30000});
     assert.equal(response?.status(),200,device+' '+path);assert.equal(new URL(page.url()).origin,origin);
@@ -33,7 +37,7 @@ try{
     if(shouldIndex){assert.equal(robots,'index,follow');assert.doesNotMatch(response.headers()['x-robots-tag']||'',/noindex/i)}
     else assert.match(robots,/noindex/i);
     if(!isPrivate)assert.equal(await page.locator('input[type=file]').count(),0,path+' unexpected private input');
-    verified.push(path);
+    await settle();assertClean(path);verified.push(path);
    }
    for(const entry of pages){await open(entry.path,entry,false);await open('/workspace'+entry.path,entry,true)}
    await page.goto(origin+'/?landscape=orchard');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
@@ -51,11 +55,12 @@ try{
    const before=Number(await viewport.getAttribute('data-camera-scale'));
    await page.getByRole('button',{name:'Zoom in map',exact:true}).tap();
    await page.waitForFunction(old=>Number(document.querySelector('.map-viewport').dataset.cameraScale)>old,before);
+   await settle();assertClean('planner interactions');
    await page.screenshot({path:'live-mobile-evidence/'+device.replaceAll(' ','-')+'-planner.png'});
    await page.goto(origin+'/workspace/tracker/');await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
    await page.getByLabel('Choose main save file',{exact:true}).setInputFiles({name:'synthetic-mobile.xml',mimeType:'text/xml',buffer:Buffer.from('<SaveGame><gameVersion>1.6.15</gameVersion><currentSeason>spring</currentSeason><player/></SaveGame>')});
    await page.getByText('1.6.15',{exact:true}).first().waitFor();
-   assert.deepEqual(remote,[],device+' unexpected cross-origin requests');assert.deepEqual(errors,[],device+' runtime errors');assert.deepEqual(failed,[],device+' failed scripts');
+   await settle();assertClean('tracker import');
    result.devices.push({device,routes:verified.length,paths:verified,touchPlacement:true,undo:true,zoom:true,syntheticLocalImport:true,remoteRequests:remote.length,runtimeErrors:errors.length});
    console.log(JSON.stringify(result.devices.at(-1)));await context.close();
   }finally{await browser.close()}
