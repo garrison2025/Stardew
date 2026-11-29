@@ -12,3 +12,6 @@ Reviewed passing candidate e903334 screenshots (run 46207113118 artifact 1528804
 
 ## Editor visual refinement
 Replaced mixed Unicode editor symbols with original, consistent inline stroke icons while keeping text names and keyboard interactions. Added a season-colored status icon, corrected the contrast of the light status bar, refined the minimap and desktop tool groups, and introduced an icon-over-label mobile toolbar. Canvas presentation uses a muted dotted workspace and a subtle shadow around the map; game pixels, placement masks, exported image and game data are unchanged. Browser smoke selectors use the actual new button names. Requires full candidate CI and rendered review.
+
+## Terrain illustration polish
+Added continuous low-frequency ground color, restrained road texture, varied water reflections and shallow shore accents, varied tree canopy proportions and leaf shadows, and staggered roof seams on original procedural building sprites. The existing two-pixel terrain boundary and all reference masks are retained. Rendered changes apply to map thumbnails, main scene and PNG export; third-party CC0 atlas tiles are untouched. Added deterministic four-season and paint-budget checks. No original game assets or rules changed. This is still schematic art, not an official map reproduction.
