@@ -58,8 +58,6 @@ export async function runMonthly({api,audit,repo,wait=checkUntil}){
   assert.ok(result.merged&&/^[a-f0-9]{40}$/.test(result.sha),'Merge failed');
   try{
    await wait(audit,result.sha);
-   await api('/actions/workflows/live-preview.yml/dispatches','POST',{ref:'main',inputs:{public_origin:'https://stardewvalleyfarmplanner.com',revision:result.sha}});
-   return {status:'merged-and-http-verified',pr:pr.number,revision:result.sha};
   }catch(error){
    // Restore the previous tree with a normal fast-forward commit only if nobody else has updated main.
    const merged=await api('/git/commits/'+result.sha),current=(await api('/git/ref/heads/main')).object.sha;
@@ -70,6 +68,9 @@ export async function runMonthly({api,audit,repo,wait=checkUntil}){
    await api('/actions/workflows/live-preview.yml/dispatches','POST',{ref:'main',inputs:{public_origin:'https://stardewvalleyfarmplanner.com',revision:revert.sha}});
    throw Error('Dependency deployment failed; original tree restored and HTTP verified at '+revert.sha+'; '+error.message);
   }
+  // Dispatch failures are operational alerts, not a reason to revert a healthy deployment.
+  await api('/actions/workflows/live-preview.yml/dispatches','POST',{ref:'main',inputs:{public_origin:'https://stardewvalleyfarmplanner.com',revision:result.sha}});
+  return {status:'merged-and-http-verified',pr:pr.number,revision:result.sha};
  }
  return {status:'no-eligible-patch',revision:base};
 }

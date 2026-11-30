@@ -11,5 +11,10 @@ const api=async(path,method='GET',body)=>{
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const identity=json('src/config/site-identity.json'),pages=json('src/config/pages.json'),publication=json('src/config/free-publication.json'),release=json('src/config/release.json');
 if(release.status!=='development-preview'||release.adsEnabled||!publication.enabled||publication.indexPaths.length!==16)throw Error('Free-reference release only; review policy before commercial automation');
-const result=await runMonthly({api,repo,audit:sha=>auditRelease(identity,pages,sha,fetch,publication)});
+const result=await runMonthly({api,repo,audit:async sha=>{
+ const r=await fetch(identity.canonicalOrigin+'/',{cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(10000)});
+ const html=await r.text();
+ if(r.status!==200||!html.includes('name="build-revision" content="'+sha+'"'))throw Error('Expected revision not yet visible');
+ return auditRelease(identity,pages,sha,fetch,publication);
+}});
 console.log(JSON.stringify(result,null,2));

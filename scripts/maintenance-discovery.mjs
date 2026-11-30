@@ -43,7 +43,14 @@ export async function inspect({manifest,fetcher=fetch,token}){
    const repo=await readJson(url,fetcher,headers);
    if(typeof repo.default_branch!=='string'||!repo.default_branch)throw Error('Missing default branch');
    const head=await readJson(url+'/commits/'+encodeURIComponent(repo.default_branch),fetcher,headers);
-   sources.push({...source,current:head.sha,status:upstreamDisposition(source.pin,head.sha)});
+   const status=upstreamDisposition(source.pin,head.sha);
+   let comparison=null;
+   if(status==='review-required'){
+    const diff=await readJson(url+'/compare/'+source.pin+'...'+head.sha,fetcher,headers);
+    if(!Number.isSafeInteger(diff.ahead_by)||!Array.isArray(diff.files))throw Error('Unexpected upstream comparison');
+    comparison={ahead:diff.ahead_by,behind:diff.behind_by??null,reportedFiles:diff.files.length,dataPaths:diff.files.filter(f=>typeof f.filename==='string'&&/\.(json|csv|ts|js|xml|txt|tmx)$/i.test(f.filename)).map(f=>({path:f.filename,status:f.status})).slice(0,100)};
+   }
+   sources.push({...source,current:head.sha,status,comparison});
   }catch(e){errors.push(source.repository+': '+e.message)}
  }
  return {schema:1,checkedAt:new Date().toISOString(),referenceVersion:manifest.gameVersion,candidates,sources,errors,policy:'discovery-only; no unapproved data import, no automatic compatibility claims'};
