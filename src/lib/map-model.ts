@@ -180,8 +180,25 @@ function referenceClearanceError(map:FarmMap,objects:Placed[],o:Placed,occupied:
  }
  return null;
 }
-export function placementError(map:FarmMap,objects:Placed[],o:Placed):string|null{
- if(o.rotation&&itemById.get(o.itemId)?.fixedOrientation)return 'This game footprint has a fixed orientation';const occupied=occupancy(objects);for(const p of footprint(o)){const t=terrainAt(map,p.x,p.y);if(!t)return 'Outside map boundary';if(map.restrictions){const e=restrictionError(map.restrictions,p.y*map.w+p.x,itemById.get(o.itemId)?.category??'');if(e&&!(map.id==='local-starplan-6'&&map.restrictions.source==='local-restriction-mask'&&o.itemId==='game-farmhouse'&&o.x===59&&o.y===12&&p.x===64&&p.y===16&&map.restrictions.access[p.y*map.w+p.x]==='C'&&map.restrictions.build[p.y*map.w+p.x]==='N'&&map.restrictions.till[p.y*map.w+p.x]==='N'))return e}if(t==='water'||t==='cliff'||t==='forest')return 'Blocked terrain: '+t;if(t==='road'&&itemById.get(o.itemId)?.category!=='Paths & fences')return 'Road reserved for paths and fences';if(occupied.has(posKey(p.x,p.y)))return 'Overlaps an existing object'}return referenceClearanceError(map,objects,o,occupied);
+// Newly placed or moved reference buildings need a usable approach. Existing archived scenes
+// retain their older validation rules; use the access diagnostic to identify blocked entrances.
+const knownExteriorDoors:Readonly<Record<string,readonly [number,number]>>={'game-coop':[1,3],'game-barn':[1,4],'game-shed':[3,3]};
+export function exteriorDoorApproach(o:Placed):Point|undefined{
+ const d=knownExteriorDoors[o.itemId];return d?{x:o.x+d[0],y:o.y+d[1]}:undefined;
+}
+function referenceDoorError(map:FarmMap,objects:Placed[],o:Placed,occupied:Map<string,Placed>):string|null{
+ if(map.restrictions?.source!=='local-restriction-mask'||!/^local-starplan-[0-7]$/.test(map.id))return null;
+ const door=exteriorDoorApproach(o),r=map.restrictions;
+ if(door){
+  const t=terrainAt(map,door.x,door.y),i=door.y*map.w+door.x,other=occupied.get(posKey(door.x,door.y));
+  if(!t||['water','cliff','forest'].includes(t)||r.access[i]!=='C'||(other?!referencePath(other):r.build[i]!=='B'))return 'Building entrance needs a buildable tile or a walkable path';
+ }
+ const own=footprint(o);
+ for(const b of objects){const d=exteriorDoorApproach(b);if(d&&own.some(p=>p.x===d.x&&p.y===d.y)&&!referencePath(o))return 'Tile reserved for building entrance';}
+ return null;
+}
+export function placementError(map:FarmMap,objects:Placed[],o:Placed,strictApproach=true):string|null{
+ if(o.rotation&&itemById.get(o.itemId)?.fixedOrientation)return 'This game footprint has a fixed orientation';const occupied=occupancy(objects);for(const p of footprint(o)){const t=terrainAt(map,p.x,p.y);if(!t)return 'Outside map boundary';if(map.restrictions){if(strictApproach&&itemById.get(o.itemId)?.category==='Buildings'&&map.restrictions.access[p.y*map.w+p.x]==='N')return 'Building footprint is not accessible';const e=restrictionError(map.restrictions,p.y*map.w+p.x,itemById.get(o.itemId)?.category??'');if(e&&!(map.id==='local-starplan-6'&&map.restrictions.source==='local-restriction-mask'&&o.itemId==='game-farmhouse'&&o.x===59&&o.y===12&&p.x===64&&p.y===16&&map.restrictions.access[p.y*map.w+p.x]==='C'&&map.restrictions.build[p.y*map.w+p.x]==='N'&&map.restrictions.till[p.y*map.w+p.x]==='N'))return e}if(t==='water'||t==='cliff'||t==='forest')return 'Blocked terrain: '+t;if(t==='road'&&itemById.get(o.itemId)?.category!=='Paths & fences')return 'Road reserved for paths and fences';if(occupied.has(posKey(p.x,p.y)))return 'Overlaps an existing object'}return referenceClearanceError(map,objects,o,occupied)??(strictApproach?referenceDoorError(map,objects,o,occupied):null);
 }
 // Pinned Starplan greenhouse-dirt property transition. Only known base cells are changed.
 const greenhouseGround:Record<string,{x:number;y:number;base:string;fourCorners?:boolean}>={
@@ -228,7 +245,7 @@ export function decodeMap(input:unknown):FarmMap{
 export function decodePlan(input:unknown):Plan{
  const v=input as Partial<Plan>|null;if(!v||v.schema!==2||!v.map||!SEASONS.includes(v.season as Season)||!Array.isArray(v.objects)||v.objects.length>4096)throw Error('Invalid scene plan');
  if(v.map.source!=='original'&&v.map.source!=='local')throw Error('Unknown map source');const map=v.map.source==='original'?originalMap(v.map.id):decodeMap(v.map);const result:Placed[]=[],ids=new Set<string>();
- for(const o of v.objects){if(!o||typeof o.id!=='string'||o.id.length>100||ids.has(o.id)||!itemById.has(o.itemId)||!Number.isInteger(o.x)||!Number.isInteger(o.y)||(o.rotation!==0&&o.rotation!==1))throw Error('Invalid object');const clean:Placed={id:o.id,itemId:o.itemId,x:o.x,y:o.y,rotation:o.rotation};if(o.interior!==undefined){const room=decodeInterior(o.interior);if(roomForItem(o.itemId)!==room.room)throw Error('Room does not match this building');clean.interior=room}const error=placementError(map,result,clean);if(error)throw Error(error);result.push(clean);ids.add(o.id)}return {schema:2,map,season:v.season!,objects:result}
+ for(const o of v.objects){if(!o||typeof o.id!=='string'||o.id.length>100||ids.has(o.id)||!itemById.has(o.itemId)||!Number.isInteger(o.x)||!Number.isInteger(o.y)||(o.rotation!==0&&o.rotation!==1))throw Error('Invalid object');const clean:Placed={id:o.id,itemId:o.itemId,x:o.x,y:o.y,rotation:o.rotation};if(o.interior!==undefined){const room=decodeInterior(o.interior);if(roomForItem(o.itemId)!==room.room)throw Error('Room does not match this building');clean.interior=room}const error=placementError(map,result,clean,false);if(error)throw Error(error);result.push(clean);ids.add(o.id)}return {schema:2,map,season:v.season!,objects:result}
 }
 
 export function blankLocalMap(w:number,h:number,name='Private screenshot map'):FarmMap{

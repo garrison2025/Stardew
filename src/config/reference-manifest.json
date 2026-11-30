@@ -39,7 +39,7 @@
         "https://stardewvalleywiki.com/Modding:Recipe_data"
       ],
       "sourceRights": "pending",
-      "scope": "Eight built-in property-derived terrain reference previews using original schematic art, separate practice maps, local screenshot and compact import; source patch and dynamic game parity unverified; Junimo Hut geometric harvest range preview, not actual harvesting.; advisory bee flower range and immature fruit sapling clearance.; recognized outdoor machine markers without processing state.; read-only observed save coordinates including rejected editable placements"
+      "scope": "Eight built-in property-derived terrain reference previews using original schematic art, separate practice maps, local screenshot and compact import; source patch and dynamic game parity unverified; Junimo Hut geometric harvest range preview, not actual harvesting.; advisory bee flower range and immature fruit sapling clearance.; recognized outdoor machine markers without processing state.; read-only observed save coordinates including rejected editable placements; known barn, coop and shed entrance approach checks for new placements; archived layouts retain prior validation"
     },
     {
       "path": "/bundles/",

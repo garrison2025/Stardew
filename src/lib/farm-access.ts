@@ -1,10 +1,11 @@
-import {dimensions,footprint,itemById,type Plan,type Point} from './map-model.ts';
+import {dimensions,footprint,itemById,exteriorDoorApproach,type Plan,type Point} from './map-model.ts';
 // Conservative four-neighbor editor diagnostic, not the game's NPC/player pathfinder.
 const walkThrough=new Set(['wood-path','stone-path','brick-path','gate']);
 export function walkableGrid(plan:Plan){
  const {w,h,tiles,restrictions}=plan.map,open=new Uint8Array(w*h);
  for(let i=0;i<open.length;i++)if(!['water','cliff','forest'].includes(tiles[i])&&(!restrictions||restrictions.access[i]==='C'))open[i]=1;
  for(const o of plan.objects){if(walkThrough.has(o.itemId))continue;for(const p of footprint(o))if(p.x>=0&&p.y>=0&&p.x<w&&p.y<h)open[p.y*w+p.x]=0;}
+ if(restrictions?.source==='local-restriction-mask'&&/^local-starplan-[0-7]$/.test(plan.map.id)){for(const o of plan.objects.filter(o=>o.itemId==='game-farmhouse')){const x=o.x+9,y=o.y+4;if(x>=0&&x<w&&y>=0&&y<h)open[y*w+x]=0;}}
  return open;
 }
 export function suggestedWalkOrigin(plan:Plan):Point|null{
@@ -25,9 +26,10 @@ export function analyzeFarmAccess(plan:Plan,origin:Point,goal?:Point){
   // Only these documented entrance approach cells are known; all other buildings use perimeter adjacency.
   if(o.itemId==='game-farmhouse')targets.push({x:o.x+5,y:o.y+5});
   else if(o.itemId==='game-greenhouse')targets.push({x:o.x+3,y:o.y+6});
+  else if(exteriorDoorApproach(o))targets.push(exteriorDoorApproach(o)!);
   else{for(let x=o.x;x<o.x+d.w;x++){targets.push({x,y:o.y-1},{x,y:o.y+d.h});}for(let y=o.y;y<o.y+d.h;y++){targets.push({x:o.x-1,y},{x:o.x+d.w,y});}}
   const distances=targets.map(index).filter(i=>i>=0&&distance[i]>=0).map(i=>distance[i]);
-  return {id:o.id,name:itemById.get(o.itemId)!.name,x:o.x,y:o.y,approach:o.itemId==='game-farmhouse'||o.itemId==='game-greenhouse'?'entrance approach':'perimeter',distance:distances.length?Math.min(...distances):null};
+  return {id:o.id,name:itemById.get(o.itemId)!.name,x:o.x,y:o.y,approach:o.itemId==='game-farmhouse'||o.itemId==='game-greenhouse'||exteriorDoorApproach(o)?'entrance approach':'perimeter',distance:distances.length?Math.min(...distances):null};
  });
  const equipment=plan.objects.filter(o=>['machine-keg','machine-jar','machine-dehydrator'].includes(o.itemId)).map(o=>{
   const adjacent=[{x:o.x-1,y:o.y},{x:o.x+1,y:o.y},{x:o.x,y:o.y-1},{x:o.x,y:o.y+1}].map(index).filter(i=>i>=0&&distance[i]>=0);
