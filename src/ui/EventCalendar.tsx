@@ -6,16 +6,16 @@ const example:CalendarInput={gameId:'123456789',year:1,season:'summer',day:1,leg
 export default function EventCalendar({workspace,savedStart}:{workspace:boolean;savedStart?:CartStart}){
  const [input,setInput]=useState<CalendarInput>(workspace?{...example,gameId:''}:example);
  const [result,setResult]=useState<ReturnType<typeof forecastCalendar>|null>(workspace?null:forecastCalendar(example));
- const [error,setError]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[filter,setFilter]=useState<'all'|'events'>('all'),[ready,setReady]=useState(false);
+ const [error,setError]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[filter,setFilter]=useState<'all'|'events'>('all'),[ready,setReady]=useState(false),[reviewRequired,setReviewRequired]=useState(false);
  useEffect(()=>setReady(true),[]);
  useEffect(()=>{
   if(!workspace)return;
   setInput({...(savedStart??example),gameId:savedStart?.gameId??'',greenhouse:false});
-  setResult(null);setFilter('all');setError('');setStatus(savedStart?'Dates loaded from the shared local save selection. Confirm greenhouse repair manually.':'');
+  setReviewRequired(false);setResult(null);setFilter('all');setError('');setStatus(savedStart?'Dates loaded from the shared local save selection. Confirm greenhouse repair manually.':'');
  },[savedStart,workspace]);
- function change<K extends keyof CalendarInput>(key:K,value:CalendarInput[K]){setInput(old=>({...old,[key]:value}));setResult(null);setError('');setStatus('')}
- function calculate(){try{setResult(forecastCalendar(input));setError('')}catch(e){setResult(null);setError(String(e))}}
- async function prefill(file:File){setBusy(true);setResult(null);setFilter('all');setInput({...example,gameId:'',greenhouse:false});setError('');setStatus('');try{const x=await (await import('../lib/save-parser')).readCartSave(file);setInput({...x,greenhouse:false});setStatus('Date, game ID and legacy RNG loaded from the main save. Confirm greenhouse repair manually.')}catch(e){setError(String(e))}finally{setBusy(false)}}
+ function change<K extends keyof CalendarInput>(key:K,value:CalendarInput[K]){const changed=key==='gameId'&&input.gameId!==value;if(changed){setReviewRequired(true);setFilter('all')};setInput(old=>changed?{...example,year:NaN,day:NaN,[key]:value}:{...old,[key]:value});setResult(null);setError('');setStatus('')}
+ function calculate(){try{if(reviewRequired)throw Error('Confirm the new calendar context first.');setResult(forecastCalendar(input));setError('')}catch(e){setResult(null);setError(String(e))}}
+ async function prefill(file:File){setReviewRequired(false);setBusy(true);setResult(null);setFilter('all');setInput({...example,gameId:'',greenhouse:false});setError('');setStatus('');try{const x=await (await import('../lib/save-parser')).readCartSave(file);setInput({...x,greenhouse:false});setStatus('Date, game ID and legacy RNG loaded from the main save. Confirm greenhouse repair manually.')}catch(e){setError(String(e))}finally{setBusy(false)}}
  const rows=result?.filter(d=>filter==='all'||d.trainTime!==null||d.greenRain||d.overnight!==null||d.windstormRoll)??[];
  return <section className="panel rule-tool" aria-label="Seeded event calendar">
  <h2>Train, green rain and overnight event calendar</h2>
@@ -24,12 +24,13 @@ export default function EventCalendar({workspace,savedStart}:{workspace:boolean;
  {status&&<p role="status">{status}</p>}
  <fieldset className="formgrid" aria-label="Event calendar inputs" disabled={busy}>
  {workspace&&<label>Calendar game ID<input inputMode="numeric" autoComplete="off" maxLength={16} value={input.gameId} onChange={e=>change('gameId',e.target.value)}/></label>}
- <label>Calendar year<input type="number" min={1} max={100} value={input.year} onChange={e=>change('year',Number(e.target.value))}/></label>
+ <label>Calendar year<input type="number" min={1} max={100} value={Number.isFinite(input.year)?input.year:''} placeholder="Unknown" onChange={e=>change('year',Number(e.target.value))}/></label>
  <label>Calendar season<select value={input.season} onChange={e=>change('season',e.target.value as CartSeason)}>{CART_SEASONS.map(s=><option key={s} value={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></label>
- <label>Calendar start day<input type="number" min={1} max={28} value={input.day} onChange={e=>change('day',Number(e.target.value))}/></label>
+ <label>Calendar start day<input type="number" min={1} max={28} value={Number.isFinite(input.day)?input.day:''} placeholder="Unknown" onChange={e=>change('day',Number(e.target.value))}/></label>
  </fieldset>
  <div className="crop-checks"><label><input type="checkbox" checked={input.legacy} disabled={busy} onChange={e=>change('legacy',e.target.checked)}/> Legacy calendar RNG</label><label><input type="checkbox" checked={input.greenhouse} disabled={busy} onChange={e=>change('greenhouse',e.target.checked)}/> Greenhouse repaired</label></div>
- <button className="primary" disabled={!ready||busy} onClick={calculate}>Calculate next 28 days</button>
+ {reviewRequired&&<div className="rule-card" role="status"><p>Calendar game ID changed. Dates, RNG and greenhouse status were reset. Enter the date and confirm the switches.</p><button type="button" disabled={busy||!input.gameId.trim()||!Number.isFinite(input.year)||!Number.isFinite(input.day)} onClick={()=>setReviewRequired(false)}>Confirm new calendar context</button></div>}
+ <button className="primary" disabled={!ready||busy||reviewRequired} onClick={calculate}>Calculate next 28 days</button>
  {error&&<p role="alert" className="error">{error}</p>}
  {result&&<><div className="metrics">
  <div className="metric"><small>Train candidates</small><b>{result.filter(d=>d.trainTime!==null).length}</b></div>
