@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/site-health.yml'
       - 'scripts/maintenance-journal.mjs'
+      - 'scripts/retry-live-audit.mjs'
 permissions:
   contents: read
 concurrency:
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-      - run: node --test tests/maintenance-journal.test.mjs
+      - run: node --test tests/maintenance-journal.test.mjs tests/retry-live-audit.test.mjs
       - name: Check exact deployed revision and domain
         id: domain
         continue-on-error: true
@@ -57,7 +58,7 @@ jobs:
           RELEASE_MODE=$(node -p "require('./src/config/release.json').status")
           FREE_INDEX=$(node -p "require('./src/config/free-publication.json').enabled")
           if [ "$RELEASE_MODE" = production-approved ] || { [ "$RELEASE_MODE" = development-preview ] && [ "$FREE_INDEX" = true ]; }; then
-            node scripts/audit-live-release.mjs "$GITHUB_SHA" 2>&1 | tee health-evidence/live.txt
+            node scripts/retry-live-audit.mjs "$GITHUB_SHA"
           else
             node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com --revision "$GITHUB_SHA" 2>&1 | tee health-evidence/live.txt
           fi
