@@ -94,7 +94,7 @@
     },
     {
       "path": "src/lib/farm-access.ts",
-      "gitBlob": "6f88cba21b2560198776e3f4b86d01073533ddf7"
+      "gitBlob": "8d57660ac5be5a831de36bdaac9cbd747e17c96e"
     },
     {
       "path": "src/lib/farm-details.ts",
@@ -170,7 +170,7 @@
     },
     {
       "path": "src/lib/map-model.ts",
-      "gitBlob": "7095c1c70276bca76a81b093567add38473599ef"
+      "gitBlob": "fda9a83eb155cb0f1ea9d4cab41790e76dedb18a"
     },
     {
       "path": "src/lib/monster-goals.ts",
@@ -317,5 +317,5 @@
       "gitBlob": "82f03cb8e496ef429736f978a12c815418318e5a"
     }
   ],
-  "id": "ref-pc-1.6.15-20261130-r42"
+  "id": "ref-pc-1.6.15-20261130-r43"
 }

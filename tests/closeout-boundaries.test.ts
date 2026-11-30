@@ -72,7 +72,8 @@ test('reference sample and workspace backup reject invalid input before restorat
 });
 
 test('reference pack migration accepts previous R34, R35, R36 and R37 bindings and preserves their identity',()=>{
- assert.equal(REFERENCE_PACK_ID,'ref-pc-1.6.15-20261130-r42');
+ assert.equal(REFERENCE_PACK_ID,'ref-pc-1.6.15-20261130-r43');
+ assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261130-r42'),'ref-pc-1.6.15-20261130-r42');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r37'),'ref-pc-1.6.15-20261129-r37');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r36'),'ref-pc-1.6.15-20261129-r36');
  assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r35'),'ref-pc-1.6.15-20261129-r35');
