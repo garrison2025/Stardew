@@ -3,36 +3,81 @@ on:
   schedule:
     - cron: '15 3 2 * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-health.yml'
+      - 'scripts/maintenance-journal.mjs'
 permissions:
   contents: read
 concurrency:
   group: stardew-site-health
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   health:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-      - name: Audit current deployment and immutable rollback candidate
+      - run: node --test tests/maintenance-journal.test.mjs
+      - name: Check exact deployed revision and domain
+        id: domain
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p health-evidence
-          node scripts/audit-domain.mjs > health-evidence/domain.json
-          cat health-evidence/domain.json
+          for attempt in $(seq 1 12); do
+            if REQUIRE_CUSTOM_DOMAIN=1 node scripts/audit-domain.mjs "$GITHUB_SHA" > health-evidence/domain.json; then
+              cat health-evidence/domain.json
+              exit 0
+            fi
+            if [ "$GITHUB_EVENT_NAME" != push ] || [ "$attempt" -eq 12 ]; then
+              cat health-evidence/domain.json
+              exit 1
+            fi
+            sleep 20
+          done
+      - name: Audit live release
+        id: live
+        if: always() && !cancelled() && steps.domain.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
           RELEASE_MODE=$(node -p "require('./src/config/release.json').status")
           FREE_INDEX=$(node -p "require('./src/config/free-publication.json').enabled")
           if [ "$RELEASE_MODE" = production-approved ] || { [ "$RELEASE_MODE" = development-preview ] && [ "$FREE_INDEX" = true ]; }; then
-            node scripts/audit-live-release.mjs 2>&1 | tee health-evidence/live.txt
+            node scripts/audit-live-release.mjs "$GITHUB_SHA" 2>&1 | tee health-evidence/live.txt
           else
-            node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com 2>&1 | tee health-evidence/live.txt
+            node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com --revision "$GITHUB_SHA" 2>&1 | tee health-evidence/live.txt
           fi
+      - name: Check retained rollback candidate
+        id: rollback
+        if: always() && !cancelled()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p health-evidence
           node scripts/audit-live-preview.mjs https://37d2f5dd.stardew-67b.pages.dev --revision 0da259b0f97d5cee33880bdeaf2b97ac5f494a54 2>&1 | tee health-evidence/rollback.txt
-          node --input-type=module -e 'import fs from "node:fs"; const report=JSON.parse(fs.readFileSync("health-evidence/domain.json","utf8")); if(!report.websiteReady)throw Error("Domain readiness failed; inspect evidence");'
+      - name: Save actual health evidence to isolated report branch
+        if: always() && !cancelled() && steps.domain.outcome != 'skipped'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DOMAIN_OUTCOME: ${{ steps.domain.outcome }}
+          LIVE_OUTCOME: ${{ steps.live.outcome }}
+          ROLLBACK_OUTCOME: ${{ steps.rollback.outcome }}
+        run: node scripts/maintenance-journal.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
