@@ -227,7 +227,14 @@ export function applyGreenhouseGroundTransition(before:Plan,after:Plan):Plan{
 export function moveSelection(plan:Plan,ids:Set<string>,x:number,y:number):Plan{
  const selected=plan.objects.filter(o=>ids.has(o.id));if(!selected.length)throw Error('Select objects first');
  const dx=x-Math.min(...selected.map(o=>o.x)),dy=y-Math.min(...selected.map(o=>o.y));
- const result=plan.objects.filter(o=>!ids.has(o.id));for(const o of selected){const next={...o,x:o.x+dx,y:o.y+dy};const error=placementError(plan.map,result,next);if(error)throw Error(error);result.push(next)}return applyGreenhouseGroundTransition(plan,{...plan,objects:result})
+ const moved=selected.map(o=>({...o,x:o.x+dx,y:o.y+dy})),result=[...plan.objects.filter(o=>!ids.has(o.id)),...moved];
+ for(const next of moved){const error=placementError(plan.map,result.filter(o=>o.id!==next.id),next);if(error)throw Error(error)}
+ // Do not strand a previously valid entrance by moving its path away.
+ const oldOccupied=occupancy(plan.objects),nextOccupied=occupancy(result);
+ for(const o of result){if(ids.has(o.id)||!exteriorDoorApproach(o))continue;
+  if(!referenceDoorError(plan.map,[],o,oldOccupied)){const error=referenceDoorError(plan.map,[],o,nextOccupied);if(error)throw Error(error)}
+ }
+ return applyGreenhouseGroundTransition(plan,{...plan,objects:result})
 }
 export function irrigation(plan:Plan){const out=new Set<string>(),occupied=occupancy(plan.objects);for(const o of plan.objects){const i=itemById.get(o.itemId),r=i?.radius;if(!r)continue;for(let y=o.y-r;y<=o.y+r;y++)for(let x=o.x-r;x<=o.x+r;x++){const dx=Math.abs(x-o.x),dy=Math.abs(y-o.y);if(dx+dy===0||(i?.pattern==='cross'&&dx+dy!==1))continue;const t=terrainAt(plan.map,x,y),target=occupied.get(posKey(x,y));if((t==='grass'||t==='soil')&&(!plan.map.restrictions||!restrictionError(plan.map.restrictions,y*plan.map.w+x,'Crops'))&&(!target||itemById.get(target.itemId)?.category==='Crops'))out.add(posKey(x,y))}}return out}
 export function newPlan(id='orchard'):Plan{return {schema:2,map:originalMap(id),season:'spring',objects:[]}}
@@ -257,7 +264,7 @@ export function paintTerrain(plan:Plan,point:Point,t:Terrain):Plan{
  const index=point.y*plan.map.w+point.x;if(plan.map.tiles[index]===t)return plan;
  const occupied=occupancy(plan.objects).get(posKey(point.x,point.y));
  if(occupied&&(t==='water'||t==='forest'||t==='cliff'||(t==='road'&&itemById.get(occupied.itemId)?.category!=='Paths & fences')))throw Error('Remove the object before marking this tile as blocked.');
- const tiles=plan.map.tiles.slice();tiles[index]=t;return {...plan,map:{...plan.map,source:'local',tiles}}
+ const tiles=plan.map.tiles.slice();tiles[index]=t;const next={...plan.map,source:'local' as const,tiles};validateTerrainEdit(plan,next);return {...plan,map:next}
 }
 export type Calibration={x:number;y:number;tileWidth:number;tileHeight:number;opacity:number};
 export function validateCalibration(c:Calibration,map:FarmMap,image:{width:number;height:number}){
@@ -281,12 +288,20 @@ export function scarecrowCoverage(plan:Plan){
  return protectedTiles;
 }
 
+// Validate against the complete scene. Preserve already-invalid historic approaches,
+ // but do not introduce a new placement violation during unrelated terrain editing.
+function validateTerrainEdit(plan:Plan,next:FarmMap){
+ for(const o of plan.objects){
+  const others=plan.objects.filter(b=>b.id!==o.id);
+  const error=placementError(next,others,o);
+  if(error&&(!placementError(plan.map,others,o)||placementError(next,others,o,false)))throw Error('Terrain change would invalidate an existing object: '+error);
+ }
+}
 /** Atomic rectangle editing for privately defined terrain. No official map is inferred. */
 export function paintTerrainRect(plan:Plan,rect:{x:number;y:number;w:number;h:number},tile:Terrain):Plan{
  if(plan.map.source!=='local'||!TERRAIN.includes(tile)||![rect.x,rect.y,rect.w,rect.h].every(Number.isSafeInteger)||rect.x<0||rect.y<0||rect.w<1||rect.h<1||rect.x+rect.w>plan.map.w||rect.y+rect.h>plan.map.h)throw Error('Rectangle must be inside the private terrain grid.');
  const tiles=[...plan.map.tiles];for(let y=rect.y;y<rect.y+rect.h;y++)for(let x=rect.x;x<rect.x+rect.w;x++)tiles[y*plan.map.w+x]=tile;
- const next={...plan.map,tiles};for(const o of plan.objects){const error=placementError(next,[],o);if(error)throw Error('Terrain change would invalidate an existing object: '+error)}
- return {...plan,map:next};
+ const next={...plan.map,tiles};validateTerrainEdit(plan,next);return {...plan,map:next};
 }
 
 /** Symbolic local preview. A blocked tile is not assumed to be water or a cliff. */

@@ -1,3 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {predictGeodes,type GeodeType} from '../src/lib/geode-prediction.ts';
 const f=JSON.parse(readFileSync(new URL('./fixtures/compass-geode-observations.json',import.meta.url),'utf8'));
 test('200 independent upstream game assembly observations',()=>{assert.equal(f.cases.length,200);for(const [legacy,opening,type,id,qty] of f.cases){const actual=predictGeodes({gameId:f.gameId,playerId:f.playerId,opened:opening-1,mineLevel:Math.min(f.reportedMineLevel,120),legacy:!!legacy,qiBeans:f.qiBeans},type as GeodeType,1)[0];assert.deepEqual([String(actual.id),actual.quantity],[id,qty],type+' '+opening+' legacy='+legacy);if(id==='82')assert.equal(actual.name,'Fire Quartz')}});
+
+import {predictCoconuts} from '../src/lib/extra-predictions.ts';
+test('40 independent game-assembly Golden Coconut observations',()=>{assert.equal(f.coconuts.length,40);for(const [legacy,opening,name,qty] of f.coconuts){const actual=predictCoconuts({gameId:f.gameId,playerId:f.playerId,opened:opening-1,mineLevel:120,legacy:!!legacy,qiBeans:f.qiBeans},1,false,true)[0];assert.deepEqual([actual.name,actual.quantity],[name,qty]);}});
