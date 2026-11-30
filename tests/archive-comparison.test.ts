@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareAllProfiles} from '../src/lib/archive-comparison.ts';
+import {farmDatabaseName} from '../src/lib/farm-profiles.ts';
+import type {FarmArchiveEntry} from '../src/lib/workspace-archive.ts';
+const defaultFarm={id:'default',name:'Default farm'},sourceFarm={id:'11111111-1111-1111-1111-111111111111',name:'Spring'},targetFarm={id:'22222222-2222-2222-2222-222222222222',name:'Spring'};
+const entry=(p:typeof defaultFarm,records:Record<string,unknown>):FarmArchiveEntry=>({...p,backup:{schema:1,createdAt:'2026-11-30T00:00:00Z',records}});
+test('all-profile comparison matches by validated farm name, not origin-specific ID',async()=>{const result=await compareAllProfiles([entry(defaultFarm,{}),entry(sourceFarm,{test:1})],[defaultFarm,targetFarm],[farmDatabaseName(targetFarm.id)],async id=>{assert.equal(id,targetFarm.id);return {test:1}});assert.equal(result.matches,true)});
+test('missing, extra, changed and unregistered database prevent completeness',async()=>{const other={id:'33333333-3333-3333-3333-333333333333',name:'Other'};const result=await compareAllProfiles([entry(defaultFarm,{test:1}),entry(sourceFarm,{})],[defaultFarm,other],[farmDatabaseName(defaultFarm.id),'unregistered'],async()=>({test:2}));assert.deepEqual(result,{matches:false,missing:['Spring'],extra:['Other'],different:['Default farm'],unregisteredDatabases:1})});
+test('missing empty profile database is not opened or created',async()=>{const result=await compareAllProfiles([entry(defaultFarm,{})],[defaultFarm],[],async()=>{throw Error('must not open')});assert.equal(result.matches,true)});
