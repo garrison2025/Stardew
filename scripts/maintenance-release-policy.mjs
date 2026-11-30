@@ -34,22 +34,25 @@ export async function checkUntil(audit,sha,attempts=20,pause=()=>new Promise(r=>
  for(let i=0;i<attempts;i++){try{return await audit(sha)}catch(e){error=e;if(i<attempts-1)await pause()}}
  throw error??Error('No audit attempts');
 }
-export async function runMonthly({api,audit,repo,wait=checkUntil}){
+export async function runMonthly({api,audit,repo,wait=checkUntil,dryRun=false}){
  const base=(await api('/git/ref/heads/main')).object.sha;
  const prs=await api('/pulls?state=open&base=main&per_page=100');
+ const review=[];
+ if(dryRun)await audit(base);
  for(const summary of prs){
   if(summary.user?.login!=='dependabot[bot]')continue;
   const pr=await api('/pulls/'+summary.number);
-  if(!eligiblePr(pr,repo,base))continue;
+  if(!eligiblePr(pr,repo,base)){review.push({pr:pr.number,reason:'not a current clean same-repository npm patch candidate'});continue;}
   const files=await api('/pulls/'+pr.number+'/files?per_page=100');
-  if(files.length!==pr.changed_files||files.some(f=>f.status!=='modified'))continue;
+  if(files.length!==pr.changed_files||files.some(f=>f.status!=='modified')){review.push({pr:pr.number,reason:'file scope requires review'});continue;}
   const paths=files.map(f=>f.filename);
   const pkg=async sha=>JSON.parse(Buffer.from((await api('/contents/package.json?ref='+sha)).content,'base64').toString('utf8'));
-  if(!patchOnly(await pkg(base),await pkg(pr.head.sha),paths))continue;
+  if(!patchOnly(await pkg(base),await pkg(pr.head.sha),paths)){review.push({pr:pr.number,reason:'non-patch or lock-only update requires review'});continue;}
   const comparison=await api('/compare/'+base+'...'+pr.head.sha);
-  if(comparison.merge_base_commit.sha!==base)continue;
+  if(comparison.merge_base_commit.sha!==base){review.push({pr:pr.number,reason:'stale branch'});continue;}
   const runs=(await api('/actions/runs?head_sha='+pr.head.sha+'&per_page=100')).workflow_runs;
-  if(!requiredCiPassed(runs,pr.head.sha,pr.number))continue;
+  if(!requiredCiPassed(runs,pr.head.sha,pr.number)){review.push({pr:pr.number,reason:'exact PR CI not fully successful'});continue;}
+  if(dryRun)return {status:'eligible-patch-dry-run',pr:pr.number,revision:base,review};
   // Require a stable, exact deployed baseline before touching production.
   await audit(base);
   assert.equal((await api('/git/ref/heads/main')).object.sha,base,'Main changed before merge');
@@ -72,5 +75,5 @@ export async function runMonthly({api,audit,repo,wait=checkUntil}){
   await api('/actions/workflows/live-preview.yml/dispatches','POST',{ref:'main',inputs:{public_origin:'https://stardewvalleyfarmplanner.com',revision:result.sha}});
   return {status:'merged-and-http-verified',pr:pr.number,revision:result.sha};
  }
- return {status:'no-eligible-patch',revision:base};
+ return {status:'no-eligible-patch',revision:base,review,dryRun};
 }

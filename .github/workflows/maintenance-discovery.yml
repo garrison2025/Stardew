@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '43 4 2 * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/maintenance-discovery.yml'
+      - 'scripts/maintenance-discovery.mjs'
   pull_request:
     paths:
       - 'scripts/maintenance-discovery.mjs'
