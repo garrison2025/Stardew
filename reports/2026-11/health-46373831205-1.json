@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-11-30T07:28:14.586Z",
+  "revision": "ec34e01281089d1ec6781e0c718c56bf910ac3f3",
+  "runId": "46373831205",
+  "attempt": "1",
+  "event": "push",
+  "referenceVersion": "1.6.15",
+  "checks": {
+    "domain": "success",
+    "live": "failure",
+    "rollback": "success"
+  },
+  "liveRevision": "ec34e01281089d1ec6781e0c718c56bf910ac3f3",
+  "exactRevisionVerified": true,
+  "workflows": [
+    {
+      "name": "site-health.yml",
+      "state": "active",
+      "restored": false
+    },
+    {
+      "name": "maintenance-discovery.yml",
+      "state": "active",
+      "restored": false
+    },
+    {
+      "name": "monthly-safe-release.yml",
+      "state": "active",
+      "restored": false
+    }
+  ],
+  "healthy": false,
+  "runUrl": "https://github.com/garrison2025/Stardew/actions/runs/46373831205"
+}
