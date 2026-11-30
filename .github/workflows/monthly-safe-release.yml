@@ -1,0 +1,28 @@
+name: Monthly safe dependency release
+on:
+  schedule:
+    - cron: '27 5 8 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: monthly-safe-dependency-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: node --test tests/maintenance-release-policy.test.mjs
+      - run: node scripts/monthly-dependency-release.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

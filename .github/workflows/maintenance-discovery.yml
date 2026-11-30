@@ -1,0 +1,49 @@
+name: Unattended maintenance discovery
+on:
+  schedule:
+    - cron: '43 4 2 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/maintenance-discovery.mjs'
+      - 'tests/maintenance-discovery.test.mjs'
+      - 'tests/maintenance-release-policy.test.mjs'
+      - '.github/workflows/maintenance-discovery.yml'
+permissions:
+  contents: read
+concurrency:
+  group: maintenance-discovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: node --test tests/maintenance-discovery.test.mjs
+      - name: Check game announcements and pinned data sources
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/maintenance-discovery.mjs
+      - name: Summarize upstream review signals
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const p="maintenance-evidence/report.json";
+            if(!fs.existsSync(p))throw Error("Maintenance report missing");
+            const r=JSON.parse(fs.readFileSync(p,"utf8"));
+            const changes=r.sources.filter(s=>s.status==="review-required");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"# Maintenance discovery\nReference: "+r.referenceVersion+"\n\nNewer announcement versions: "+r.candidates.map(c=>c.version).join(", ")+"\n\nChanged upstream repositories: "+changes.map(c=>c.repository).join(", ")+"\n\nSource failures: "+r.errors.length+"\n\nNo data or compatibility changes were published.\n");
+            if(r.candidates.length||changes.length)console.log("::warning::Upstream changes require a reviewed data pack");
+          '
+      - uses: actions/upload-artifact@v6
+        if: always() && github.event_name != 'pull_request'
+        with:
+          name: maintenance-discovery
+          path: maintenance-evidence/
+          if-no-files-found: error
