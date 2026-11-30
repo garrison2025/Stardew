@@ -1,12 +1,13 @@
 name: Unattended maintenance discovery
 on:
   schedule:
-    - cron: '43 4 * * 1'
+    - cron: '43 4 2 * *'
   workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/maintenance-discovery.mjs'
       - 'tests/maintenance-discovery.test.mjs'
+      - 'tests/maintenance-release-policy.test.mjs'
       - '.github/workflows/maintenance-discovery.yml'
 permissions:
   contents: read

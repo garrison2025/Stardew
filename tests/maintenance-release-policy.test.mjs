@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {patchOnly,eligiblePr,requiredCiPassed,safeRevert,checkUntil,runMonthly} from '../scripts/maintenance-release-policy.mjs';
+const a={scripts:{build:'safe'},dependencies:{x:'1.2.3'},devDependencies:{y:'2.3.4'}};
+const edit=(version)=>({...a,dependencies:{x:version}});
+const paths=['package.json','package-lock.json'];
+test('only bounded exact dependency patches, no changes to scripts or source',()=>{assert.equal(patchOnly(a,edit('1.2.4'),paths),true);for(const version of ['1.3.0','2.0.0','^1.2.4','1.2.2'])assert.equal(patchOnly(a,edit(version),paths),false);assert.equal(patchOnly(a,{...edit('1.2.4'),scripts:{build:'bad'}},paths),false);assert.equal(patchOnly(a,edit('1.2.4'),[...paths,'src/index.ts']),false);assert.equal(patchOnly(a,a,['package-lock.json']),false)});
+const sha='a'.repeat(40),head='b'.repeat(40),repo='garrison2025/Stardew';
+const pr={number:1,user:{login:'dependabot[bot]'},head:{sha:head,repo:{full_name:repo},ref:'dependabot/npm_and_yarn/x'},base:{ref:'main',sha},draft:false,mergeable:true,mergeable_state:'clean',changed_files:2};
+test('reject wrong author, fork, stale base and unclean PR',()=>{assert.ok(eligiblePr(pr,repo,sha));assert.ok(!eligiblePr({...pr,user:{login:'other'}},repo,sha));assert.ok(!eligiblePr(pr,repo,head));assert.ok(!eligiblePr({...pr,mergeable_state:'unstable'},repo,sha))});
+const runs=['Preview verification','Accessibility baseline verification','Independent terrain candidate'].map((name,id)=>({name,id,head_sha:head,event:'pull_request',status:'completed',conclusion:'success',pull_requests:[{number:1}]}));
+test('only full successful CI for exact PR and SHA',()=>{assert.ok(requiredCiPassed(runs,head,1));assert.ok(!requiredCiPassed(runs.slice(1),head,1));assert.ok(!requiredCiPassed(runs,sha,1));assert.ok(!requiredCiPassed([...runs,{...runs[0],id:99,conclusion:'failure'}],head,1))});
+test('revert only own merge at current head',()=>{assert.ok(safeRevert(head,head,[{sha},{sha:head}],sha));assert.ok(!safeRevert(sha,head,[{sha},{sha:head}],sha));assert.ok(!safeRevert(head,head,[{sha:head},{sha}],sha))});
+test('retry bounded and verify exact revision',async()=>{let n=0;assert.equal(await checkUntil(async s=>{if(++n<2)throw Error('edge stale');return s},sha,3,async()=>{}),sha);assert.equal(n,2);await assert.rejects(checkUntil(async()=>{throw Error('bad')},sha,2,async()=>{}),/bad/)});
+test('no eligible PR makes no write',async()=>{const calls=[];const r=await runMonthly({repo,audit:async()=>{throw Error('unexpected')},api:async(p,m)=>{calls.push([p,m]);return p.startsWith('/git/')?{object:{sha}}:[]}});assert.equal(r.status,'no-eligible-patch');assert.equal(calls.length,2);assert.ok(calls.every(c=>!c[1]))});
