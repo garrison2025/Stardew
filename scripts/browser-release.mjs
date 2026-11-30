@@ -66,6 +66,11 @@ async function verifyWorkspaceMigration(browser){
     assert.deepEqual(savedCollection.done,['Fried Egg']);
 
     const target=await context.newPage();
+    await target.goto(destination.origin+'/perfection/');await target.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+    await target.getByRole('link',{name:'Open Produce & forage shipped tool',exact:true}).click();
+    assert.equal(new URL(target.url()).pathname,'/workspace/shipping/');
+    await target.goto(destination.origin+'/perfection/');await target.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+    const escapes=await target.evaluate(paths=>[...document.querySelectorAll('main a[href],header a[href]')].filter(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&paths.includes(u.pathname)&&!a.textContent.includes('Back to public tool')}).map(a=>a.getAttribute('href')),pages.map(p=>p.path));assert.deepEqual(escapes,[]);
     await target.goto(publicSite.origin+'/tracker/');
     assert.equal(await target.getByLabel('Choose main save file',{exact:true}).count(),0);
     await target.getByRole('link',{name:'Open local workspace',exact:false}).first().click();

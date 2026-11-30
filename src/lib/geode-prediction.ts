@@ -3,7 +3,7 @@
 // See public/licenses/mouseypounds.txt. No upstream scripts, art or network requests.
 export const GEODE_TYPES=['Geode','Frozen Geode','Magma Geode','Omni Geode','Artifact Trove'] as const;
 export type GeodeType=typeof GEODE_TYPES[number];
-export type GeodeInput={gameId:string;playerId:string;opened:number;mineLevel:number;legacy:boolean;qiBeans:boolean};
+export type GeodeInput={gameId:string;playerId:string;opened:number;mineLevel:number;legacy:boolean;qiBeans:boolean;timesEnchanted?:number;ticketPrizesClaimed?:number};
 const contents:Record<GeodeType,readonly (number|string)[]>={
  "Geode":[538,542,548,549,552,555,556,557,558,566,568,569,571,574,576,121],
  "Frozen Geode":[541,544,545,546,550,551,559,560,561,564,567,572,573,577,123],

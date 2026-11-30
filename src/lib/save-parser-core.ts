@@ -69,7 +69,9 @@ function readGeodeFields(root: SaveElement, player: SaveElement | undefined): Ge
  const orders = child(root, 'specialOrders');
  if (!/^\d{1,20}$/.test(gameId) || !/^-?\d{1,20}$/.test(playerId) || BigInt(gameId) >= 1n << 64n || BigInt(playerId) < -(1n << 63n) || BigInt(playerId) >= 1n << 64n || openedRows.length !== 1 || opened === null || depth === null || !['true', 'false'].includes(legacy) || !orders || xsi(orders, 'nil') === 'true') return undefined;
  const qiBeans = Array.from(orders.children).some(order => order.localName === 'SpecialOrder' && /\bDROP_QI_BEANS\b/.test(text(order, 'specialRule')));
- return {gameId, playerId, opened, mineLevel: Math.min(depth, 120), legacy: legacy === 'true', qiBeans};
+ const timesEnchanted=safeCount(readPlayerStat(player,'timesEnchanted'),1000000);
+ const ticketPrizesClaimed=safeCount(readPlayerStat(player,'ticketPrizesClaimed'),1000000);
+ return {gameId, playerId, opened, mineLevel: Math.min(depth, 120), legacy: legacy === 'true', qiBeans,...(timesEnchanted!==null?{timesEnchanted}:{}),...(ticketPrizesClaimed!==null?{ticketPrizesClaimed}:{})};
 }
 function readProgress(root:SaveElement,player:SaveElement|undefined,shared=true):SaveProgress{
  const warnings:string[]=[];

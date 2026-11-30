@@ -81,7 +81,7 @@
       "path": "/predictor/",
       "classification": "mixed",
       "functionalBasis": "Independent calculations with MouseyPounds MIT reference and retained notice.",
-      "remainingScope": "Ordered cart item pool and other extracted game data need separate scope review; algorithm notice is not game data permission.",
+      "remainingScope": "Ordered cart item pool and other extracted game data need separate scope review; algorithm notice is not game data permission. Forge, Prize Ticket and Bookseller models are verified against pinned MIT reference code; game-specific reward lists and data rights remain not cleared.",
       "files": [
         "src/lib/geode-prediction.ts",
         "src/lib/event-calendar.ts",
@@ -89,7 +89,8 @@
         "src/lib/cart-stock.ts",
         "src/lib/cart-stock-reference.ts",
         "src/lib/geode-targets.ts",
-        "src/lib/extra-predictions.ts"
+        "src/lib/extra-predictions.ts",
+        "src/lib/forge-rewards.ts"
       ],
       "sources": [
         "https://stardewvalleywiki.com/Traveling_Cart",
