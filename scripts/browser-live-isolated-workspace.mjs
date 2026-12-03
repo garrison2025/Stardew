@@ -1,6 +1,7 @@
 import {chromium} from 'playwright';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {SOCIAL_SRC,SOCIAL_SANDBOX,SOCIAL_PATH} from './isolated-social-bar.mjs';
 const id=JSON.parse(await readFile('src/config/site-identity.json','utf8')),revision=process.argv[2];
 const apex=id.canonicalOrigin,privateOrigin=id.isolatedWorkspaceOrigin;assert.notEqual(apex,privateOrigin);
 const browser=await chromium.launch({headless:true});const context=await browser.newContext({acceptDownloads:true,serviceWorkers:'block'});
@@ -20,6 +21,23 @@ try{
  await open(target,privateOrigin,'/workspace/');await target.getByText('Local scene restored',{exact:true}).waitFor();assert.equal(await target.getByLabel('Quick season',{exact:true}).inputValue(),'summer');
  assert.equal(await publicPage.evaluate(async url=>{try{await fetch(url);return false}catch{return true}},privateOrigin+'/workspace/cooking/'),true);
  await open(source,apex,'/workspace/cooking/');await source.getByText('Collection restored',{exact:true}).waitFor();assert.equal(await source.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
- const result={revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertising:false,scope:'Real deployed HTTPS; synthetic data in fresh Chromium context only. Legacy apex storage remains, so ads not approved.'};
+ // Intercept the exact vendor request; no real impression or click is generated.
+ let socialSandboxVerified=false;
+ if(id.isolatedSocialBar===true){
+  assert.equal(await source.locator('#ff-social-bar').count(),0);
+  assert.equal(await target.locator('#ff-social-bar').count(),0);
+  await context.route(SOCIAL_SRC,r=>r.fulfill({contentType:'application/javascript',body:"let blocked=[];for(const f of [()=>parent.document,()=>localStorage.length,()=>indexedDB.open('probe')]){try{f();blocked.push(false)}catch{blocked.push(true)}}parent.postMessage({socialProbe:blocked},'*');"}));
+  await publicPage.evaluate(()=>{window.__socialProbe=null;window.addEventListener('message',e=>{if(e.origin==='null'&&e.data?.socialProbe)window.__socialProbe=e.data.socialProbe})});
+  assert.equal(await publicPage.locator('#ff-social-bar iframe').count(),0);
+  await publicPage.getByRole('button',{name:'Allow advertising',exact:true}).click();
+  const ad=publicPage.locator('#ff-social-bar iframe');
+  assert.equal(await ad.getAttribute('sandbox'),SOCIAL_SANDBOX);assert.equal(await ad.getAttribute('src'),SOCIAL_PATH);
+  await publicPage.waitForFunction(()=>window.__socialProbe!==null);
+  assert.deepEqual(await publicPage.evaluate(()=>window.__socialProbe),[true,true,true]);
+  await publicPage.getByRole('button',{name:'Stop advertising',exact:true}).click();
+  assert.equal(await publicPage.locator('#ff-social-bar iframe').count(),0);
+  socialSandboxVerified=true;
+ }
+ const result={socialSandboxVerified,revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertisingInWorkspace:false,scope:'Real deployed HTTPS; synthetic save and advertising-script probe only; actual ad delivery not verified.'};
  await mkdir('live-mobile-evidence',{recursive:true});await writeFile('live-mobile-evidence/isolated-workspace.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close()}
