@@ -18,12 +18,18 @@ test('only main free-index builds add one automatically loaded opaque-origin Soc
  }finally{rmSync(root,{recursive:true,force:true})}
 });
 
-test('public placement starts immediately without a click, and dismisses for this tab',async()=>{
+test('automatic placement stays invisible and non-interactive until the exact opaque frame reports content',async()=>{
  const {socialPlacement}=await import('../scripts/isolated-social-bar.mjs');
  const {runInNewContext}=await import('node:vm');
- const js=socialPlacement(origin).match(/<script[^>]*>([\s\S]*?)<\/script>/)[1];
- let stored=null,created=0,removed=0;
- const close={},frame={style:{},setAttribute(){},remove(){removed++}},root={hidden:true,append(x){assert.equal(x,frame)},querySelector(){return close}};
- const same={};const ctx={location:{origin},self:same,top:same,sessionStorage:{getItem:()=>stored,setItem:(_k,v)=>stored=v},document:{getElementById:()=>root,createElement(){created++;return frame}}};
- runInNewContext(js,ctx);assert.equal(created,1);assert.equal(root.hidden,false);assert.equal(frame.src,'/social-bar-frame/');close.onclick();assert.equal(removed,1);assert.equal(root.hidden,true);runInNewContext(js,ctx);assert.equal(created,1);
+ const html=socialPlacement(origin);assert.match(html,/background:transparent;opacity:0;pointer-events:none/);assert.doesNotMatch(html,/>Advertisement<\/span>/);
+ const js=html.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1];
+ let stored=null,created=0,removed=0,handler;
+ const close={hidden:true},frame={style:{},contentWindow:{},setAttribute(){},remove(){removed++}},root={hidden:true,style:{opacity:'0',pointerEvents:'none'},append(x){assert.equal(x,frame)},querySelector(){return close}};
+ const same={};const ctx={location:{origin},self:same,top:same,window:{addEventListener(_t,fn){handler=fn},removeEventListener(){handler=null}},sessionStorage:{getItem:()=>stored,setItem:(_k,v)=>stored=v},document:{getElementById:()=>root,createElement(){created++;return frame}}};
+ runInNewContext(js,ctx);assert.equal(created,1);assert.equal(root.hidden,false);assert.equal(frame.src,'/social-bar-frame/');assert.equal(root.style.opacity,'0');assert.equal(root.style.pointerEvents,'none');assert.equal(close.hidden,true);
+ const report=visible=>({source:frame.contentWindow,origin:'null',data:{type:'ff-social-creative',visible}});
+ handler({...report(true),source:{}});assert.equal(root.style.opacity,'0');
+ handler(report(true));assert.equal(root.style.opacity,'1');assert.equal(root.style.pointerEvents,'auto');assert.equal(close.hidden,false);
+ handler(report(false));assert.equal(root.style.opacity,'0');assert.equal(root.style.pointerEvents,'none');
+ handler(report(true));close.onclick();assert.equal(removed,1);assert.equal(root.hidden,true);runInNewContext(js,ctx);assert.equal(created,1);
 });
