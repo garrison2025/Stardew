@@ -30,7 +30,7 @@ try{
   assert.equal(await publicPage.locator('[data-ff-native-ad]').count(),0,'legacy records must prevent advertising');
   const clean=await browser.newContext({serviceWorkers:'block'});
   try{
-   await clean.route('**/*',r=>r.request().url()===SOCIAL_SRC?r.fulfill({contentType:'application/javascript',body:"window.__nativeSocialProbe=self===top;"}):new URL(r.request().url()).origin===apex?r.continue():r.abort());
+   await clean.route('**/*',r=>r.request().url()===SOCIAL_SRC?r.fulfill({contentType:'application/javascript',body:"window.__nativeSocialProbe=self===top;"}):[apex,privateOrigin].includes(new URL(r.request().url()).origin)?r.continue():r.abort());
    const page=await clean.newPage();await open(page,apex,'/tracker/');
    await page.waitForFunction(()=>window.__nativeSocialProbe===true);
    assert.equal(await page.locator('[data-ff-native-ad]').getAttribute('src'),SOCIAL_SRC);
