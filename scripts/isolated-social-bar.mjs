@@ -5,12 +5,12 @@ import {join} from 'node:path';
 export const SOCIAL_PATH='/social-bar-frame/';
 export const SOCIAL_SRC='https://bauval.org/14/a7c51f85849b3498be986bdc62bdcea7';
 export const SOCIAL_TAG='<script data-cfasync="false" src="'+SOCIAL_SRC+'"></script>';
-export const SOCIAL_SANDBOX='allow-scripts allow-popups allow-popups-to-escape-sandbox';
-// No third-party script executes in the public tool's origin. A fresh frame has an
-// opaque origin even if the frame URL is on the same host. Consent is session-only.
+export const SOCIAL_SANDBOX='allow-scripts allow-popups';
+// No third-party script runs in the tool origin. Load one isolated placement
+// immediately, without a site-specific opt-in; closing suppresses it for the tab.
 export function socialPlacement(origin){
- const js="(()=>{if(location.origin!=="+JSON.stringify(origin)+"||self!==top)return;const root=document.getElementById('ff-social-bar');if(!root)return;root.hidden=false;const key='ff-social-bar-consent';let frame=null;const start=()=>{if(frame)return;frame=document.createElement('iframe');frame.title='Advertisement';frame.setAttribute('sandbox',"+JSON.stringify(SOCIAL_SANDBOX)+");frame.referrerPolicy='strict-origin';frame.style.cssText='display:block;border:0;width:100%;height:320px;max-width:420px;margin:auto';frame.src="+JSON.stringify(SOCIAL_PATH)+";root.append(frame);root.querySelector('[data-start]').hidden=true;root.querySelector('[data-stop]').hidden=false;};root.querySelector('[data-start]').onclick=()=>{try{sessionStorage.setItem(key,'yes')}catch{}start()};root.querySelector('[data-stop]').onclick=()=>{try{sessionStorage.removeItem(key)}catch{}frame?.remove();frame=null;root.querySelector('[data-start]').hidden=false;root.querySelector('[data-stop]').hidden=true};try{if(sessionStorage.getItem(key)==='yes')start()}catch{}})();";
- return '<section id="ff-social-bar" aria-label="Advertising" hidden style="margin:1rem auto;padding:.5rem;text-align:center;max-width:100%;font-size:.875rem"><button type="button" data-start>Allow advertising</button><button type="button" data-stop hidden>Stop advertising</button><p>Optional third-party advertising. <a href="/privacy/">Privacy details</a>.</p></section><script data-cfasync="false">'+js+'</script>';
+ const js="(()=>{if(location.origin!=="+JSON.stringify(origin)+"||self!==top)return;const root=document.getElementById('ff-social-bar');if(!root)return;const key='ff-social-bar-dismissed';try{if(sessionStorage.getItem(key)==='yes')return}catch{}const frame=document.createElement('iframe');frame.title='Advertisement';frame.setAttribute('sandbox',"+JSON.stringify(SOCIAL_SANDBOX)+");frame.referrerPolicy='strict-origin';frame.style.cssText='display:block;border:0;width:100%;height:min(240px,32vh);margin:0';frame.src="+JSON.stringify(SOCIAL_PATH)+";root.append(frame);root.hidden=false;root.querySelector('[data-stop]').onclick=()=>{try{sessionStorage.setItem(key,'yes')}catch{}frame.remove();root.hidden=true};})();";
+ return '<section id="ff-social-bar" aria-label="Advertising" hidden style="position:fixed;right:8px;bottom:8px;max-width:calc(100vw - 16px);width:320px;z-index:1000;background:#fff;color:#222;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 12px #0002"><div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;font:12px system-ui"><span>Advertisement</span><button type="button" data-stop aria-label="Close advertisement">Close</button></div></section><script data-cfasync="false">'+js+'</script>';
 }
 export function socialFrame(origin){
  // Inert template means a direct visit never starts the third-party script.
@@ -37,5 +37,5 @@ export function addIsolatedSocialBar(root,mode,identity,pages){
  writeFileSync(join(root,'social-bar-frame','index.html'),socialFrame(identity.canonicalOrigin));
  const headers=join(root,'_headers');
  writeFileSync(headers,readFileSync(headers,'utf8')+socialFrameHeaders(identity.canonicalOrigin));
- return {written:true,publicPages:pages.length,visitorConsent:true,isolated:true,thirdPartyInTool:false};
+ return {written:true,publicPages:pages.length,automaticLoad:true,isolated:true,thirdPartyInTool:false};
 }

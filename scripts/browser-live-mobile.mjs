@@ -16,6 +16,7 @@ try{
   const browser=await engine.launch({headless:true});
   try{
    const context=await browser.newContext({...devices[device],acceptDownloads:true,serviceWorkers:'block'});
+   await context.addInitScript(()=>{try{sessionStorage.setItem('ff-social-bar-dismissed','yes')}catch{}});
    const remote=[],errors=[],failed=[],badResponses=[];
    context.on('request',req=>{const u=new URL(req.url());if(['http:','https:','ws:','wss:'].includes(u.protocol)&&u.origin!==origin)remote.push(req.url())});
    await context.route('**/*',route=>{const u=new URL(route.request().url());return ['http:','https:'].includes(u.protocol)&&u.origin!==origin?route.abort():route.continue()});
