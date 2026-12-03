@@ -10,7 +10,7 @@ await context.route('**/*',r=>{const u=new URL(r.request().url());return ['http:
 // Install the synthetic vendor script before any public navigation.
 if(id.isolatedSocialBar===true){
  await context.addInitScript(()=>{window.__socialProbe=null;window.addEventListener('message',e=>{if(e.origin==='null'&&e.data?.socialProbe)window.__socialProbe=e.data.socialProbe})});
- await context.route(SOCIAL_SRC,r=>r.fulfill({contentType:'application/javascript',body:"let blocked=[];for(const f of [()=>parent.document,()=>localStorage.length,()=>indexedDB.open('probe')]){try{f();blocked.push(false)}catch{blocked.push(true)}}parent.postMessage({socialProbe:blocked},'*');"}));
+ await context.route(SOCIAL_SRC,r=>r.fulfill({contentType:'application/javascript',body:"let blocked=[];for(const f of [()=>parent.document,()=>localStorage.length,()=>indexedDB.open('probe')]){try{f();blocked.push(false)}catch{blocked.push(true)}}parent.postMessage({socialProbe:blocked},'*');window.addEventListener('message',e=>{if(e.data==='show-fixture'){const ad=document.createElement('button');ad.textContent='Synthetic test creative';ad.style.cssText='position:fixed;bottom:0;right:0;width:160px;height:40px';document.body.append(ad)}if(e.data==='hide-fixture')document.querySelector('button')?.remove()});"}));
 }
 async function open(page,origin,path){const r=await page.goto(origin+path,{waitUntil:'load'});assert.equal(r.status(),200);assert.equal(new URL(page.url()).origin,origin);assert.equal(await page.locator('meta[name="build-revision"]').getAttribute('content'),revision);assert.match(r.headers()['content-security-policy'],/script-src 'self'/);await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));await page.waitForLoadState('networkidle');return r}
 try{
@@ -35,10 +35,18 @@ try{
   assert.equal(await ad.getAttribute('sandbox'),SOCIAL_SANDBOX);assert.equal(await ad.getAttribute('src'),SOCIAL_PATH);
   await publicPage.waitForFunction(()=>window.__socialProbe!==null);
   assert.deepEqual(await publicPage.evaluate(()=>window.__socialProbe),[true,true,true]);
+  const root=publicPage.locator('#ff-social-bar');
+  assert.equal(await root.evaluate(el=>getComputedStyle(el).opacity),'0');
+  assert.equal(await root.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+  await ad.evaluate(el=>el.contentWindow.postMessage('show-fixture','*'));
+  await publicPage.waitForFunction(()=>getComputedStyle(document.querySelector('#ff-social-bar')).opacity==='1');
+  await ad.evaluate(el=>el.contentWindow.postMessage('hide-fixture','*'));
+  await publicPage.waitForFunction(()=>getComputedStyle(document.querySelector('#ff-social-bar')).opacity==='0');
+  await ad.evaluate(el=>el.contentWindow.postMessage('show-fixture','*'));
   await publicPage.getByRole('button',{name:'Close advertisement',exact:true}).click();
   assert.equal(await publicPage.locator('#ff-social-bar iframe').count(),0);
   socialSandboxVerified=true;
  }
- const result={socialSandboxVerified,revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertisingInWorkspace:false,scope:'Real deployed HTTPS; synthetic save and advertising-script probe only; actual ad delivery not verified.'};
+ const result={socialSandboxVerified,emptyAdOverlaySuppressed:socialSandboxVerified,revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertisingInWorkspace:false,scope:'Real deployed HTTPS; synthetic save and advertising-script probe only; actual ad delivery not verified.'};
  await mkdir('live-mobile-evidence',{recursive:true});await writeFile('live-mobile-evidence/isolated-workspace.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close()}
