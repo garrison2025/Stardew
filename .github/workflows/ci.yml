@@ -105,6 +105,14 @@ jobs:
           path: search-evidence/
           if-no-files-found: ignore
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Native Social Bar candidate (isolated diagnostic only)
+        run: node scripts/browser-native-social-candidate.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: native-social-candidate-evidence
+          path: native-social-evidence/
+          if-no-files-found: ignore
       - run: npm run test:browser
       - run: node scripts/browser-release.mjs
       - run: node scripts/browser-isolation.mjs
