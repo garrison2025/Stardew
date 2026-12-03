@@ -22,3 +22,6 @@ The exact supplied tag is installed in an opaque-origin sandboxed frame, not in 
 
 ## Empty placement correction
 Remove the custom white background, heading, and visible empty box. The automatic isolated frame starts transparent and non-interactive; a scoped message from the exact opaque frame can reveal detected visible content, and removal hides it again. Synthetic tests check no-fill, fill, removal and dismissal without creating real ad impressions. Detection is best-effort and actual Adsterra rendering in the sandbox is still unverified; top-level vendor JS remains prohibited for historical save protection. No opt-in button is introduced.
+
+## Owner-requested native Social Bar
+The original vendor script is automatically inserted into the public top-level DOM, without a consent button or custom ad frame. The inert exact tag and loader are emitted at the closing body. Existing or unverifiable storage and layout hashes suppress the script; private and recovery routes and aliases remain ad-free. This is an eligibility check, not strict same-origin isolation against later writes, old open tabs or public tool inputs. The public CSP permits HTTPS vendor resources only on exact canonical public routes. Real vendor delivery and legal clearance remain unverified. No records are deleted or moved automatically.

@@ -7,9 +7,10 @@
   "customDomainStatus": "verified DNS, HTTPS, contact and exact deployment revision in run 46220440689",
   "thirdPartyScriptsAllowed": false,
   "workspaceOrigin": "https://stardewvalleyfarmplanner.com",
-  "workspaceIsolationStatus": "Existing noindex Pages alias for private workspace; legacy apex workspace retained for recovery. Third-party JavaScript is forbidden in tool documents; owner-requested Social Bar is confined to an opaque-origin sandbox with automatic display and a tab-session dismissal control.",
+  "workspaceIsolationStatus": "Existing noindex Pages alias for private workspaces. Owner requested standard native Social Bar on public main-domain tools. Automatic eligibility checks exclude existing or unknown storage; this is not strict isolation against concurrent legacy writes. Original records retained.",
   "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
   "advertisingOrigin": "https://stardewvalleyfarmplanner.com",
   "isolatedWorkspaceOrigin": "https://stardew-67b.pages.dev",
-  "isolatedSocialBar": true
+  "isolatedSocialBar": false,
+  "nativeSocialBar": true
 }

@@ -1,17 +1,14 @@
 import {chromium} from 'playwright';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {SOCIAL_SRC,SOCIAL_SANDBOX,SOCIAL_PATH} from './isolated-social-bar.mjs';
+import {SOCIAL_SRC} from './isolated-social-bar.mjs';
 const id=JSON.parse(await readFile('src/config/site-identity.json','utf8')),revision=process.argv[2];
 const apex=id.canonicalOrigin,privateOrigin=id.isolatedWorkspaceOrigin;assert.notEqual(apex,privateOrigin);
 const browser=await chromium.launch({headless:true});const context=await browser.newContext({acceptDownloads:true,serviceWorkers:'block'});
 const remote=[],errors=[];context.on('request',r=>{const u=new URL(r.url());if(['http:','https:'].includes(u.protocol)&&![apex,privateOrigin].includes(u.origin)&&r.url()!==SOCIAL_SRC)remote.push(r.url())});
 await context.route('**/*',r=>{const u=new URL(r.request().url());return ['http:','https:'].includes(u.protocol)&&![apex,privateOrigin].includes(u.origin)?r.abort():r.continue()});
-// Install the synthetic vendor script before any public navigation.
-if(id.isolatedSocialBar===true){
- await context.addInitScript(()=>{window.__socialProbe=null;window.addEventListener('message',e=>{if(e.origin==='null'&&e.data?.socialProbe)window.__socialProbe=e.data.socialProbe})});
- await context.route(SOCIAL_SRC,r=>r.fulfill({contentType:'application/javascript',body:"let blocked=[];for(const f of [()=>parent.document,()=>localStorage.length,()=>indexedDB.open('probe')]){try{f();blocked.push(false)}catch{blocked.push(true)}}parent.postMessage({socialProbe:blocked},'*');window.addEventListener('message',e=>{if(e.data==='show-fixture'){const ad=document.createElement('button');ad.textContent='Synthetic test creative';ad.style.cssText='position:fixed;bottom:0;right:0;width:160px;height:40px';document.body.append(ad)}if(e.data==='hide-fixture')document.querySelector('button')?.remove()});"}));
-}
+// Synthetic vendor probe, no advertising impression.
+if(id.nativeSocialBar===true)await context.route(SOCIAL_SRC,r=>r.fulfill({contentType:'application/javascript',body:"window.__nativeSocialProbe=self===top;"}));
 async function open(page,origin,path){const r=await page.goto(origin+path,{waitUntil:'load'});assert.equal(r.status(),200);assert.equal(new URL(page.url()).origin,origin);assert.equal(await page.locator('meta[name="build-revision"]').getAttribute('content'),revision);assert.match(r.headers()['content-security-policy'],/script-src 'self'/);await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));await page.waitForLoadState('networkidle');return r}
 try{
  const source=await context.newPage();source.on('pageerror',e=>errors.push(String(e)));
@@ -26,27 +23,22 @@ try{
  await open(target,privateOrigin,'/workspace/');await target.getByText('Local scene restored',{exact:true}).waitFor();assert.equal(await target.getByLabel('Quick season',{exact:true}).inputValue(),'summer');
  assert.equal(await publicPage.evaluate(async url=>{try{await fetch(url);return false}catch{return true}},privateOrigin+'/workspace/cooking/'),true);
  await open(source,apex,'/workspace/cooking/');await source.getByText('Collection restored',{exact:true}).waitFor();assert.equal(await source.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
- // Intercept the exact vendor request; no real impression or click is generated.
- let socialSandboxVerified=false;
- if(id.isolatedSocialBar===true){
-  assert.equal(await source.locator('#ff-social-bar').count(),0);
-  assert.equal(await target.locator('#ff-social-bar').count(),0);
-  const ad=publicPage.locator('#ff-social-bar iframe');
-  assert.equal(await ad.getAttribute('sandbox'),SOCIAL_SANDBOX);assert.equal(await ad.getAttribute('src'),SOCIAL_PATH);
-  await publicPage.waitForFunction(()=>window.__socialProbe!==null);
-  assert.deepEqual(await publicPage.evaluate(()=>window.__socialProbe),[true,true,true]);
-  const root=publicPage.locator('#ff-social-bar');
-  assert.equal(await root.evaluate(el=>getComputedStyle(el).opacity),'0');
-  assert.equal(await root.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
-  await ad.evaluate(el=>el.contentWindow.postMessage('show-fixture','*'));
-  await publicPage.waitForFunction(()=>getComputedStyle(document.querySelector('#ff-social-bar')).opacity==='1');
-  await ad.evaluate(el=>el.contentWindow.postMessage('hide-fixture','*'));
-  await publicPage.waitForFunction(()=>getComputedStyle(document.querySelector('#ff-social-bar')).opacity==='0');
-  await ad.evaluate(el=>el.contentWindow.postMessage('show-fixture','*'));
-  await publicPage.getByRole('button',{name:'Close advertisement',exact:true}).click();
-  assert.equal(await publicPage.locator('#ff-social-bar iframe').count(),0);
-  socialSandboxVerified=true;
+ let nativeSocialVerified=false;
+ if(id.nativeSocialBar===true){
+  assert.equal(await source.locator('[data-ff-native-ad]').count(),0);
+  assert.equal(await target.locator('[data-ff-native-ad]').count(),0);
+  assert.equal(await publicPage.locator('[data-ff-native-ad]').count(),0,'legacy records must prevent advertising');
+  const clean=await browser.newContext({serviceWorkers:'block'});
+  try{
+   await clean.route('**/*',r=>r.request().url()===SOCIAL_SRC?r.fulfill({contentType:'application/javascript',body:"window.__nativeSocialProbe=self===top;"}):[apex,privateOrigin].includes(new URL(r.request().url()).origin)?r.continue():r.abort());
+   const page=await clean.newPage();await open(page,apex,'/tracker/');
+   await page.waitForFunction(()=>window.__nativeSocialProbe===true);
+   assert.equal(await page.locator('[data-ff-native-ad]').getAttribute('src'),SOCIAL_SRC);
+   assert.equal(await page.locator('#ff-social-bar').count(),0);
+   await page.goto(privateOrigin+'/tracker/');assert.equal(await page.locator('[data-ff-native-ad]').count(),0);
+  }finally{await clean.close()}
+  nativeSocialVerified=true;
  }
- const result={socialSandboxVerified,emptyAdOverlaySuppressed:socialSandboxVerified,revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertisingInWorkspace:false,scope:'Real deployed HTTPS; synthetic save and advertising-script probe only; actual ad delivery not verified.'};
+ const result={nativeSocialVerified,legacyStorageGateVerified:nativeSocialVerified,revision,privateOrigin,distinctOrigin:true,archiveRestored:true,backupContentsMatch:true,allProfileArchiveMatch:true,sceneLibraryRestored:true,originalRetained:true,crossOriginFetchBlocked:true,advertisingInWorkspace:false,scope:'Real deployed HTTPS; synthetic vendor script only; no actual ad delivery; same-origin concurrent legacy writes remain a limitation.'};
  await mkdir('live-mobile-evidence',{recursive:true});await writeFile('live-mobile-evidence/isolated-workspace.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close()}
