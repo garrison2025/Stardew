@@ -10,6 +10,7 @@ const evidence=[];
 try{
  for(const [origin,path,key] of [[identity.canonicalOrigin,'/','public'],[identity.canonicalOrigin,'/workspace/','apex-workspace'],[identity.isolatedWorkspaceOrigin,'/workspace/','private']]){
   const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,acceptDownloads:true,serviceWorkers:'block'});
+  await context.addInitScript(()=>{try{sessionStorage.setItem('ff-social-bar-dismissed','yes')}catch{}});
   try{
    const page=await context.newPage();const errors=[];
    page.on('pageerror',e=>errors.push(String(e)));

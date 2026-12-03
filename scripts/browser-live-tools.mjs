@@ -6,6 +6,7 @@ const identity=JSON.parse(await readFile('src/config/site-identity.json','utf8')
 const origin=identity.canonicalOrigin,revision=process.argv[2];assert.match(revision??'',/^[0-9a-f]{40}$/);
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'});
+await context.addInitScript(()=>{try{sessionStorage.setItem('ff-social-bar-dismissed','yes')}catch{}});
 await mkdir('live-mobile-evidence',{recursive:true});
 const results=[];
 const checks={
