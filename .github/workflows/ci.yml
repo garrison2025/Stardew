@@ -51,6 +51,45 @@ jobs:
           if-no-files-found: error
       - run: npm run build
       - run: node scripts/audit-preview.mjs dist
+      - name: Reproduce retained Cloudflare Pages main build with native ads
+        run: |
+          set -euo pipefail
+          mkdir -p pages-build-evidence
+          rehearsal=$(mktemp -d)
+          git archive HEAD | tar -x -C "$rehearsal"
+          ln -s "$PWD/node_modules" "$rehearsal/node_modules"
+          (
+            cd "$rehearsal"
+            CF_PAGES=1 CF_PAGES_BRANCH=main CF_PAGES_URL=https://stardew-67b.pages.dev CF_PAGES_COMMIT_SHA="$GITHUB_SHA" ADSENSE_PUBLISHER_ID= npm run build
+            node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {SOCIAL_TAG,nativeHeaders} from './scripts/isolated-social-bar.mjs';
+          const pages=JSON.parse(readFileSync('src/config/pages.json','utf8'));
+          const identity=JSON.parse(readFileSync('src/config/site-identity.json','utf8'));
+          const headers=readFileSync('dist/_headers','utf8');
+          assert.ok(headers.includes(nativeHeaders(identity.canonicalOrigin,pages)));
+          assert.ok(headers.split(/\r?\n/).filter(x=>x&&!/^\s|^#/.test(x)).length<=100,'Pages header rule limit');
+          assert.ok(headers.split(/\r?\n/).every(x=>x.length<=2000),'Pages header line limit');
+          for(const p of pages){
+            const publicHtml=readFileSync(join('dist',p.slug,'index.html'),'utf8');
+            const privateHtml=readFileSync(join('dist','workspace',p.slug,'index.html'),'utf8');
+            assert.equal(publicHtml.split(SOCIAL_TAG).length,2,p.path+' exact ad tag');
+            assert.ok(publicHtml.includes('ff-native-social-tag'));
+            assert.ok(!publicHtml.includes('id="ff-social-bar"'));
+            assert.ok(!privateHtml.includes(SOCIAL_TAG));
+          }
+          assert.ok(!existsSync('dist/social-bar-frame'));
+          console.log(JSON.stringify({cloudflareMainBuild:true,publicRoutes:pages.length,nativeAdTags:pages.length,privateAdTags:0,customAdFrame:false}));
+          NODE
+          ) 2>&1 | tee pages-build-evidence/main-build.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pages-main-build-evidence
+          path: pages-build-evidence/
+          if-no-files-found: ignore
       - name: Rehearse free reference indexing without deploying
         run: |
           cp -a dist dist-free-index-rehearsal
