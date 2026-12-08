@@ -29,8 +29,8 @@
   "dependencies": {
     "astro": "7.4.13",
     "@astrojs/react": "7.1.9",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
     "saxes": "6.0.0"
   },
   "devDependencies": {
@@ -38,7 +38,7 @@
     "typescript": "6.0.3",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",
-    "@types/node": "22.15.30",
+    "@types/node": "22.15.35",
     "playwright": "1.65.1"
   },
   "engines": {
