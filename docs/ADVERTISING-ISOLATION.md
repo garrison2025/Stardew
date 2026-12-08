@@ -18,3 +18,6 @@ The private pages also load `/tool-finder.js` from the root. Allow this exact st
 
 ## Owner decision: apex only (2026-11-29)
 Advertising may be introduced only on the existing canonical apex, never on a separate public tool hostname or private workspace. All 16 public SEO routes remain unchanged. Use the existing private workspace migration rehearsal; do not delete old local records, bind domains, change the production build or enable advertising merely by merging the rights inventory. The legacy apex storage problem remains an explicit release gate.
+
+## 2026-12-08 — automatic loading refinement
+The native public-page loader permits the single known non-personal session marker `field-farm-active-profile-v1=default` when there are no localStorage keys or IndexedDB databases. Unknown or personal storage, named farm selections, share fragments, embedded pages, dismissals and GPC remain ad-free. No records are deleted or moved. This does not resolve legacy same-origin isolation or establish commercial rights.
