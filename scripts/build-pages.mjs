@@ -22,7 +22,7 @@ export function runPagesBuild(env=process.env){
  if(mode==='production')approvedOrigins(release,pages,identity.canonicalOrigin);
  const child=spawnSync(process.platform==='win32'?'npm.cmd':'npm',['run',mode==='production'?'build:production':'build:preview'],{stdio:'inherit',env:{...env,PUBLIC_SITE_ORIGIN:identity.canonicalOrigin,PUBLIC_WORKSPACE_ORIGIN:identity.canonicalOrigin,PUBLIC_APPROVED_RELEASE:'0',PUBLIC_FREE_REFERENCE_RELEASE:mode==='free-index'?'1':'0'}});
  assert.equal(child.status,0,'Pages '+mode+' build failed');
- if(mode==='free-index'){const indexed=spawnSync(process.execPath,['scripts/build-free-index.mjs'],{stdio:'inherit',env});assert.equal(indexed.status,0,'Free reference indexing failed');const ownership=addOwnershipVerification('dist',env.ADSENSE_PUBLISHER_ID,mode,identity,release);console.log(JSON.stringify(ownership));console.log(JSON.stringify(addNativeSocialBar('dist',mode,identity,pages)));}
+ if(mode==='free-index'){const indexed=spawnSync(process.execPath,['scripts/build-free-index.mjs'],{stdio:'inherit',env});assert.equal(indexed.status,0,'Free reference indexing failed');const ownership=addOwnershipVerification('dist',identity.adsensePublisherId||env.ADSENSE_PUBLISHER_ID,mode,identity,release,pages);console.log(JSON.stringify(ownership));console.log(JSON.stringify(addNativeSocialBar('dist',mode,identity,pages)));}
  if(mode==='production'){rmSync('dist',{recursive:true,force:true});cpSync('dist-production','dist',{recursive:true});}
  console.log('Pages output dist: '+mode+'; native advertising gated on clean browser storage; original data preserved.');
 }

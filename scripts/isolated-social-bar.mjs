@@ -5,8 +5,11 @@ export const SOCIAL_SRC='https://bauval.org/14/a7c51f85849b3498be986bdc62bdcea7'
 export const SOCIAL_TAG='<script data-cfasync="false" src="'+SOCIAL_SRC+'"></script>';
 // The vendor runs in the top-level public page, not in a custom frame.
 // Legacy storage inspection is a conservative eligibility check, not an origin boundary.
+export function withEligibleAdStorage(origin,selector,loadScript){
+ return "(async()=>{if(location.origin!=="+JSON.stringify(origin)+"||self!==top||location.hash||navigator.globalPrivacyControl===true||document.querySelector("+JSON.stringify(selector)+"))return;try{const safeSession=()=>sessionStorage.length===0||(sessionStorage.length===1&&sessionStorage.getItem('field-farm-active-profile-v1')==='default');if(typeof indexedDB.databases!=='function'||localStorage.length||!safeSession())return;const dbs=await indexedDB.databases();if(dbs.length||localStorage.length||!safeSession())return;"+loadScript+"}catch{/* Unknown storage: no third-party script. */}})();";
+}
 export function socialPlacement(origin){
- const js="(async()=>{if(location.origin!=="+JSON.stringify(origin)+"||self!==top||location.hash||navigator.globalPrivacyControl===true||document.querySelector('[data-ff-native-ad]'))return;try{const safeSession=()=>sessionStorage.length===0||(sessionStorage.length===1&&sessionStorage.getItem('field-farm-active-profile-v1')==='default');if(sessionStorage.getItem('ff-social-bar-dismissed')==='yes'||typeof indexedDB.databases!=='function'||localStorage.length||!safeSession())return;const dbs=await indexedDB.databases();if(dbs.length||localStorage.length||!safeSession())return;const t=document.getElementById('ff-native-social-tag');const original=t.content.querySelector('script');const s=document.createElement('script');s.setAttribute('data-cfasync','false');s.setAttribute('data-ff-native-ad','');s.src=original.getAttribute('src');document.body.append(s)}catch{/* Unknown storage: no third-party script. */}})();";
+ const js=withEligibleAdStorage(origin,'[data-ff-native-ad]',"if(sessionStorage.getItem('ff-social-bar-dismissed')==='yes')return;const t=document.getElementById('ff-native-social-tag');const original=t.content.querySelector('script');const s=document.createElement('script');s.setAttribute('data-cfasync','false');s.setAttribute('data-ff-native-ad','');s.src=original.getAttribute('src');document.body.append(s)");
  return '<template id="ff-native-social-tag">'+SOCIAL_TAG+'</template><script data-cfasync="false">'+js+'</script>';
 }
 export function nativePolicy(){
