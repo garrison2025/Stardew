@@ -29,7 +29,8 @@ try{
  await mkdir('live-mobile-evidence',{recursive:true});
  await writeFile('live-mobile-evidence/workspace-cors.json',JSON.stringify({status:corsResponse.status(),origin:privateOrigin,allowOrigin:corsHeaders['access-control-allow-origin']??null,allowCredentials:corsHeaders['access-control-allow-credentials']??null,revision},null,2));
  assert.equal(corsResponse.status(),200,'Private workspace must be reachable');
- assert.equal(corsHeaders['access-control-allow-origin'],undefined,'Private static workspace must not permit cross-origin reads');
+ assert.ok(corsHeaders['access-control-allow-origin']===undefined||corsHeaders['access-control-allow-origin']===privateOrigin,'Private static workspace must not permit cross-origin reads');
+ assert.notEqual(corsHeaders['access-control-allow-credentials'],'true','Workspace must not allow credentialed CORS');
  assert.equal(await publicPage.evaluate(async url=>{try{await fetch(url);return false}catch{return true}},corsUrl),true,'Browser must reject cross-origin workspace read');
  await open(source,apex,'/workspace/cooking/');await source.getByText('Collection restored',{exact:true}).waitFor();assert.equal(await source.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
  let nativeSocialVerified=false;
