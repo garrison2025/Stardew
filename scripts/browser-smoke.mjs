@@ -7,6 +7,33 @@ const mimes={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applica
 async function serve(root){const base=resolve(root);const s=createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=resolve(base,'.'+pathname);if(file!==base&&!file.startsWith(base+'/')){res.writeHead(403).end();return;}const meta=await stat(file);if(meta.isDirectory())file=join(file,'index.html');const data=await readFile(file);res.writeHead(200,{'Content-Type':mimes[extname(file)]||'application/octet-stream','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; worker-src 'self' blob:"});res.end(data);}catch{res.writeHead(404).end('Not found');}});await new Promise(r=>s.listen(0,'127.0.0.1',r));return {server:s,origin:'http://127.0.0.1:'+s.address().port};}
 const pub=await serve('dist'),priv=await serve('dist-workspace');let browser;
 try{browser=await chromium.launch({headless:true});await mkdir('test-artifacts',{recursive:true});const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();const errors=[],foreign=[];page.on('dialog',d=>{if(d.type()==='beforeunload')void d.accept()});page.on('pageerror',e=>errors.push(page.url()+': '+String(e)));page.on('request',r=>{if(!r.url().startsWith(pub.origin+'/')&&!r.url().startsWith(priv.origin+'/')&&!r.url().startsWith('blob:'))foreign.push(r.url());});const pages=JSON.parse(await readFile('src/config/pages.json','utf8'));
+// Exercise actual environment pixels and lifecycle; never infer animation from CSS alone.
+for(const width of [390,1440]){
+ const mc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'no-preference'});
+ try{
+  const mp=await mc.newPage();mp.on('pageerror',e=>errors.push(String(e)));
+  await mp.goto(pub.origin+'/');await mp.bringToFront();
+  await mp.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
+  const motion=mp.locator('.environment-layer canvas');
+  const toggle=mp.getByRole('button',{name:'Toggle scene motion',exact:true});
+  await motion.scrollIntoViewIfNeeded();
+  const state=async expected=>await mp.waitForFunction(v=>document.querySelector('.environment-layer canvas')?.dataset.motion===v,expected);
+  const pixels=async()=>await motion.evaluate(c=>c.toDataURL());
+  const staticPixels=async()=>{const before=await pixels();await mp.waitForTimeout(240);assert.equal(await pixels(),before,'Paused overlay pixels must stay stable')};
+  if(width===390){await state('static');await staticPixels();}
+  if(await toggle.getAttribute('aria-pressed')==='false')await toggle.click();
+  await motion.scrollIntoViewIfNeeded();await state('active');
+  const first=await pixels();await mp.waitForFunction(before=>document.querySelector('.environment-layer canvas').toDataURL()!==before,first,{timeout:3000});
+  await toggle.click();await state('static');await staticPixels();
+  await toggle.click();await state('active');
+  await mp.emulateMedia({reducedMotion:'reduce'});await state('static');assert.equal(await toggle.isDisabled(),true);await staticPixels();
+  await mp.emulateMedia({reducedMotion:'no-preference'});await state('active');
+  await mp.getByRole('button',{name:'Classic grid editor',exact:true}).click();await state('static');
+  await mp.getByRole('button',{name:'Scene designer',exact:true}).click();await motion.scrollIntoViewIfNeeded();await state('active');
+  await mp.screenshot({path:'test-artifacts/scene-motion-'+width+'.png'});
+ }finally{await mc.close();}
+}
+console.log('SCENE MOTION: actual overlay pixels, desktop/mobile, pause, reduced motion and editor switch PASS');
 const draftPage=await context.newPage();
 draftPage.on('dialog',dialog=>{if(dialog.type()==='beforeunload')void dialog.accept()});
 await draftPage.goto(pub.origin+'/');
