@@ -21,3 +21,7 @@ Advertising may be introduced only on the existing canonical apex, never on a se
 
 ## 2026-12-08 — automatic loading refinement
 The native public-page loader permits the single known non-personal session marker `field-farm-active-profile-v1=default` when there are no localStorage keys or IndexedDB databases. Unknown or personal storage, named farm selections, share fragments, embedded pages, dismissals and GPC remain ad-free. No records are deleted or moved. This does not resolve legacy same-origin isolation or establish commercial rights.
+
+
+## 2026-12-12 — static workspace CORS correction
+Live run 48432425456 passed synthetic export/restore/archive comparison and failed the cross-origin static-page fetch assertion. Cloudflare Pages documents its default `Access-Control-Allow-Origin: *` and `_headers` detachment syntax (https://developers.cloudflare.com/pages/configuration/serving-pages/#headers and https://developers.cloudflare.com/pages/configuration/headers/#detach-a-header). The static workspace routes now explicitly detach that default; public routes, storage, ads, domain routing and CSP are unchanged. Keep the real browser assertion and capture actual response-header diagnostics separately. A blocked static HTML read does not establish origin isolation against third-party code sharing the legacy apex or prove confidentiality of saved data. Requires deployed verification; no new Worker or paid service.
