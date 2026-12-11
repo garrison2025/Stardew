@@ -21,7 +21,16 @@ try{
  await open(target,privateOrigin,'/workspace/tracker/');await target.getByLabel('Restore workspace backup',{exact:true}).setInputFiles(backup);await target.getByText('Farm archive validated. Select a source profile; nothing has been changed.',{exact:true}).waitFor();await target.getByLabel('Choose source farm',{exact:true}).selectOption('default');target.once('dialog',d=>d.accept());await Promise.all([target.waitForEvent('load'),target.getByRole('button',{name:'Replace with validated backup',exact:true}).click()]);await open(target,privateOrigin,'/workspace/cooking/');await target.getByText('Collection restored',{exact:true}).waitFor();assert.equal(await target.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');
  await open(target,privateOrigin,'/workspace/tracker/');await target.getByLabel('Restore workspace backup',{exact:true}).setInputFiles(backup);await target.getByText('Farm archive validated. Select a source profile; nothing has been changed.',{exact:true}).waitFor();await target.getByLabel('Choose source farm',{exact:true}).selectOption('default');await target.getByRole('button',{name:'Compare backup with current farm',exact:true}).click();await target.getByText('Verified: all saved records match this backup in Default farm.',{exact:false}).waitFor();await target.getByRole('button',{name:'Compare all farm profiles with archive',exact:true}).click();await target.getByText('Verified: all farm profiles match this archive.',{exact:false}).waitFor();
  await open(target,privateOrigin,'/workspace/');await target.getByText('Local scene restored',{exact:true}).waitFor();assert.equal(await target.getByLabel('Quick season',{exact:true}).inputValue(),'summer');
- assert.equal(await publicPage.evaluate(async url=>{try{await fetch(url);return false}catch{return true}},privateOrigin+'/workspace/cooking/'),true);
+ // Independently inspect the actual CORS response, without reading or transmitting saved data.
+ const corsUrl=privateOrigin+'/workspace/cooking/';
+ const corsResponse=await context.request.get(corsUrl,{headers:{Origin:apex,'Cache-Control':'no-cache'},maxRedirects:0});
+ const corsHeaders=corsResponse.headers();
+ console.log(JSON.stringify({workspaceCors:{status:corsResponse.status(),origin:privateOrigin,allowOrigin:corsHeaders['access-control-allow-origin']??null,allowCredentials:corsHeaders['access-control-allow-credentials']??null}}));
+ await mkdir('live-mobile-evidence',{recursive:true});
+ await writeFile('live-mobile-evidence/workspace-cors.json',JSON.stringify({status:corsResponse.status(),origin:privateOrigin,allowOrigin:corsHeaders['access-control-allow-origin']??null,allowCredentials:corsHeaders['access-control-allow-credentials']??null,revision},null,2));
+ assert.equal(corsResponse.status(),200,'Private workspace must be reachable');
+ assert.equal(corsHeaders['access-control-allow-origin'],undefined,'Private static workspace must not permit cross-origin reads');
+ assert.equal(await publicPage.evaluate(async url=>{try{await fetch(url);return false}catch{return true}},corsUrl),true,'Browser must reject cross-origin workspace read');
  await open(source,apex,'/workspace/cooking/');await source.getByText('Collection restored',{exact:true}).waitFor();assert.equal(await source.getByLabel('Progress Fried Egg',{exact:true}).inputValue(),'done');assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
  let nativeSocialVerified=false;
  if(id.nativeSocialBar===true){

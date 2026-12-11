@@ -6,3 +6,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; worker-src 'self' blob:
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# Workspace HTML must not inherit Pages' default wildcard CORS permission.
+/workspace
+  ! Access-Control-Allow-Origin
+/workspace/*
+  ! Access-Control-Allow-Origin

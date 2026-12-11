@@ -9,3 +9,14 @@ test('Cloudflare protection must decode to exactly the configured mailbox',()=>{
 test('stale support page cannot pass domain readiness',async()=>{const fetcher=async url=>new Response(url.endsWith('/contact/')?'<meta name="build-revision" content="'+('b'.repeat(40))+'"><a href="mailto:contact@example.org">Contact</a>':html+(url.endsWith('/tracker/')?'Choose main save file':''));assert.equal((await inspectDomain(identity,sha,{dns,fetcher})).websiteReady,false)});
 
 test('every static route opts out of Cloudflare HTML transformation while retaining CSP',async()=>{const {readFileSync}=await import('node:fs');const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');const block=headers.split(/\n(?=\S)/)[0];assert.match(block,/^\/\*\n/);assert.match(block,/^  Cache-Control: public, max-age=0, must-revalidate, no-transform$/m);assert.match(block,/^  Content-Security-Policy: .*script-src 'self' 'unsafe-inline';.*connect-src 'self';/m)});
+
+test('workspace paths explicitly detach the Pages default cross-origin read permission',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
+ for(const route of ['/workspace','/workspace/*']){
+  const lines=headers.split('\n'),idx=lines.indexOf(route);
+  assert.ok(idx>lines.indexOf('/*'),route+' rule must follow general rule');
+  assert.equal(lines[idx+1].trim(),'! Access-Control-Allow-Origin');
+ }
+ assert.doesNotMatch(headers,/^\s+Access-Control-Allow-Origin:/im);
+});
