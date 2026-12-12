@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
-import {readFileSync,rmSync,cpSync} from 'node:fs';
+import {readFileSync,writeFileSync,rmSync,cpSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {approvedOrigins} from './production-seo.mjs';
 import {addOwnershipVerification} from './adsense-ownership.mjs';
 import {addNativeSocialBar} from './isolated-social-bar.mjs';
+// Explicitly override the platform wildcard on the existing isolated alias.
+// Static workspace HTML remains public; browser storage isolation is separate.
+export function isolatedWorkspaceCorsHeaders(identity){
+ if(identity.isolatedWorkspaceOrigin!==identity.pagesOrigin||identity.isolatedWorkspaceOrigin===identity.canonicalOrigin)return '';
+ const origin=identity.isolatedWorkspaceOrigin;
+ const u=new URL(origin);
+ assert.ok(u.protocol==='https:'&&u.origin===origin&&u.hostname.endsWith('.pages.dev'),'Expected existing isolated HTTPS Pages alias');
+ return ['/workspace','/workspace/*'].map(p=>'\n'+origin+p+'\n  Access-Control-Allow-Origin: '+origin+'\n').join('');
+}
 // GitHub/local builds and Cloudflare branch previews never become indexable.
 // On Cloudflare main, use the reviewed release config, never an env-only bypass.
 export function pagesBuildMode(release,env,identity,publication){
@@ -24,6 +33,8 @@ export function runPagesBuild(env=process.env){
  assert.equal(child.status,0,'Pages '+mode+' build failed');
  if(mode==='free-index'){const indexed=spawnSync(process.execPath,['scripts/build-free-index.mjs'],{stdio:'inherit',env});assert.equal(indexed.status,0,'Free reference indexing failed');const ownership=addOwnershipVerification('dist',identity.adsensePublisherId||env.ADSENSE_PUBLISHER_ID,mode,identity,release,pages);console.log(JSON.stringify(ownership));console.log(JSON.stringify(addNativeSocialBar('dist',mode,identity,pages)));}
  if(mode==='production'){rmSync('dist',{recursive:true,force:true});cpSync('dist-production','dist',{recursive:true});}
+ const cors=isolatedWorkspaceCorsHeaders(identity);
+ if(cors){const file='dist/_headers';writeFileSync(file,readFileSync(file,'utf8')+cors);}
  console.log('Pages output dist: '+mode+'; native advertising gated on clean browser storage; original data preserved.');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)runPagesBuild();

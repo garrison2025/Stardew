@@ -66,10 +66,13 @@ jobs:
           import {readFileSync,existsSync} from 'node:fs';
           import {join} from 'node:path';
           import {SOCIAL_TAG,nativeHeaders} from './scripts/isolated-social-bar.mjs';
+          import {isolatedWorkspaceCorsHeaders} from './scripts/build-pages.mjs';
           const pages=JSON.parse(readFileSync('src/config/pages.json','utf8'));
           const identity=JSON.parse(readFileSync('src/config/site-identity.json','utf8'));
           const headers=readFileSync('dist/_headers','utf8');
           assert.ok(headers.includes(nativeHeaders(identity.canonicalOrigin,pages)));
+          const isolatedCors=isolatedWorkspaceCorsHeaders(identity);
+          assert.ok(isolatedCors&&headers.endsWith(isolatedCors),'final alias-specific CORS rules must survive actual Pages build');
           assert.ok(headers.split(/\r?\n/).filter(x=>x&&!/^\s|^#/.test(x)).length<=100,'Pages header rule limit');
           assert.ok(headers.split(/\r?\n/).every(x=>x.length<=2000),'Pages header line limit');
           for(const p of pages){
