@@ -263,8 +263,8 @@ export default function MapStudio({workspace,editorActive=true}:{workspace:boole
  function zoom(factor:number,cx=size.w/2,cy=size.h/2){const v=viewRef.current,n=Math.max(.18,Math.min(5,v.scale*factor));setCamera({scale:n,x:cx-(cx-v.x)*n/v.scale,y:cy-(cy-v.y)*n/v.scale})}
  useEffect(()=>{const el=canvas.current;if(!el)return;function wheel(e:WheelEvent){e.preventDefault();const r=el!.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)}el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[size]);
  function commit(next:Plan){if(!ready||busyRef.current)return;setPast(v=>[...v.slice(-59),plan]);setFuture([]);setPlan(applyGreenhouseGroundTransition(plan,next));setMessage(workspace?'Unsaved changes':'Plan updated');setError('')}
- function undo(){if(busyRef.current||!past.length)return;setFuture(v=>[...v,plan]);setPlan(past[past.length-1]);setPast(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Unsaved changes':'Plan updated');setError('')}
- function redo(){if(busyRef.current||!future.length)return;setPast(v=>[...v,plan]);setPlan(future[future.length-1]);setFuture(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Unsaved changes':'Plan updated');setError('')}
+ function undo(){if(busyRef.current||!past.length)return;setFuture(v=>[...v,plan]);setPlan(past[past.length-1]);setPast(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Undo complete · unsaved changes':'Undo complete');setError('')}
+ function redo(){if(busyRef.current||!future.length)return;setPast(v=>[...v,plan]);setPlan(future[future.length-1]);setFuture(v=>v.slice(0,-1));setSelection(new Set());setMessage(workspace?'Redo complete · unsaved changes':'Redo complete');setError('')}
  function applyLayoutExample(id:AnyPresetId){
   if(!ready||saving||!window.confirm('Replace this layout with the selected editable example? Undo can restore the previous scene.'))return false;
   let next:Plan;
@@ -536,7 +536,7 @@ export default function MapStudio({workspace,editorActive=true}:{workspace:boole
   <p id="scene-keyboard-help" className="map-sr-only">Use Shift and the arrow keys to choose a tile and Enter to place, select or erase. Use the arrow keys on their own to pan.</p>
   <span className="map-sr-only" role="status">{keyboardTile&&('Tile '+(keyboardTile.x+1)+', '+(keyboardTile.y+1)+': '+(itemById.get(occupied.get(posKey(keyboardTile.x,keyboardTile.y))?.itemId??'')?.name??plan.map.tiles[keyboardTile.y*plan.map.w+keyboardTile.x]))}</span>
   {protection&&<div className="map-water-status"><span>{cropCount?protectedCrops+' of '+cropCount+' crops within scarecrow range':'Place crops and regular or Deluxe Scarecrows to check protection'}</span><small>Protection layer · amber</small></div>}
-  <div className="map-feedback"><span role="status">{message||'Ready to edit'}</span>{error&&<span role="alert">{error}</span>}</div>
+  <div className="map-feedback"><span role="status"><span className="map-status-message" key={message||'ready'}>{message||'Ready to edit'}</span></span>{error&&<span role="alert"><span className="map-status-message" key={error}>{error}</span></span>}</div>
   {publicDraftDirty&&<div className="map-selection-actions"><span>Edits can recover after refresh in this tab. Download a copy before closing it.</span><button type="button" onClick={exportDraft}>Download draft JSON</button></div>}
   {mode==='move'&&touchMoveTarget&&<div className="map-selection-actions" role="group" aria-label="Confirm move">
    <span role="status">{movePreview?.error??('Preview at tile '+(touchMoveTarget.x+1)+', '+(touchMoveTarget.y+1))}</span>
