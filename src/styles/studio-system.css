@@ -339,3 +339,29 @@ body{background:var(--studio-cream)}
 @media(max-width:700px){
  .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport{width:100%;height:auto;aspect-ratio:var(--map-ratio,1.5);min-height:330px;max-height:480px;flex:none}
 }
+
+/* Atlas/Codex task feedback: motion reflects a real state change, never a delay. */
+.journal-content .map-first .map-feedback .map-status-message,
+.journal-content .workspace-map .map-feedback .map-status-message{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.journal-content .map-feedback [role=status]::before{content:'';display:inline-block;width:7px;height:7px;margin-inline-end:7px;border-radius:50%;background:#c5dfb3;vertical-align:.12em}
+.journal-content .map-feedback:has([role=alert]) [role=status]::before{background:#ffe1b8}
+.journal-content .tool-page .metric b,.journal-content .metric b{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ .journal-content.tool-page .rule-tool>label,.journal-content.tool-page .rule-card label{font-size:14px;line-height:1.45}
+ .journal-content.tool-page .rule-card p{font-size:13px;line-height:1.55}
+ .journal-content.tool-page .rule-tool>button,.journal-content.tool-page .rule-card>button{min-height:44px;white-space:normal}
+ .journal-content .map-first .map-bottom,.journal-content .workspace-map .map-bottom{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+ .journal-content .map-first .map-minimap button,.journal-content .map-first .mini-show,.journal-content .workspace-map .map-minimap button,.journal-content .workspace-map .mini-show{min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journal-content .map-feedback .map-status-message{animation:studio-task-feedback 180ms cubic-bezier(.2,.7,.2,1) both}
+ .journal-content .rule-tool>.tablewrap,.journal-content .prediction-scenarios .tablewrap{animation:studio-result-in 220ms ease-out both}
+ .journal-content .perfection-part-track span{transition:width 240ms cubic-bezier(.2,.7,.2,1)}
+ .journal-content .map-first .map-toolbar button:not(:disabled):active,.journal-content .workspace-map .map-toolbar button:not(:disabled):active,.journal-content .rule-tool button:not(:disabled):active{transform:scale(.97)}
+ @keyframes studio-task-feedback{from{opacity:.72;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes studio-result-in{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .journal-content .map-feedback .map-status-message,.journal-content .rule-tool>.tablewrap,.journal-content .prediction-scenarios .tablewrap{animation:none!important;transform:none!important}
+ .journal-content .perfection-part-track span{transition:none!important}
+}

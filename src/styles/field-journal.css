@@ -726,7 +726,7 @@ body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  .workspace-motion-toggle {top:7px;right:7px;min-height:34px;font-size:11px}
 }
 @media(prefers-reduced-motion:no-preference){
- .journal-workspace.journal-home .journal-intro::after {animation:workspace-glow 9s ease-in-out infinite alternate}
+ .journal-workspace.journal-home .journal-intro::after {animation:workspace-glow 650ms ease-out both}
  .workspace-commandbar .planner-switch button {transition:background-color 180ms ease-out,color 180ms ease-out,box-shadow 180ms ease-out}
  .journal-content .workspace-map .map-header button:not(:disabled):active,.journal-content .workspace-map .map-toolbar button:not(:disabled):active {transform:translateY(1px)}
  .journal-content .workspace-map .map-header button,.journal-content .workspace-map .map-toolbar button {transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 120ms ease-out}
