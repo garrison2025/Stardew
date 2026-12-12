@@ -1,20 +1,24 @@
-# Field & Farm — Stardew Valley fan-tool preview
+# Field & Farm — Stardew Valley fan tools
 
-Independent, free browser-based toolkit for the existing sixteen tool routes. Astro, React, TypeScript; no backend, paid API, official game artwork or advertising. Eight schematic terrain references, sixteen editable layout examples, crop and processing planning, local save observations, collection trackers and supported event predictions. The current scope is practical competitor-reference functionality, not complete official-game compatibility. See [release evidence](docs/RELEASE.md) and [competitor acceptance policy](docs/COMPETITOR-ACCEPTANCE-STANDARD.md).
+Independent, free browser-based toolkit for sixteen core tool routes. Astro, React, TypeScript; no backend or paid API. Eight schematic terrain references, editable layouts, crop and processing planning, local save observations, collection trackers and supported event predictions. Scope is practical competitor-reference functionality, not complete official-game compatibility. See [release evidence](docs/RELEASE.md) and [competitor acceptance policy](docs/COMPETITOR-ACCEPTANCE-STANDARD.md).
 
-- Owner-confirmed intended canonical domain: https://stardewvalleyfarmplanner.com; contact: contact@stardewvalleyfarmplanner.com. Binding/HTTPS and mail delivery are not yet verified.
-- [Public preview](https://stardew-67b.pages.dev/): no personal save inputs, no persistent private workspace storage.
-- [Local workspace](https://stardew-67b.pages.dev/workspace/): same Pages project, local save parsing, explicit project and progress storage in IndexedDB, backup export/restore. No third-party requests or ads are allowed on the entire shared origin.
-- The legacy workspace host is retained only while users migrate backup files, then may be retired. The preview remains noindex. Commercial data/asset review, actual custom domains, localized search evidence and formal release approvals are not complete. Original game imagery is not bundled; derived terrain flags have unresolved commercial scope.
+## Actual deployment and advertising
+
+- [Canonical public site](https://stardewvalleyfarmplanner.com/): main-branch Cloudflare Pages free-index build; all 16 public routes are indexable. The development-preview release status describes the reference and commercial review scope, not whether the public site is reachable.
+- [Private workspace](https://stardew-67b.pages.dev/workspace/): same Pages project, separate browser origin, local save parsing and IndexedDB project/progress storage, backup export/restore; no ads and noindex. The original main-domain workspace is retained for recovery. Export, restore and compare backups before migrating; do not erase originals automatically.
+- Public tools contain native Adsterra Social Bar and Google AdSense ownership code, with legacy browser-storage eligibility checks and Global Privacy Control respected. These checks reduce exposure but are not strict same-origin isolation against concurrent older tabs. Provider fill, AdSense account approval, and commercial data rights are not implied by code deployment.
+- AdSense ownership can be checked by static meta tag, ads.txt or the conditional script. Verification does not require running the third-party script. The existing `adsEnabled` and `thirdPartyScriptsAllowed` flags still describe the strict production/shared-workspace policy; the current free-index public exception is controlled by `nativeSocialBar` and `adsensePublisherId` in site identity. Do not change approval flags merely to make them appear consistent.
+- Contact: contact@stardewvalleyfarmplanner.com. DNS/HTTPS and deployed revision have been verified in Actions; mailbox delivery and www permanent redirection must be verified separately. Original game imagery is not bundled; derived terrain flags and other game-dependent materials have unresolved commercial scope.
 
 ## Run and verify
 
-Node version from `.nvmrc`; `npm ci`; `npm run dev`. Run `npm run check`, `npm test`, `npm run build`, `npm run build:workspace`, and `npm run test:coverage`. Deploy only `dist` to the `stardew` Cloudflare Pages project. `dist-workspace` is a legacy migration/test fixture, not a second required deployment. Preview is the default.
+Node version from `.nvmrc`; `npm ci`; `npm run dev`. Run `npm run check`, `npm test`, `npm run build`, `npm run build:workspace`, and `npm run test:coverage`. Deploy only `dist` to the retained Cloudflare Pages project. `dist-workspace` is a legacy migration/test fixture, not a second required deployment. Local builds and branch previews remain noindex.
 
-CI verifies the unified build and legacy migration fixture, reference provenance, unit tests, browser workflows, SEO/GEO, local performance and dependencies. Production rehearsal uses an example origin, never actual approval changes. Live verification requires the exact revision on the one retained Pages host:
+CI verifies the unified build, reference provenance, unit and browser checks, SEO/GEO, performance and dependencies. Verify the deployed revision with:
 
 ```sh
-npm run audit:live -- https://stardew-67b.pages.dev --revision FULL_SHA
+npm run audit:release -- FULL_SHA
+npm run audit:domain -- FULL_SHA
 ```
 
-For release and recovery see [cutover and rollback runbook](docs/PRODUCTION-CUTOVER-RUNBOOK.md). No CI rehearsal authorizes commercial deployment. Do not enable indexing or ads merely because tests pass.
+For recovery see [cutover and rollback runbook](docs/PRODUCTION-CUTOVER-RUNBOOK.md). Historical release notes are evidence of their recorded dates, not the current deployment configuration. No CI test establishes advertising fill or commercial rights approval.

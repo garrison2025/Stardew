@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {assertProductionPage,canonicalFor} from './production-seo.mjs';
 import {inspectDomain} from './audit-domain.mjs';
 import {SOCIAL_TAG,nativePolicy} from './isolated-social-bar.mjs';
-import {adsenseSellerRecord, adsenseTag} from './adsense-ownership.mjs';
+import {adsenseSellerRecord, adsenseTag, adsenseMeta} from './adsense-ownership.mjs';
 const revisionOf=html=>html.match(/<meta\s+name="build-revision"\s+content="([0-9a-f]{40})"/i)?.[1];
 const forbidden=/googlesyndication|bauval\.org|google-analytics|static\.cloudflareinsights\.com|data-cf-beacon|\/cdn-cgi\/rum|<script[^>]+src=[^>]*adsterra/i;
 export async function auditRelease(identity,pages,expected,fetcher=fetch,publication=null){
@@ -19,7 +19,7 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
   const actual=revisionOf(h);assert.ok(actual,path+' revision missing');revision??=actual;assert.equal(actual,revision,path+' mixed revision');
   if(publicTool&&(identity.nativeSocialBar===true||googleTag)){assert.equal(csp.trim(),nativePolicy());if(identity.nativeSocialBar===true)assert.ok(h.includes('<template id="ff-native-social-tag">'+SOCIAL_TAG+'</template>'));assert.doesNotMatch(h,/id="ff-social-bar"/)}else assert.match(csp,/script-src 'self'(?: 'unsafe-inline')?;/);assert.match(r.headers.get('cache-control')||'',/\bno-transform\b/i,path+' edge transformations must be disabled');assert.match(csp,/connect-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);
   assert.equal(h.includes('ff-native-social-tag'),publicTool&&identity.nativeSocialBar===true,path+' native placement');
-  if(publicTool&&googleTemplate)assert.equal(h.slice(0,h.indexOf('</head>')).split(googleTemplate).length,2,path+' AdSense head placement');
+  if(publicTool&&googleTemplate){const head=h.slice(0,h.indexOf('</head>'));assert.equal(head.split(googleTemplate).length,2,path+' AdSense head placement');assert.equal(head.split(adsenseMeta(identity.adsensePublisherId)).length,2,path+' AdSense ownership meta');}else assert.doesNotMatch(h,/<meta name="google-adsense-account"/i,path+' unexpected ownership meta');
   const checkedHtml=publicTool&&identity.nativeSocialBar===true?h.replace(SOCIAL_TAG,''):h;
   assert.doesNotMatch(publicTool&&googleTemplate?checkedHtml.replace(googleTemplate,''):checkedHtml,forbidden);
   if(indexable){assert.doesNotMatch(robots,/noindex|nofollow/i);assert.doesNotMatch(h,/type="file"/i);}

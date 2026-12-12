@@ -22,6 +22,7 @@ test('public heads get the exact Google tag and ads.txt retains other sellers',a
   for(const file of ['index.html','tracker/index.html']){
     const head=readFileSync(join(d,file),'utf8').split('</head>')[0];
     assert.equal(head.split(adsenseTag(synthetic)).length,2);
+    assert.equal(head.split('<meta name="google-adsense-account" content="ca-'+synthetic+'">').length,2);
   }
   assert.equal(readFileSync(join(d,'workspace','index.html'),'utf8'),'<head></head>');
   assert.equal(readFileSync(join(d,'ads.txt'),'utf8'),'example.com, 123, DIRECT\ngoogle.com, '+synthetic+', DIRECT, f08c47fec0942fa0\n');
