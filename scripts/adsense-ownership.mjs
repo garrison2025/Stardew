@@ -39,7 +39,8 @@ export function addOwnershipVerification(root, id, mode, identity, release, page
     "const original=document.getElementById('ff-adsense-tag').content.querySelector('script');" +
     "const script=document.createElement('script');script.async=true;script.crossOrigin=original.crossOrigin;" +
     "script.setAttribute('data-ff-adsense','');script.src=original.src;document.head.append(script);");
-  const headCode = adsenseMeta(publisher) + placement + '<script data-cfasync="false">' + loader + '</script>';
+  const scriptEnabled = identity.adsenseScriptEnabled !== false;
+  const headCode = adsenseMeta(publisher) + (scriptEnabled ? placement + '<script data-cfasync="false">' + loader + '</script>' : '');
   const updates = pages.map(page => {
     const file = join(root, page.slug, 'index.html');
     const html = readFileSync(file, 'utf8');
@@ -59,9 +60,9 @@ export function addOwnershipVerification(root, id, mode, identity, release, page
     writeFileSync(ads, existing.trimEnd() + (existing.trimEnd() ? '\n' : '') + line + '\n');
   }
   for (const [file, html] of updates) writeFileSync(file, html);
-  if (identity.nativeSocialBar !== true) {
+  if (scriptEnabled && identity.nativeSocialBar !== true) {
     const headers = join(root, '_headers');
     writeFileSync(headers, readFileSync(headers, 'utf8') + nativeHeaders(identity.canonicalOrigin, pages));
   }
-  return {written: true, publicPages: pages.length, legacyStorageGate: true};
+  return {written: true, publicPages: pages.length, scriptEnabled, legacyStorageGate: scriptEnabled};
 }

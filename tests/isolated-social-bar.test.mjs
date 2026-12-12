@@ -19,12 +19,12 @@ test('main public pages contain one inert exact vendor tag, no custom frame; wor
 });
 test('automatically inject exact original script into top-level document only when existing storage is empty',async()=>{
  const html=socialPlacement(origin);const js=html.match(/<\/template><script[^>]*>([\s\S]*?)<\/script>/)[1];
- async function run({host=origin,hash='',dbs=[],local=0,session=0,unknown=false,embedded=false,duplicate=false,dismissed=false,activeFarm=null,gpc=false}={}){
+ async function run({host=origin,hash='',dbs=[],local=0,session=0,unknown=false,embedded=false,duplicate=false,dismissed=false,activeFarm=null,gpc=false,changeDuringCheck=null}={}){
   const added=[],same={},node={setAttribute(k,v){this[k]=v}};
-  const ctx={location:{origin:host,hash},self:same,top:embedded?{}:same,localStorage:{length:local},navigator:{globalPrivacyControl:gpc},sessionStorage:{length:session,getItem:k=>k==='ff-social-bar-dismissed'?(dismissed?'yes':null):k==='field-farm-active-profile-v1'?activeFarm:null},indexedDB:unknown?{}:{databases:async()=>dbs},document:{querySelector:()=>duplicate?{}:null,getElementById:()=>({content:{querySelector:()=>({getAttribute:()=>SOCIAL_SRC})}}),createElement(tag){assert.equal(tag,'script');return node},body:{append(x){added.push(x)}}}};
+  const ctx={location:{origin:host,hash},self:same,top:embedded?{}:same,localStorage:{length:local},navigator:{globalPrivacyControl:gpc},sessionStorage:{length:session,getItem:k=>k==='ff-social-bar-dismissed'?(dismissed?'yes':null):k==='field-farm-active-profile-v1'?activeFarm:null},indexedDB:unknown?{}:{databases:async()=>{if(changeDuringCheck==='hash')ctx.location.hash='#layout=late';if(changeDuringCheck==='gpc')ctx.navigator.globalPrivacyControl=true;if(changeDuringCheck==='duplicate')ctx.document.querySelector=()=>({});if(changeDuringCheck==='storage')ctx.localStorage.length=1;return dbs}},document:{querySelector:()=>duplicate?{}:null,getElementById:()=>({content:{querySelector:()=>({getAttribute:()=>SOCIAL_SRC})}}),createElement(tag){assert.equal(tag,'script');return node},body:{append(x){added.push(x)}}}};
   await runInNewContext(js,ctx);return added;
  }
  const good=await run();assert.equal(good.length,1);assert.equal(good[0].src,SOCIAL_SRC);assert.equal(good[0]['data-cfasync'],'false');
  assert.equal((await run({session:1,activeFarm:'default'})).length,1,'A non-personal default profile marker alone does not block ads');
- for(const options of [{session:1,activeFarm:'named-profile'},{session:2,activeFarm:'default'},{gpc:true},{host:'https://preview.example'},{hash:'#layout=fixture'},{dbs:[{name:'legacy'}]},{local:1},{session:1},{unknown:true},{embedded:true},{duplicate:true},{dismissed:true}])assert.equal((await run(options)).length,0);
+ for(const options of [{session:1,activeFarm:'named-profile'},{session:2,activeFarm:'default'},{gpc:true},{host:'https://preview.example'},{hash:'#layout=fixture'},{dbs:[{name:'legacy'}]},{local:1},{session:1},{unknown:true},{embedded:true},{duplicate:true},{dismissed:true},...['hash','gpc','duplicate','storage'].map(changeDuringCheck=>({changeDuringCheck}))])assert.equal((await run(options)).length,0);
 });

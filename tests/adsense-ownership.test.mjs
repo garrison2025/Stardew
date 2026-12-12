@@ -54,3 +54,5 @@ test('refuses wrong advertising origin or changed release policy',()=>fixture(d=
   assert.throws(()=>addOwnershipVerification(d,synthetic,'free-index',identity,{adsEnabled:true},pages));
   assert.equal(existsSync(join(d,'ads.txt')),false);
 }));
+
+test('ownership-only mode keeps Meta and ads.txt without remote script or relaxed CSP',()=>fixture(d=>{const pages=[{slug:'',path:'/'}];const result=addOwnershipVerification(d,synthetic,'free-index',{...identity,nativeSocialBar:false,adsenseScriptEnabled:false},release,pages);assert.equal(result.scriptEnabled,false);const html=readFileSync(join(d,'index.html'),'utf8');assert.ok(html.includes('<meta name="google-adsense-account" content="ca-'+synthetic+'">'));assert.doesNotMatch(html,/adsbygoogle|ff-adsense-tag|<script/i);assert.ok(readFileSync(join(d,'ads.txt'),'utf8').includes(synthetic));assert.equal(existsSync(join(d,'_headers')),false)}));

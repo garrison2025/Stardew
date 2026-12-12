@@ -24,7 +24,7 @@
   "excludedPaths": [],
   "commercialApproval": false,
   "adsEnabled": false,
-  "distributionNote": "All existing reference tools and data remain publicly accessible. Indexing is search discovery, not a distribution license. Game-derived terrain and other game-dependent material have unconfirmed rights; advertising and commercial approval remain disabled.",
+  "distributionNote": "All existing reference tools and data remain publicly accessible. Indexing is search discovery, not a distribution license. Game-derived terrain and other game-dependent material have unconfirmed rights; commercial approval remains false. The separate free-index public advertising exception is configured in site-identity.json; private and recovery workspaces remain ad-free.",
   "scopeReview": [
     {
       "path": "/",
