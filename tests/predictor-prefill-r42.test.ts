@@ -6,3 +6,8 @@ test('absent, ambiguous and unsupported counts remain unknown',async()=>{for(con
 
 import {REFERENCE_PACK_ID,decodeReferenceBinding} from '../src/lib/reference-pack.ts';
 test('new reference pack accepts old R37 backup bindings',()=>{assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261129-r37'),'ref-pc-1.6.15-20261129-r37');assert.equal(decodeReferenceBinding(REFERENCE_PACK_ID),REFERENCE_PACK_ID);assert.throws(()=>decodeReferenceBinding('unknown'));});
+
+test('Mystery Box prefill uses the pinned upstream stat name and preserves zero; invalid counts stay unknown',async()=>{for(const n of ['0','12'])assert.equal((await readGeodeSave(file(row('MysteryBoxesOpened',n)))).mysteryBoxesOpened,Number(n));for(const extra of ['',row('MysteryBoxesOpened','-1'),row('MysteryBoxesOpened','1000001'),row('MysteryBoxesOpened','12')+row('mysteryBoxesOpened','13')])assert.equal((await readGeodeSave(file(extra))).mysteryBoxesOpened,undefined);});
+test('calendar prefill rejects impossible dates instead of normalizing them to another season',async()=>{const xml=await file('').text();for(const [from,to] of [['<year>2</year>','<year>0</year>'],['<dayOfMonth>12</dayOfMonth>','<dayOfMonth>29</dayOfMonth>'],['<dayOfMonth>12</dayOfMonth>','<dayOfMonth>0</dayOfMonth>']])await assert.rejects(readCartSave(new File([xml.replace(from,to)],'bad-date.xml')));});
+
+test('R44 retains R43 backup identity',()=>{assert.equal(REFERENCE_PACK_ID,'ref-pc-1.6.15-20261212-r44');assert.equal(decodeReferenceBinding('ref-pc-1.6.15-20261130-r43'),'ref-pc-1.6.15-20261130-r43');});

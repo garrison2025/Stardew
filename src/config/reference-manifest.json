@@ -96,7 +96,7 @@
         "https://stardewvalleywiki.com/Golden_Coconut"
       ],
       "sourceRights": "pending",
-      "scope": "PC 1.6.15 numerical reference; exact save-day and game fixtures pending; cross-container alternative and stock-bounded greedy target planning; coconut, three mystery box scenarios and mine floor candidates; Forge, Prize Tickets and Bookseller matched to pinned upstream blob f84c2b30a32a04c3485ddabfba2be57cb0cde596; observed counters and calendar prefill"
+      "scope": "PC 1.6.15 numerical reference; exact save-day and game fixtures pending; cross-container alternative and stock-bounded greedy target planning; coconut, three mystery box scenarios and mine floor candidates; Forge, Prize Tickets and Bookseller matched to pinned upstream blob f84c2b30a32a04c3485ddabfba2be57cb0cde596; observed counters and calendar prefill; R44: optional observed MysteryBoxesOpened counter and validated calendar prefill; prediction formulas unchanged"
     },
     {
       "path": "/tracker/",

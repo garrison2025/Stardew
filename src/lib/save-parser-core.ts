@@ -71,7 +71,9 @@ function readGeodeFields(root: SaveElement, player: SaveElement | undefined): Ge
  const qiBeans = Array.from(orders.children).some(order => order.localName === 'SpecialOrder' && /\bDROP_QI_BEANS\b/.test(text(order, 'specialRule')));
  const timesEnchanted=safeCount(readPlayerStat(player,'timesEnchanted'),1000000);
  const ticketPrizesClaimed=safeCount(readPlayerStat(player,'ticketPrizesClaimed'),1000000);
- return {gameId, playerId, opened, mineLevel: Math.min(depth, 120), legacy: legacy === 'true', qiBeans,...(timesEnchanted!==null?{timesEnchanted}:{}),...(ticketPrizesClaimed!==null?{ticketPrizesClaimed}:{})};
+ // Upstream pinned Predictor blob f84c2b30a32a04c3485ddabfba2be57cb0cde596 reads MysteryBoxesOpened per farmer.
+ const mysteryBoxesOpened=safeCount(readPlayerStat(player,'MysteryBoxesOpened'),1000000);
+ return {gameId, playerId, opened, mineLevel: Math.min(depth, 120), legacy: legacy === 'true', qiBeans,...(timesEnchanted!==null?{timesEnchanted}:{}),...(ticketPrizesClaimed!==null?{ticketPrizesClaimed}:{}),...(mysteryBoxesOpened!==null?{mysteryBoxesOpened}:{})};
 }
 function readProgress(root:SaveElement,player:SaveElement|undefined,shared=true):SaveProgress{
  const warnings:string[]=[];
@@ -193,7 +195,7 @@ export async function readCartSave(file: File): Promise<CartStart> {
  const year = num(text(root, 'year')), day = num(text(root, 'dayOfMonth'));
  const rawSeason = text(root, 'currentSeason').toLowerCase();
  const season = (rawSeason === 'fall' ? 'autumn' : rawSeason) as CartSeason;
- if (!gameId || !['true','false'].includes(legacy) || year === null || day === null || !CART_SEASONS.includes(season)) throw Error('The save does not contain all required cart fields.');
+ if (!gameId || !['true','false'].includes(legacy) || year === null || year < 1 || year > 100 || day === null || day < 1 || day > 28 || !CART_SEASONS.includes(season)) throw Error('The save does not contain all required cart fields.');
  return {gameId, legacy: legacy === 'true', year, day, season};
 }
 async function readSaveText(file: File) {
