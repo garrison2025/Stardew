@@ -30,6 +30,17 @@ for(const width of [390,1440]){
   await mp.emulateMedia({reducedMotion:'no-preference'});await state('active');
   await mp.getByRole('button',{name:'Classic grid editor',exact:true}).click();await state('static');
   await mp.getByRole('button',{name:'Scene designer',exact:true}).click();await motion.scrollIntoViewIfNeeded();await state('active');
+  if(width===1440){
+   const deck=mp.locator('.map-control-deck');
+   assert.ok(await deck.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Control deck must not overflow horizontally');
+   const controls=mp.getByRole('group',{name:'Canvas editing tools',exact:true});
+   assert.ok(await controls.evaluate(el=>{const d=el.closest('.map-control-deck').getBoundingClientRect();return [...el.querySelectorAll('button')].filter(b=>b.getClientRects().length).every(b=>{const r=b.getBoundingClientRect();return r.left>=d.left-1&&r.right<=d.right+1})}),'All editing buttons must fit inside desktop deck');
+  }else{
+   const stage=mp.locator('.map-viewport');
+   const dimensions=await stage.evaluate(el=>({w:el.clientWidth,h:el.clientHeight,scale:Number(el.dataset.cameraScale)}));
+   assert.ok(dimensions.h>=330&&dimensions.h<=Math.max(330,dimensions.w*65/80)+2,'Compact standard farm stage must avoid excessive empty height');
+   assert.ok(dimensions.scale>0,'Map remains editable');
+  }
   await mp.screenshot({path:'test-artifacts/scene-motion-'+width+'.png'});
  }finally{await mc.close();}
 }

@@ -323,3 +323,19 @@ body{background:var(--studio-cream)}
 }
 
 .prediction-scenarios{border:0;padding:0;margin:0;min-width:0;width:100%;display:grid;gap:12px}
+
+
+/* Keep the existing desktop deck's editing controls inside its scroll column.
+   The normal mobile map follows its native aspect ratio; Focus keeps a tall stage. */
+@media(min-width:1100px){
+ .journal-content .map-first .map-center>.map-control-deck{overflow-x:hidden;min-width:0}
+ .journal-content .map-first .map-control-deck .map-toolbar{box-sizing:border-box;width:100%;min-width:0;flex:none}
+ .journal-content .map-first .map-control-deck .map-toolbar>div{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;flex:none}
+ .journal-content .map-first .map-control-deck .map-toolbar .map-batch{padding:7px 0 0;border-left:0;border-top:1px solid #dce4d8}
+ .journal-content .map-first .map-control-deck .map-toolbar button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .journal-content .map-first .map-control-deck .map-quickbar>button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .journal-content .map-first .map-control-deck .map-quickbar>button span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:700px){
+ .journal-home .map-first-page .map-first:not(.map-focus) .map-viewport{width:100%;height:auto;aspect-ratio:var(--map-ratio,1.5);min-height:330px;max-height:480px;flex:none}
+}
