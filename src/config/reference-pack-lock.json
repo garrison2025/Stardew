@@ -142,7 +142,7 @@
     },
     {
       "path": "src/lib/geode-prediction.ts",
-      "gitBlob": "5bc4a4961883224877b9e1e05a268918de32eb09"
+      "gitBlob": "b373e8447e09229586ba138dc04f7c23fa880cb6"
     },
     {
       "path": "src/lib/geode-targets.ts",
@@ -258,7 +258,7 @@
     },
     {
       "path": "src/lib/save-parser-core.ts",
-      "gitBlob": "bdbff035480f752da6d1b2b246a8234abff552de"
+      "gitBlob": "ac4b39c8f6dcd9db7a60d6fb234fc2feacccb826"
     },
     {
       "path": "src/lib/save-professions.ts",
@@ -317,5 +317,5 @@
       "gitBlob": "82f03cb8e496ef429736f978a12c815418318e5a"
     }
   ],
-  "id": "ref-pc-1.6.15-20261130-r43"
+  "id": "ref-pc-1.6.15-20261212-r44"
 }
