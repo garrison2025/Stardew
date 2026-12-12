@@ -45,7 +45,7 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
  function change<K extends keyof GeodeInput>(key:K,value:GeodeInput[K]){
   const changedId=(key==='gameId'||key==='playerId')&&input[key]!==value;
   if(changedId){++session.current;++museumRequest.current;setSavedStart(undefined);setDonated([]);setStatus('');setImportStatus('');setImportEpoch(n=>n+1);setReviewRequired(true);}
-  setInput(current=>changedId?{...empty,gameId:current.gameId,playerId:current.playerId,[key]:value}:{...current,[key]:value});setResult([]);setError('');
+  setInput(current=>changedId?{...empty,gameId:current.gameId,[key]:value}:{...current,[key]:value});setResult([]);setError('');
  }
  function calculate(){
   try{if(reviewRequired)throw Error('Confirm the new prediction context first.');setResult(predictGeodes(input,route));setError('')}
@@ -70,7 +70,7 @@ export default function PredictorTool({workspace}:{workspace:boolean}){
  <label>Container type<select aria-label="Geode container type" value={route} onChange={e=>{setRoute(e.target.value as GeodeType);setResult([]);setError('')}}>{GEODE_TYPES.map(x=><option key={x}>{x}</option>)}</select></label>
  </fieldset>
  <div className="crop-checks"><label><input type="checkbox" checked={input.legacy} disabled={importing} onChange={e=>change('legacy',e.target.checked)}/> Legacy randomization enabled</label><label><input type="checkbox" checked={input.qiBeans} disabled={importing} onChange={e=>change('qiBeans',e.target.checked)}/> Qi’s Crop quest active</label></div>
- {reviewRequired&&<div className="rule-card" role="status"><p>Game or farmer ID changed. Previous counters, mine depth, RNG mode, quest flags, donations and other prediction scenarios were cleared. Enter the new context and confirm the switches, even if both are off.</p><button type="button" disabled={importing||!input.gameId.trim()||!input.playerId.trim()} onClick={()=>setReviewRequired(false)}>Confirm new prediction context</button></div>}
+ {reviewRequired&&<div className="rule-card" role="status"><p>Game or farmer ID changed. Previous counters, mine depth, RNG mode, quest flags, donations and other prediction scenarios were cleared. A new game also requires its own farmer ID. Enter the new context and confirm the switches, even if both are off.</p><button type="button" disabled={importing||!input.gameId.trim()||!input.playerId.trim()} onClick={()=>setReviewRequired(false)}>Confirm new prediction context</button></div>}
  <button className="primary" disabled={!ready||importing||reviewRequired} onClick={calculate}>{ready?'Calculate next 20 openings':'Loading calculator…'}</button>
  {error&&<p role="alert" className="error">{error}</p>}
  {result.length>0&&<div className="tablewrap" tabIndex={0} role="region" aria-label="Container opening outcomes scrollable table"><table><caption>Alternate outcomes for opening the selected container at each index</caption><thead><tr><th>Opening</th><th>Item</th><th>Quantity</th></tr></thead><tbody>{result.map(r=><tr key={r.opening}><td>{r.opening}</td><td>{r.name}</td><td>{r.quantity}</td></tr>)}</tbody></table></div>}
