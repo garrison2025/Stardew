@@ -17,6 +17,10 @@ export function adsenseSellerRecord(publisher) {
   return 'google.com, ' + publisher + ', DIRECT, f08c47fec0942fa0';
 }
 
+export function adsenseMeta(publisher) {
+  return '<meta name="google-adsense-account" content="ca-' + publisher + '">';
+}
+
 export function adsenseTag(publisher) {
   return '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' +
     publisher + '" crossorigin="anonymous"></script>';
@@ -35,7 +39,7 @@ export function addOwnershipVerification(root, id, mode, identity, release, page
     "const original=document.getElementById('ff-adsense-tag').content.querySelector('script');" +
     "const script=document.createElement('script');script.async=true;script.crossOrigin=original.crossOrigin;" +
     "script.setAttribute('data-ff-adsense','');script.src=original.src;document.head.append(script);");
-  const headCode = placement + '<script data-cfasync="false">' + loader + '</script>';
+  const headCode = adsenseMeta(publisher) + placement + '<script data-cfasync="false">' + loader + '</script>';
   const updates = pages.map(page => {
     const file = join(root, page.slug, 'index.html');
     const html = readFileSync(file, 'utf8');

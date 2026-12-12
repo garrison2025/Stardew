@@ -11,6 +11,17 @@ export function contactEvidence(html,email){
  }
  return null;
 }
+// Report an external redirect without turning dashboard configuration into a build gate.
+export async function inspectWwwRedirect(identity,fetcher=fetch){
+ const apex=new URL(identity.canonicalOrigin),www=new URL(apex);www.hostname='www.'+apex.hostname;
+ return Promise.all(['/','/crop-calculator/?source=redirect-audit%20check'].map(async path=>{
+  const expected=new URL(path,apex).href,source=new URL(path,www).href;
+  try{const r=await fetcher(source,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(12000)});const location=r.headers.get('location');let target=null;try{if(location)target=new URL(location,source).href}catch{}
+   await r.body?.cancel();
+   return {source,status:r.status,location,target,expected,passed:[301,308].includes(r.status)&&target===expected};
+  }catch(e){return {source,expected,passed:false,error:e.cause?.code??e.name};}
+ }));
+}
 export async function inspectDomain(identity, expectedRevision, deps={}){
  const origin=new URL(identity.canonicalOrigin), host=origin.hostname;
  const dns=deps.dns??new Resolver({timeout:2500,tries:2});
@@ -29,6 +40,6 @@ export async function inspectDomain(identity, expectedRevision, deps={}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const identity=JSON.parse(readFileSync(new URL('../src/config/site-identity.json',import.meta.url),'utf8'));
  const sha=process.argv[2]||undefined;if(sha&&!/^[0-9a-f]{40}$/i.test(sha))throw Error('Expected full SHA');
- const report=await inspectDomain(identity,sha);console.log(JSON.stringify(report,null,2));
+ const report=await inspectDomain(identity,sha);report.wwwRedirect=await inspectWwwRedirect(identity);console.log(JSON.stringify(report,null,2));
  if(process.env.REQUIRE_CUSTOM_DOMAIN==='1'&&!report.websiteReady)process.exitCode=1;
 }
