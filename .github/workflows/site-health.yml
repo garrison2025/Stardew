@@ -62,6 +62,26 @@ jobs:
           else
             node scripts/audit-live-preview.mjs https://stardewvalleyfarmplanner.com --revision "$GITHUB_SHA" 2>&1 | tee health-evidence/live.txt
           fi
+      - name: Compare accepted live SEO evidence (advisory)
+        if: always() && !cancelled() && steps.live.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path("health-evidence/live.txt")
+          try:
+              data=json.loads(path.read_text(encoding="utf8"))
+              evidence=data.get("seoEvidence")
+              if evidence and evidence.get("kind")=="seo-live":
+                  Path("health-evidence/seo-live.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf8")
+          except (OSError,ValueError,TypeError):
+              print("SEO evidence NOT_RUN: existing output is not a complete JSON production report")
+          PY
+          if [ -f tests/seo-baseline.live.json ] && [ -f health-evidence/seo-live.json ]; then
+            python3 tools/seo_drift.py --baseline tests/seo-baseline.live.json --current health-evidence/seo-live.json --output health-evidence/seo-drift.json || echo "::warning::SEO drift comparison unavailable"
+          else
+            echo "SEO drift NOT_RUN: accepted baseline or current evidence missing"
+          fi
       - name: Check retained rollback candidate
         id: rollback
         if: always() && !cancelled()

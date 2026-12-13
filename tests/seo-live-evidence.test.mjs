@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {pageEvidence,acceptedEvidence} from '../scripts/seo-live-evidence.mjs';
+const origin='https://example.org',html='<title>Planner</title><link rel="canonical" href="https://example.org/"><meta name="robots" content="index,follow">';
+test('accepted scoped public evidence',()=>{const p=pageEvidence(origin,'/',html,'');const r=acceptedEvidence(origin,'a','a',[p],new Set([origin+'/']));assert.equal(r.status,'PASS');assert.equal(r.pages[0].title,'Planner');});
+test('revision mismatch and missing page cannot establish a baseline',()=>{const p=pageEvidence(origin,'/',html,'');assert.equal(acceptedEvidence(origin,'a','b',[p],new Set([origin+'/'])).status,'PARTIAL');assert.equal(acceptedEvidence(origin,'a','a',[],new Set([origin+'/'])).status,'PARTIAL');});
+test('noindex header preserved',()=>{const p=pageEvidence(origin,'/',html,'noindex');assert.equal(acceptedEvidence(origin,'a','a',[p],new Set([origin+'/'])).status,'PARTIAL');});
