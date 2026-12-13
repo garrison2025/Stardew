@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {pageEvidence,acceptedEvidence} from './seo-live-evidence.mjs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {assertProductionPage,canonicalFor} from './production-seo.mjs';
@@ -13,7 +14,7 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
  const googleTag=googlePublisher&&identity.adsenseScriptEnabled!==false?adsenseTag(googlePublisher):null;
  const googleTemplate=googleTag&&'<template id="ff-adsense-tag">'+googleTag+'</template>';
  assert.equal(new URL(origin).origin,origin);assert.equal(pages.length,16);
- let revision=expected;
+ let revision=expected;const seoPages=[];
  async function page(path,indexable,publicTool=false){
   const r=await fetcher(origin+path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
   assert.equal(r.status,200,path+' status');const h=await r.text(),robots=r.headers.get('x-robots-tag')||'',csp=r.headers.get('content-security-policy')||'';
@@ -26,6 +27,7 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
   assert.doesNotMatch(publicTool&&googleTemplate?checkedHtml.replace(googleTemplate,''):checkedHtml,forbidden);
   if(indexable){assert.doesNotMatch(robots,/noindex|nofollow/i);assert.doesNotMatch(h,/type="file"/i);}
   else {assert.match(h,/<meta name="robots" content="noindex,nofollow"/i);}
+  if(indexable&&publicTool)seoPages.push(pageEvidence(origin,path,h,robots));
   return h;
  }
  const indexed=publication?pages.filter(p=>publication.indexPaths.includes(p.path)):pages;
@@ -43,7 +45,8 @@ export async function auditRelease(identity,pages,expected,fetcher=fetch,publica
  const alias=await fetcher(identity.pagesOrigin+indexed[0].path,{redirect:'manual',signal:AbortSignal.timeout(15000),cache:'no-store'});
  assert.equal(alias.status,200,'Pages alias status');const aliasHtml=await alias.text();assert.equal(revisionOf(aliasHtml),revision,'Pages alias revision');const aliasWithoutSocial=identity.nativeSocialBar===true?aliasHtml.replace(SOCIAL_TAG,''):aliasHtml;assert.doesNotMatch(googleTemplate?aliasWithoutSocial.replace(googleTemplate,''):aliasWithoutSocial,forbidden);assert.match(alias.headers.get('content-security-policy')||'',/script-src 'self'(?: 'unsafe-inline')?;/);assert.match(alias.headers.get('x-robots-tag')||'',/\bnoindex\b/i,'Pages alias must not be indexed');
  const domain=await inspectDomain(identity,revision,{fetcher});assert.equal(domain.websiteReady,true,'Contact/domain readiness failed');
- return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,pagesAliasNoindexVerified:true,adsDisabled:identity.nativeSocialBar!==true&&!googleTag,adsenseVerified:Boolean(googlePublisher),adsenseScriptEnabled:Boolean(googleTag),nativeSocialBar:identity.nativeSocialBar===true,legacyStorageGate:true,domain};
+ const seoEvidence=acceptedEvidence(origin,revision,expected,seoPages,new Set(indexed.map(p=>canonicalFor(p,origin))));
+ return {origin,revision,publicPages:16,workspacePages:16,supportPages:5,sitemapUrls:indexed.length,indexDirectivesVerified:true,pagesAliasNoindexVerified:true,adsDisabled:identity.nativeSocialBar!==true&&!googleTag,adsenseVerified:Boolean(googlePublisher),adsenseScriptEnabled:Boolean(googleTag),nativeSocialBar:identity.nativeSocialBar===true,legacyStorageGate:true,domain,seoEvidence};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const json=p=>JSON.parse(readFileSync(p,'utf8')),id=json('src/config/site-identity.json'),pages=json('src/config/pages.json');

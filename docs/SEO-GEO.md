@@ -36,3 +36,7 @@ Record date, engine, market, exact prompt, brand mention, direct canonical citat
 The Preview verification workflow runs both original preview builds and an isolated production rehearsal at `example.org`. It attaches two preview SEO scans and production SEO and GEO reports. The production rehearsal uses local test flags in a disposable copy. The actual approval configuration stays authoritative for deployment.
 
 Review live canonical and robots behavior, sitemap and deployment revision after choosing the domain. Review Cloudflare crawler/WAF controls and inspect public URLs through the search engines before reporting crawlability from their perspectives.
+
+
+## Shared live SEO evidence adoption — 2026-12-13
+Reuse the successful existing audit-live-release output in the current monthly deployed site health workflow. Add structured public indexable tool observations only; excluded workspace/support/alias routes are not part of this scope. The exact Starter comparator is copied from 6c2417bf5dc6facda0741da51ed9e6a694008887. Optional accepted baseline at tests/seo-baseline.live.json; no automatic creation or replacement, no additional fetch, no new schedule or release gate. Failed or preview-only checks remain NOT_RUN for this adapter. Existing alias noindex and isolated storage policy intentionally preserved; no redirect or migration is introduced. The prior static/GEO scanners and project-specific audit stay in place.
