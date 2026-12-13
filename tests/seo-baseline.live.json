@@ -1,0 +1,226 @@
+{
+  "kind": "seo-live",
+  "production": "https://stardewvalleyfarmplanner.com",
+  "revision": "e1c3c68cb3f096a772b38aef0878004b9840c890",
+  "status": "PASS",
+  "scope": "Successful existing public tool release audit only; excludes private workspace, support and alias pages; not proof of indexing",
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Farm Planner &amp; Layout Editor | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/bundles/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/bundles/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/bundles/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Community Center Bundle Tracker | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/museum/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/museum/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/museum/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Museum Collection &amp; Layout Tracker | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/predictor/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/predictor/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/predictor/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Seed &amp; Geode Predictor | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/tracker/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/tracker/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/tracker/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Save &amp; Progress Tracker | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/crop-calculator/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/crop-calculator/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/crop-calculator/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Crop Profit Calculator | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/fair-calculator/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/fair-calculator/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/fair-calculator/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Fair Grange Display Calculator | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/fishing/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/fishing/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/fishing/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Fish Collection Tracker | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/perfection/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/perfection/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/perfection/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Perfection Checklist &amp; Tracker | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/crafting/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/crafting/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/crafting/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Crafting Recipes Checklist | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/shipping/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/shipping/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/shipping/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Shipping Collection Checklist | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/cooking/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/cooking/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/cooking/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Cooking Recipes Checklist | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/golden-walnuts/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/golden-walnuts/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/golden-walnuts/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Golden Walnut Tracker &amp; Locations | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/farm-comparison/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/farm-comparison/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/farm-comparison/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Farm Types &amp; Layout Comparison | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/grandpa-calculator/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/grandpa-calculator/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/grandpa-calculator/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Grandpa Evaluation Calculator | Field &amp; Farm",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/skills/",
+      "http_status": 200,
+      "final_url": "https://stardewvalleyfarmplanner.com/skills/",
+      "canonical": [
+        "https://stardewvalleyfarmplanner.com/skills/"
+      ],
+      "robots_meta": [
+        "index,follow"
+      ],
+      "title": "Stardew Valley Skills, Professions &amp; Mastery | Field &amp; Farm",
+      "sitemap_listed": true
+    }
+  ],
+  "provenance": {
+    "run_id": 49070182567,
+    "artifact_id": 16656739597,
+    "artifact_entry": "seo-live.json",
+    "source_sha256": "bf802af7a473828a065477f506744058453055a1c7b2240e4103b21b3622e960",
+    "workflow_checkout_commit": "e1c3c68cb3f096a772b38aef0878004b9840c890",
+    "source_url": "https://github.com/garrison2025/Stardew/actions/runs/49070182567",
+    "pages_checksum_fnv1a_utf16": "649748da"
+  }
+}
