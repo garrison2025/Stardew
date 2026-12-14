@@ -133,7 +133,19 @@ def local_url(target, current_route, base_url):
 def audit(root, base_url, policy=None):
     hreflang_severity = "error" if isinstance(policy, dict) and policy.get("mode") == "production" else "warning"
     root = root.resolve()
-    html_files = sorted(root.rglob("*.html"))
+    # Google ownership tokens use an .html filename but are not HTML pages.
+    # Exclude only an exact root-level verification response, never by name alone.
+    def is_google_verification(file):
+        if file.parent != root or not re.fullmatch(r"google[A-Za-z0-9_-]+\.html", file.name):
+            return False
+        try:
+            return (file.resolve().is_relative_to(root) and file.stat().st_size <= 512
+                    and file.read_text(encoding="utf-8").strip() == "google-site-verification: " + file.name)
+        except (OSError, UnicodeError):
+            return False
+
+    candidates = sorted(root.rglob("*.html"))
+    html_files = [file for file in candidates if not is_google_verification(file)]
     routes = {built_route(f, root): f for f in html_files}
     aliases = {}
     for url in routes:
@@ -223,6 +235,12 @@ def audit(root, base_url, policy=None):
                 continue
             destination = resolve_route(path)
             if destination is None:
+                # Downloadable assets are not navigational HTML routes. Check
+                # exact physical file existence inside the built root instead.
+                target = (root / path.lstrip("/")).resolve()
+                if (not path.endswith("/") and target.is_relative_to(root)
+                        and target.suffix.lower() != ".html" and target.is_file()):
+                    continue
                 issue("warning", "BROKEN_INTERNAL_LINK", url, href)
             else:
                 valid_links += 1
