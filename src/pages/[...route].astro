@@ -1,4 +1,6 @@
 ---
+import {fieldNotes} from '../lib/field-studies';
+import '../styles/field-studies.css';
 import pages from '../config/pages.json';
 import release from '../config/release.json';
 import RightsNotice from '../components/RightsNotice.astro';
@@ -74,7 +76,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   </nav>
   <div class="journal-actions">
    <details class="journal-directory"><summary>All tools <span aria-hidden="true">⌄</span></summary>
-    <nav class="journal-directory-grid" aria-label="All tools">{groups.map(group=><div><strong>{group}</strong>{pages.filter(p=>p.group===group).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}</div>)}</nav>
+    <nav class="journal-directory-grid" aria-label="All tools">{groups.map(group=><div><strong>{group}</strong>{pages.filter(p=>p.group===group).map(p=><a href={toolPath(p.path)} aria-current={p.path===page.path?'page':undefined}>{short(p)}</a>)}</div>)}{!workspace&&<div><strong>Guides</strong><a href="/#layouts">Farm layouts</a><a href="/crop-calculator/#studies">Profit studies</a><a href="/about/#methods">Data &amp; methods</a></div>}</nav>
    </details>
    <button class="tool-finder-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="tool-finder" data-tool-finder-open aria-label="Find a tool"><span aria-hidden="true" class="journal-search-icon"></span><span>Find a tool</span><kbd aria-hidden="true">Ctrl K</kbd></button>
   </div>
@@ -104,7 +106,7 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
  </div>
  </div>
 {workspace&&page.slug==='tracker'&&<section class="workspace-entry" aria-label="Workspace migration"><div><h2>{prefix?'Move saved farm data from the old site':'Export before moving to the new workspace'}</h2><p>Browser storage does not transfer between websites. Export a backup for each farm profile from the old site, then select or create the corresponding profile here and restore its backup. Restoring replaces records only in the selected farm; keep your exported files.</p><small>No automatic transfer or upload. Do not delete the old site or its browser data until you verify your backups. If moving from the Pages preview to the custom domain, export there as well.</small></div><a href={prefix?'https://stardew-local-workspace.pages.dev/tracker/':'https://stardew-67b.pages.dev/workspace/tracker/'}>{prefix?'Open old workspace to export':'Open new workspace'}</a>{prefix&&<a href={identity.pagesOrigin+'/workspace/tracker/'}>Open isolated Pages workspace</a>}{prefix&&liveFree&&<a href={identity.canonicalOrigin+'/workspace/tracker/'}>Recover original main-domain backups</a>}</section>}
-{page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the local workspace.</p><small>{workspaceUrl?'No upload to our servers · no account · no ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}{liveFree&&<a href="/workspace/tracker/">Recover previously saved data on this address</a>}</section>}
+{page.slug==='tracker'&&!workspace&&<section class="workspace-entry" aria-label="Private save workspace"><div><h2>Track your own farm</h2><p>Keep your save file on your device. Inspect supported fields and merge recognized collection progress in the local workspace.</p><small>{workspaceUrl?'Private workspace · local processing · no account or ads':'Private workspace is not connected to this preview yet. Use the individual tools manually below.'}</small></div>{workspaceUrl&&<a href={workspaceUrl}>Open private save workspace</a>}{liveFree&&<a href="/workspace/tracker/">Recover previously saved data on this address</a>}</section>}
 {page.slug===''&&<FarmPlannerPage workspace={workspace} client:load/>}
 {page.slug==='crop-calculator'&&<CropRoute workspace={workspace} client:load/>}
 {page.slug==='tracker'&&<TrackerRoute workspace={workspace} client:load/>}
@@ -127,9 +129,10 @@ const related=pages.filter(p=>p.path!==page.path && (page.relatedPaths||[]).incl
   <p>{evidence.limitations}</p>
   <p>Game references: {evidence.sources.map(({label,url},index)=><>{index>0&&' · '}<a href={url}>{label}</a></>)}. Tool reference: Stardew Valley {toolEvidence.referenceVersion}.</p>
 </div><div class="tool-faq"><h3>Frequently asked questions</h3>{guide.faq.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div><details class="version-details"><summary>Game version &amp; preview limitations</summary><p>Current tool reference: Stardew Valley {toolEvidence.referenceVersion}. New releases are not automatically treated as compatible; this reference remains available while changes are reviewed.</p><p>1.6: {release.adapters['1.6']}. 1.7: {release.adapters['1.7']}. {(approvedPublic||freePublic)?'See the tool-specific supported reference scope and limitations.':'Approved data and independent test fixtures are required before production release.'}</p></details></section>
+{!workspace&&<section id="field-guides" aria-label="Planning notebook" set:html={fieldNotes(page.slug)} />}
 <section class="guide studio-next-guide" aria-labelledby="next-task-heading"><div class="guide-header"><h2 id="next-task-heading">What to do next</h2></div><div class="guide-steps">{nextTasks.map(([heading,body,href])=><div><h3><a href={toolPath(href)}>{heading}</a></h3><p>{body}</p></div>)}</div></section>
 <section class="related"><h2>Related tools</h2><div class="related-grid">{(related.length?related:pages.filter(p=>p.group===page.group&&p.slug!==page.slug)).map(p=><a href={toolPath(p.path)}><span class="related-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[p.slug]||icons['']}/></svg></span><div><strong>{short(p)}</strong><small>{p.description}</small></div><span aria-hidden="true">↗</span></a>)}</div></section>
-<footer><div>Field &amp; Farm · Independent fan-tool project.</div><RightsNotice/><p>No original game artwork or third-party advertising scripts. <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
+<footer><div>Field &amp; Farm · Independent fan-tool project.</div><RightsNotice/><p>{workspace?'Ad-free local workspace.':'Static AdSense verification only. Ad delivery is paused.'} <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a></p></footer>
 </div></div></main></div>
 <dialog id="tool-finder" class="tool-finder" aria-labelledby="tool-finder-heading">
   <div class="tool-finder-header">

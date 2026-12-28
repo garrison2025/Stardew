@@ -51,7 +51,7 @@ jobs:
           if-no-files-found: error
       - run: npm run build
       - run: node scripts/audit-preview.mjs dist
-      - name: Reproduce retained Cloudflare Pages main build with native ads
+      - name: Reproduce retained Cloudflare Pages main build with static ownership verification
         run: |
           set -euo pipefail
           mkdir -p pages-build-evidence
@@ -70,7 +70,8 @@ jobs:
           const pages=JSON.parse(readFileSync('src/config/pages.json','utf8'));
           const identity=JSON.parse(readFileSync('src/config/site-identity.json','utf8'));
           const headers=readFileSync('dist/_headers','utf8');
-          assert.ok(headers.includes(nativeHeaders(identity.canonicalOrigin,pages)));
+          assert.ok(!headers.includes(nativeHeaders(identity.canonicalOrigin,pages)));
+          assert.ok(readFileSync('dist/ads.txt','utf8').includes('google.com, '+identity.adsensePublisherId+', DIRECT,'));
           const isolatedCors=isolatedWorkspaceCorsHeaders(identity);
           assert.ok(isolatedCors&&headers.endsWith(isolatedCors),'final alias-specific CORS rules must survive actual Pages build');
           assert.ok(headers.split(/\r?\n/).filter(x=>x&&!/^\s|^#/.test(x)).length<=100,'Pages header rule limit');
@@ -78,13 +79,15 @@ jobs:
           for(const p of pages){
             const publicHtml=readFileSync(join('dist',p.slug,'index.html'),'utf8');
             const privateHtml=readFileSync(join('dist','workspace',p.slug,'index.html'),'utf8');
-            assert.equal(publicHtml.split(SOCIAL_TAG).length,2,p.path+' exact ad tag');
-            assert.ok(publicHtml.includes('ff-native-social-tag'));
+            assert.ok(publicHtml.includes('content="ca-'+identity.adsensePublisherId+'"'));
+            assert.ok(!publicHtml.includes(SOCIAL_TAG));
+            assert.doesNotMatch(privateHtml+publicHtml,/adsbygoogle\.js|ff-native-social-tag|ff-adsense-tag/);
+            assert.ok(publicHtml.includes('id="field-guides"'));
             assert.ok(!publicHtml.includes('id="ff-social-bar"'));
             assert.ok(!privateHtml.includes(SOCIAL_TAG));
           }
           assert.ok(!existsSync('dist/social-bar-frame'));
-          console.log(JSON.stringify({cloudflareMainBuild:true,publicRoutes:pages.length,nativeAdTags:pages.length,privateAdTags:0,customAdFrame:false}));
+          console.log(JSON.stringify({cloudflareMainBuild:true,publicRoutes:pages.length,nativeAdTags:0,privateAdTags:0,customAdFrame:false}));
           NODE
           ) 2>&1 | tee pages-build-evidence/main-build.log
       - uses: actions/upload-artifact@v6

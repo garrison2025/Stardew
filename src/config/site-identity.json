@@ -7,12 +7,12 @@
   "customDomainStatus": "verified DNS, HTTPS, contact and exact deployment revision in run 46220440689",
   "thirdPartyScriptsAllowed": false,
   "workspaceOrigin": "https://stardewvalleyfarmplanner.com",
-  "workspaceIsolationStatus": "Existing noindex Pages alias for private workspaces. Owner requested standard native Social Bar on public main-domain tools. Automatic eligibility checks exclude existing or unknown storage; this is not strict isolation against concurrent legacy writes. Original records retained.",
+  "workspaceIsolationStatus": "Public tools use static AdSense verification only. Private saves stay on the separate Pages workspace. Original records retained.",
   "optionalIsolatedWorkspaceOrigin": "https://workspace.stardewvalleyfarmplanner.com",
   "advertisingOrigin": "https://stardewvalleyfarmplanner.com",
   "isolatedWorkspaceOrigin": "https://stardew-67b.pages.dev",
   "isolatedSocialBar": false,
-  "nativeSocialBar": true,
+  "nativeSocialBar": false,
   "adsensePublisherId": "pub-1528586776567779",
-  "adsenseScriptEnabled": true
+  "adsenseScriptEnabled": false
 }
