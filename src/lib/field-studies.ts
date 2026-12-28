@@ -44,13 +44,20 @@ function diagram(plan:Plan){
  const w=Math.max(...plan.objects.map(o=>o.x+dimensions(o).w))-x+2,h=Math.max(...plan.objects.map(o=>o.y+dimensions(o).h))-y+2;
  return '<svg aria-hidden="true" viewBox="'+[x,y,w,h].join(' ')+'">'+Object.entries(paths).map(([fill,d])=>'<path stroke="#fff9e8" stroke-width=".08" fill="'+fill+'" d="'+d+'"/>').join('')+'</svg>';
 }
+function contents(label:string,links:string[]){
+ return '<details class="ff-index"><summary>'+label+'</summary><nav aria-label="'+label+'">'+links.join('')+'</nav></details>';
+}
 function layouts(){
- return `<h3 id="layouts">Farm layouts · 12 reference designs and 4 practice designs</h3><p>These overhead diagrams show placed objects only. Green marks crops, blue sprinklers, rust buildings and purple other objects. Open the editor for terrain, paths, editable placement and PNG export. Coverage counts planted markers, not all tillable land. Prices exclude starter objects, machinery, upgrades and seeds.</p><div class="ff-grid">`+presets.map(measure).map(({p,plan,cost,crops,watered,protected:safe})=>
- `<article><small>${'stage' in p?p.stage:'Practice terrain'}</small><h4>${p.name}</h4>${diagram(plan)}<p>${p.note}</p><b>${watered}/${crops} watered · ${safe}/${crops} guarded</b><p>Added buildings · ${cost.priced} priced at ${gold(cost.gold)} total, ${cost.unpriced} unpriced. ${Object.entries(cost.materials).map(([m,n])=>n+' '+m).join(' · ')}</p><p>${cases[p.id]}</p><a href="/?example=${p.id}">Preview in editor</a> · <a href="/crop-calculator/?example=${p.id}&amp;season=spring">Plan crops</a></article>`).join('')+'</div>';
+ const index=contents('Jump to a layout',presets.map(p=>'<a href="#design-'+p.id+'">'+p.name+'</a>'));
+ return `<h3 id="layouts">Farm layouts · 12 reference designs and 4 practice designs</h3><p>These overhead diagrams show placed objects only. Green marks crops, blue sprinklers, rust buildings and purple other objects. Open the editor for terrain, paths, editable placement and PNG export. Coverage counts planted markers, not all tillable land. Prices exclude starter objects, machinery, upgrades and seeds.</p>${index}<div class="ff-grid">`+presets.map(measure).map(({p,plan,cost,crops,watered,protected:safe})=>
+ `<article id="design-${p.id}"><small>${'stage' in p?p.stage:'Practice terrain'}</small><h4>${p.name}</h4>${diagram(plan)}<p>${p.note}</p><b>${watered}/${crops} watered · ${safe}/${crops} guarded</b><p>Added buildings · ${cost.priced} priced at ${gold(cost.gold)} total, ${cost.unpriced} unpriced. ${Object.entries(cost.materials).map(([m,n])=>n+' '+m).join(' · ')}</p><p>${cases[p.id]}</p><a href="/?example=${p.id}">Preview in editor</a> · <a href="/crop-calculator/?example=${p.id}&amp;season=spring">Plan crops</a><a class="ff-back" href="#layouts">↑ Layout index</a></article>`).join('')+'</div>';
 }
 function studies(){
- const card=(id:string,title:string,body:string,lesson:string,url:string,label:string)=>
- `<article id="${id}"><h4><a href="#${id}">${title}</a></h4>${body}<p>${lesson}</p><a href="${url}">${label} →</a></article>`;
+ const links:string[]=[];
+ const card=(id:string,title:string,body:string,lesson:string,url:string,label:string)=>{
+  links.push('<a href="#'+id+'">'+title+'</a>');
+  return `<article id="${id}"><h4><a href="#${id}">${title}</a></h4>${body}<p>${lesson}</p><a href="${url}">${label} →</a><a class="ff-back" href="#studies">↑ Study index</a></article>`;
+ };
  function field(season:SeasonInput['season'],plots:number,budget:number,start=1){
   const r=optimizeSeason({season,plots,budget,start,replant:true,strawberry:false,trellis:false});
   return `<p><b>${gold(r.profit)} net</b> · ${season} ${start}, ${plots} tiles, ${gold(budget)} available. ${gold(r.revenue)} sales less ${gold(r.spent)} seeds. ${r.allocation.map(({tiles,cycle:c})=>tiles+' × '+c.crop.name+' (pick '+c.days.join(', ')+')').join(' + ')}. ${r.unused} idle.</p>`;
@@ -71,7 +78,7 @@ function studies(){
  const year=annualRotation({start:1,plots:1,budget:1000,winterSeeds:0,quality:0,tiller:false,year2:false,oasis:false,trellis:false,strawberryStock:false});
  const farms=presets.slice(0,8).map(measure);
  const advanced='#advanced-crop-tools',seasonal='#planting-plan';
- return '<h3 id="studies">Ten decisions from the crop planner</h3><p>PC 1.6.15 reference · normal quality, fixed yields, daily watering, same-day replanting, no professions or fertilizer. Seasonal plans reserve all seed purchases up front through day 28, excluding festival, Oasis, trellis and year-two seeds unless specified. Net excludes labor and equipment. Change one input at a time to test the trade-off.</p><div class="ff-grid">'+[
+ const cards=[
  card('spring','Year one · is an early start worth it?',field('spring',20,1000)+field('spring',20,1000,13),'The same seed reserve can produce the same return on different areas. Starting late needs more watering space because fewer plantings fit per tile.',seasonal,'Change planting day'),
  card('summer','Blueberries or Starfruit?',summer('blueberry')+summer('starfruit'),'Summer 1 with Oasis access. Starfruit wins on space here, but requires two seed purchases. Compare the seed reserve before scaling up.', '#crop-rankings','Compare summer crops'),
  card('fruit','Ancient Fruit or Starfruit under glass?',indoor('ancient-fruit',1)+indoor('starfruit',1),'112 days from seed with 500,000g available. Owned Ancient Seeds cost zero here. Subtract their opportunity cost and consider how long you can wait for the first sale.','#protected-crops','Test protected crops'),
@@ -82,7 +89,9 @@ function studies(){
  card('iridium','Four iridium sprinklers · what fits?',field('summer',measure(presets.find(p=>p.id==='crop-blocks')!).watered,8000),'Each 5 × 5 block loses its centre to equipment. Four blocks therefore hold 96 crops on 100 squares. Leave extra space for paths outside them.','/?example=crop-blocks','Inspect the four blocks'),
  card('maps','Do eight farm layouts earn the same?',farms.map(f=>'<p>'+f.p.name+' · '+f.watered+' watered → '+gold(f.watered*(cropById.get('parsnip')!.price-cropById.get('parsnip')!.seed))+'</p>').join(''),'One spring parsnip harvest per watered marker, with enough seed money. This measures the starter design only. It leaves fishing, animals and unused land out of the comparison.','/#layouts','Compare footprints'),
  card('rotation','Year one · a single tile across seasons',`<p>Spring 1, 1,000g reserved, no winter seeds. ${year.allocation[0].steps.map(s=>annualDay(s.plant)+' · '+cropById.get(s.crop)!.name).join(' → ')}.</p><p>${gold(year.revenue)} less ${gold(year.spent)} = <b>${gold(year.profit)} net</b>.</p>`,'Mark the last harvest before buying the next packet. Waiting a few days can align the final regrowth with the season boundary.',advanced,'Explore annual rotation')
- ].join('')+'</div>';
+ ];
+ const index=contents('Jump to a comparison',links);
+ return '<h3 id="studies">Ten decisions from the crop planner</h3><p>PC 1.6.15 reference · normal quality, fixed yields, daily watering, same-day replanting, no professions or fertilizer. Seasonal plans reserve all seed purchases up front through day 28, excluding festival, Oasis, trellis and year-two seeds unless specified. Net excludes labor and equipment. Change one input at a time to test the trade-off.</p>'+index+'<div class="ff-grid">'+cards.join('')+'</div>';
 }
 
 // Editorial copy and trusted, build-time model output only. No URL or save data.
