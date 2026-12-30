@@ -361,9 +361,16 @@ try{
         await page.goto(site.origin+'/tracker/');
         await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
         if(isPrivate)await page.waitForFunction(()=>![...document.querySelectorAll('[role=status]')].some(el=>el.textContent==='Loading local progress…'));
-        const unknown=page.getByRole('progressbar',{name:/progress unknown/});
-        assert.ok(await unknown.count()>0,name+' unknown progress semantics');
-        assert.equal(await unknown.first().getAttribute('aria-valuenow'),null);
+        if(isPrivate){
+          const unknown=page.getByRole('progressbar',{name:/progress unknown/});
+          assert.ok(await unknown.count()>0,name+' unknown progress semantics');
+          assert.equal(await unknown.first().getAttribute('aria-valuenow'),null);
+        }else{
+          await page.getByLabel('Sample farm').waitFor();
+          const sampleBars=page.locator('section.rule-tool',{hasText:'Collection overview'}).getByRole('progressbar');
+          assert.equal(await sampleBars.count(),8,name+' public sample progress bars');
+          assert.notEqual(await sampleBars.first().getAttribute('aria-valuenow'),null);
+        }
         const contrast=await page.locator('.metric small').first().evaluate(el=>{
           function rgb(value){return value.match(/[\d.]+/g).slice(0,3).map(Number)}
           function lum(c){return c.map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}

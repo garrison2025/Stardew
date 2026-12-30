@@ -267,8 +267,8 @@
 
 /* Dedicated full-size building brushes, same item IDs as the starter farm. */
 .matching-building-tools{display:flex;gap:5px;grid-column:1/-1;min-width:0;flex-wrap:wrap;}
-.matching-building-tools button{display:flex;align-items:center;justify-content:flex-start;gap:3px;flex:1;min-width:0;padding:4px!important;min-height:42px;background:#fffef8;color:#294c38;border:1px solid #c6d6c1;border-radius:7px;font-size:11px;text-align:left;}
+.matching-building-tools button{display:flex;align-items:center;justify-content:flex-start;gap:3px;flex:1;min-width:0;max-width:100%;white-space:normal;padding:4px!important;min-height:42px;background:#fffef8;color:#294c38;border:1px solid #c6d6c1;border-radius:7px;font-size:11px;text-align:left;}
 .matching-building-tools button[aria-pressed=true]{background:#dcebd4;border-color:#61835c;}
 .matching-building-tools canvas{width:24px;height:24px;flex-shrink:0;image-rendering:pixelated;}
-.matching-building-tools span{display:flex;flex-direction:column;line-height:1.25;min-width:0;overflow-wrap:anywhere;}
+.matching-building-tools span{display:flex;flex-direction:column;line-height:1.25;min-width:0;white-space:normal;overflow-wrap:anywhere;}
 .matching-building-tools small{font-size:10px;color:#50664b;}
