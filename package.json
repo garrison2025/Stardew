@@ -27,10 +27,10 @@
     "audit:release": "node scripts/audit-live-release.mjs"
   },
   "dependencies": {
-    "astro": "7.4.13",
-    "@astrojs/react": "7.1.9",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
+    "astro": "7.4.14",
+    "@astrojs/react": "7.1.11",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
     "saxes": "6.0.0"
   },
   "devDependencies": {
@@ -38,8 +38,8 @@
     "typescript": "6.0.3",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",
-    "@types/node": "22.15.30",
-    "playwright": "1.65.1"
+    "@types/node": "22.15.35",
+    "playwright": "1.65.2"
   },
   "engines": {
     "node": ">=22.23.4"
